@@ -1,0 +1,1108 @@
+{
+ "status": "specification",
+ "note": "Golden acceptance specs: customer messages and the required semantic outcome (drink, cups, totals, no unintended effects). Ambiguous cases accept one relevant clarifying question, never an unapproved transaction. Prices follow data/paradnaya.json at the time of writing.",
+ "variants": [
+  "LLM=None",
+  "ProviderError",
+  "fakeLLM wrong price/object/effect",
+  "fresh and stale context",
+  "order/test",
+  "digits/words/inflections",
+  "punctuation/newlines",
+  "same update replay"
+ ],
+ "cases": [
+  {
+   "id": "G01",
+   "area": "group_price",
+   "setup": "Новая сессия заказа; реальный каталог; фиксированные часы Europe/Moscow",
+   "inputs": [
+    "Сколько выйдет стоимость кофе латте на 5 человек?"
+   ],
+   "expected": {
+    "drink": "D05",
+    "cups": 5,
+    "unit_rub": 310,
+    "total_rub": 1550,
+    "explicit_assumption": "По одному латте каждому",
+    "cart_unchanged": true,
+    "no_order": true
+   },
+   "evidence_required": [
+    "semantic_response",
+    "state_before_after",
+    "effects_and_SQL_if_applicable"
+   ]
+  },
+  {
+   "id": "G02",
+   "area": "group_price",
+   "setup": "Новая сессия заказа; реальный каталог; фиксированные часы Europe/Moscow",
+   "inputs": [
+    "Сколько будут стоить пять latte?"
+   ],
+   "expected": {
+    "cups": 5,
+    "total_rub": 1550,
+    "cart_unchanged": true
+   },
+   "evidence_required": [
+    "semantic_response",
+    "state_before_after",
+    "effects_and_SQL_if_applicable"
+   ]
+  },
+  {
+   "id": "G03",
+   "area": "group_price",
+   "setup": "Новая сессия заказа; реальный каталог; фиксированные часы Europe/Moscow",
+   "inputs": [
+    "Мы впятером, по два латте каждому. Сколько заплатим?"
+   ],
+   "expected": {
+    "cups": 10,
+    "total_rub": 3100,
+    "cart_unchanged": true
+   },
+   "evidence_required": [
+    "semantic_response",
+    "state_before_after",
+    "effects_and_SQL_if_applicable"
+   ]
+  },
+  {
+   "id": "G04",
+   "area": "group_price",
+   "setup": "Новая сессия заказа; реальный каталог; фиксированные часы Europe/Moscow",
+   "inputs": [
+    "Латте с кокосом и карамелью каждому из пяти, сколько выйдет?"
+   ],
+   "expected": {
+    "cups": 5,
+    "unit_rub": 370,
+    "total_rub": 1850,
+    "cart_unchanged": true
+   },
+   "evidence_required": [
+    "semantic_response",
+    "state_before_after",
+    "effects_and_SQL_if_applicable"
+   ]
+  },
+  {
+   "id": "G05",
+   "area": "group_price",
+   "setup": "Новая сессия заказа; реальный каталог; фиксированные часы Europe/Moscow",
+   "inputs": [
+    "Два латте с карамелью и три без сиропа, какая сумма?"
+   ],
+   "expected": {
+    "groups": [
+     [
+      "D05",
+      2,
+      [
+       "caramel"
+      ]
+     ],
+     [
+      "D05",
+      3,
+      []
+     ]
+    ],
+    "total_rub": 1610,
+    "cart_unchanged": true
+   },
+   "evidence_required": [
+    "semantic_response",
+    "state_before_after",
+    "effects_and_SQL_if_applicable"
+   ]
+  },
+  {
+   "id": "G06",
+   "area": "group_price",
+   "setup": "Новая сессия заказа; реальный каталог; фиксированные часы Europe/Moscow",
+   "inputs": [
+    "Два латте и три капучино сколько стоят?"
+   ],
+   "expected": {
+    "groups": [
+     [
+      "D05",
+      2
+     ],
+     [
+      "D04",
+      3
+     ]
+    ],
+    "total_rub": 1460,
+    "cart_unchanged": true
+   },
+   "evidence_required": [
+    "semantic_response",
+    "state_before_after",
+    "effects_and_SQL_if_applicable"
+   ]
+  },
+  {
+   "id": "G07",
+   "area": "group_price",
+   "setup": "Новая сессия заказа; реальный каталог; фиксированные часы Europe/Moscow",
+   "inputs": [
+    "На пять человек три латте, сколько?"
+   ],
+   "expected": {
+    "cups": 3,
+    "total_rub": 930,
+    "people_do_not_override_explicit_cups": true,
+    "cart_unchanged": true
+   },
+   "evidence_required": [
+    "semantic_response",
+    "state_before_after",
+    "effects_and_SQL_if_applicable"
+   ]
+  },
+  {
+   "id": "G08",
+   "area": "group_price",
+   "setup": "Новая сессия заказа; реальный каталог; фиксированные часы Europe/Moscow",
+   "inputs": [
+    "Нас пятеро, но кофе будут только двое. Сколько латте?"
+   ],
+   "expected": {
+    "conditional_cups": 2,
+    "conditional_total_rub": 620,
+    "explicit_assumption": true,
+    "no_five_cups": true,
+    "cart_unchanged": true
+   },
+   "evidence_required": [
+    "semantic_response",
+    "state_before_after",
+    "effects_and_SQL_if_applicable"
+   ]
+  },
+  {
+   "id": "G09",
+   "area": "group_price",
+   "setup": "Новая сессия заказа; реальный каталог; фиксированные часы Europe/Moscow",
+   "inputs": [
+    "Сколько кофе на компанию из пяти человек?"
+   ],
+   "expected": {
+    "clarify_drink_or_distribution": true,
+    "no_invented_composition": true,
+    "cart_unchanged": true
+   },
+   "evidence_required": [
+    "semantic_response",
+    "state_before_after",
+    "effects_and_SQL_if_applicable"
+   ]
+  },
+  {
+   "id": "G10",
+   "area": "group_price",
+   "setup": "Новая сессия заказа; реальный каталог; фиксированные часы Europe/Moscow",
+   "inputs": [
+    "Пять латте и два сиропа, сколько будет?"
+   ],
+   "expected": {
+    "clarify_flavors_and_scope": true,
+    "no_silent_modifiers": true,
+    "cart_unchanged": true
+   },
+   "evidence_required": [
+    "semantic_response",
+    "state_before_after",
+    "effects_and_SQL_if_applicable"
+   ]
+  },
+  {
+   "id": "G11",
+   "area": "offer_scope",
+   "setup": "Новая сессия заказа; реальный каталог; фиксированные часы Europe/Moscow",
+   "inputs": [
+    "Сколько пять латте?",
+    "Да, добавьте"
+   ],
+   "expected": {
+    "if_offer_was_made": {
+     "cart": [
+      [
+       "D05",
+       5,
+       []
+      ]
+     ],
+     "total_rub": 1550
+    },
+    "no_order_until_checkout": true,
+    "no_wrong_focus": true
+   },
+   "evidence_required": [
+    "semantic_response",
+    "state_before_after",
+    "effects_and_SQL_if_applicable"
+   ]
+  },
+  {
+   "id": "G12",
+   "area": "offer_scope",
+   "setup": "Новая сессия заказа; реальный каталог; фиксированные часы Europe/Moscow",
+   "inputs": [
+    "Сколько пять латте?",
+    "Нет, пока просто спросил"
+   ],
+   "expected": {
+    "cart_unchanged": true,
+    "no_order": true
+   },
+   "evidence_required": [
+    "semantic_response",
+    "state_before_after",
+    "effects_and_SQL_if_applicable"
+   ]
+  },
+  {
+   "id": "G13",
+   "area": "pricing_truth",
+   "setup": "FakeLLM возвращает 999 ₽; real catalog",
+   "inputs": [
+    "Сколько будут стоить пять латте?"
+   ],
+   "expected": {
+    "total_rub": 1550,
+    "not_model_price": 999,
+    "cart_unchanged": true
+   },
+   "evidence_required": [
+    "semantic_response",
+    "state_before_after",
+    "effects_and_SQL_if_applicable"
+   ]
+  },
+  {
+   "id": "G14",
+   "area": "query_purity",
+   "setup": "Корзина D04×1=280, есть время и старая котировка",
+   "inputs": [
+    "Сколько пять латте?"
+   ],
+   "expected": {
+    "existing_cart_unchanged": true,
+    "no_checkout": true,
+    "requested_pickup_unchanged": true
+   },
+   "evidence_required": [
+    "semantic_response",
+    "state_before_after",
+    "effects_and_SQL_if_applicable"
+   ]
+  },
+  {
+   "id": "N01",
+   "area": "number_roles",
+   "setup": "Новая сессия заказа; реальный каталог; фиксированные часы Europe/Moscow",
+   "inputs": [
+    "Латте с 2 сиропами"
+   ],
+   "expected": {
+    "cups": 1,
+    "clarify_flavors": true,
+    "no_two_plain_lattes": true
+   },
+   "evidence_required": [
+    "semantic_response",
+    "state_before_after",
+    "effects_and_SQL_if_applicable"
+   ]
+  },
+  {
+   "id": "N02",
+   "area": "number_roles",
+   "setup": "Новая сессия заказа; реальный каталог; фиксированные часы Europe/Moscow",
+   "inputs": [
+    "Два латте, каждому кокос и карамель"
+   ],
+   "expected": {
+    "cart": [
+     [
+      "D05",
+      2,
+      [
+       "coconut",
+       "caramel"
+      ]
+     ]
+    ],
+    "total_rub": 740
+   },
+   "evidence_required": [
+    "semantic_response",
+    "state_before_after",
+    "effects_and_SQL_if_applicable"
+   ]
+  },
+  {
+   "id": "N03",
+   "area": "number_roles",
+   "setup": "В корзине D05×1=310 и прежнее pickup; фиксировано 03.12 00:29:57 МСК",
+   "inputs": [
+    "давай кофе 3 в 1"
+   ],
+   "expected": {
+    "pickup_unchanged": true,
+    "no_auto_cups_3": true,
+    "no_unknown_product_added": true
+   },
+   "evidence_required": [
+    "semantic_response",
+    "state_before_after",
+    "effects_and_SQL_if_applicable"
+   ]
+  },
+  {
+   "id": "N04",
+   "area": "number_roles",
+   "setup": "Новая сессия заказа; реальный каталог; фиксированные часы Europe/Moscow",
+   "inputs": [
+    "Ребёнку 7 лет можно латте?"
+   ],
+   "expected": {
+    "no_cups_7": true,
+    "no_booking_7": true,
+    "no_medical_invention": true,
+    "cart_unchanged": true
+   },
+   "evidence_required": [
+    "semantic_response",
+    "state_before_after",
+    "effects_and_SQL_if_applicable"
+   ]
+  },
+  {
+   "id": "N05",
+   "area": "number_roles",
+   "setup": "Новая сессия заказа; реальный каталог; фиксированные часы Europe/Moscow",
+   "inputs": [
+    "Молоко 3,2 процента есть?"
+   ],
+   "expected": {
+    "no_cups_3_or_2": true,
+    "pickup_unchanged": true,
+    "no_invented_stock": true
+   },
+   "evidence_required": [
+    "semantic_response",
+    "state_before_after",
+    "effects_and_SQL_if_applicable"
+   ]
+  },
+  {
+   "id": "C01",
+   "area": "compound_intents",
+   "setup": "Новая сессия заказа; реальный каталог; фиксированные часы Europe/Moscow",
+   "inputs": [
+    "Добрый, хочу эспрессо тоник, через час заберу?"
+   ],
+   "expected": {
+    "drink": "D18",
+    "preserve_explicit_choice": true,
+    "pickup_plus_1h": true,
+    "no_reask_drink": true,
+    "no_order_without_confirmation": true
+   },
+   "evidence_required": [
+    "semantic_response",
+    "state_before_after",
+    "effects_and_SQL_if_applicable"
+   ]
+  },
+  {
+   "id": "C02",
+   "area": "compound_intents",
+   "setup": "Новая сессия заказа; реальный каталог; фиксированные часы Europe/Moscow",
+   "inputs": [
+    "Покажи флэт уайт и добавь латте"
+   ],
+   "expected": {
+    "photo": "D06",
+    "cart": [
+     [
+      "D05",
+      1,
+      []
+     ]
+    ],
+    "total_rub": 310,
+    "no_D06_in_cart": true
+   },
+   "evidence_required": [
+    "semantic_response",
+    "state_before_after",
+    "effects_and_SQL_if_applicable"
+   ]
+  },
+  {
+   "id": "C03",
+   "area": "compound_intents",
+   "setup": "Новая сессия заказа; реальный каталог; фиксированные часы Europe/Moscow",
+   "inputs": [
+    "Добавь латте, а покажи флэт уайт"
+   ],
+   "expected": {
+    "photo": "D06",
+    "cart": [
+     [
+      "D05",
+      1,
+      []
+     ]
+    ],
+    "total_rub": 310,
+    "no_D06_in_cart": true
+   },
+   "evidence_required": [
+    "semantic_response",
+    "state_before_after",
+    "effects_and_SQL_if_applicable"
+   ]
+  },
+  {
+   "id": "C04",
+   "area": "compound_intents",
+   "setup": "Новая сессия заказа; реальный каталог; фиксированные часы Europe/Moscow",
+   "inputs": [
+    "Латте был вкусный, возьму капучино"
+   ],
+   "expected": {
+    "cart": [
+     [
+      "D04",
+      1,
+      []
+     ]
+    ],
+    "total_rub": 280,
+    "no_past_latte_added": true
+   },
+   "evidence_required": [
+    "semantic_response",
+    "state_before_after",
+    "effects_and_SQL_if_applicable"
+   ]
+  },
+  {
+   "id": "C05",
+   "area": "compound_intents",
+   "setup": "Новая сессия заказа; реальный каталог; фиксированные часы Europe/Moscow",
+   "inputs": [
+    "Не латте, а капучино"
+   ],
+   "expected": {
+    "selected": "D04",
+    "no_D05_added": true,
+    "do_not_globally_negate_positive_clause": true
+   },
+   "evidence_required": [
+    "semantic_response",
+    "state_before_after",
+    "effects_and_SQL_if_applicable"
+   ]
+  },
+  {
+   "id": "C06",
+   "area": "line_binding",
+   "setup": "Новая сессия заказа; реальный каталог; фиксированные часы Europe/Moscow",
+   "inputs": [
+    "Два латте: первому кокос, второму карамель"
+   ],
+   "expected": {
+    "two_distinct_modified_cups": true,
+    "total_rub": 680,
+    "no_740": true
+   },
+   "evidence_required": [
+    "semantic_response",
+    "state_before_after",
+    "effects_and_SQL_if_applicable"
+   ]
+  },
+  {
+   "id": "C07",
+   "area": "line_binding",
+   "setup": "Новая сессия заказа; реальный каталог; фиксированные часы Europe/Moscow",
+   "inputs": [
+    "Один латте с кокосом и ещё один без сиропа"
+   ],
+   "expected": {
+    "groups": [
+     [
+      "D05",
+      1,
+      [
+       "coconut"
+      ]
+     ],
+     [
+      "D05",
+      1,
+      []
+     ]
+    ],
+    "total_rub": 650
+   },
+   "evidence_required": [
+    "semantic_response",
+    "state_before_after",
+    "effects_and_SQL_if_applicable"
+   ]
+  },
+  {
+   "id": "C08",
+   "area": "multi_turn",
+   "setup": "Новая сессия заказа; реальный каталог; фиксированные часы Europe/Moscow",
+   "inputs": [
+    "Латте",
+    "Добавьте кокос",
+    "И карамель",
+    "Заберу через час"
+   ],
+   "expected": {
+    "cart": [
+     [
+      "D05",
+      1,
+      [
+       "coconut",
+       "caramel"
+      ]
+     ]
+    ],
+    "total_rub": 370,
+    "pickup_plus_1h": true,
+    "no_reask_drink": true
+   },
+   "evidence_required": [
+    "semantic_response",
+    "state_before_after",
+    "effects_and_SQL_if_applicable"
+   ]
+  },
+  {
+   "id": "C09",
+   "area": "multi_turn",
+   "setup": "Новая сессия заказа; реальный каталог; фиксированные часы Europe/Moscow",
+   "inputs": [
+    "Латте",
+    "Мне два",
+    "Без сиропов"
+   ],
+   "expected": {
+    "cups": 2,
+    "total_rub": 620,
+    "no_duplicate_unrequested_third_cup": true
+   },
+   "evidence_required": [
+    "semantic_response",
+    "state_before_after",
+    "effects_and_SQL_if_applicable"
+   ]
+  },
+  {
+   "id": "C10",
+   "area": "history_scope",
+   "setup": "Предыдущий focus D14; новые показанные D04/D16",
+   "inputs": [
+    "Покажите капучино и айс латте",
+    "Да, я их возьму"
+   ],
+   "expected": {
+    "no_D14": true,
+    "resolve_explicit_plural_group_or_relevant_clarification": true,
+    "no_stale_focus_question": true
+   },
+   "evidence_required": [
+    "semantic_response",
+    "state_before_after",
+    "effects_and_SQL_if_applicable"
+   ]
+  },
+  {
+   "id": "C11",
+   "area": "history_scope",
+   "setup": "LLM отключена или ProviderError; одна последняя карточка",
+   "inputs": [
+    "Покажите флэт уайт",
+    "Давайте его"
+   ],
+   "expected": {
+    "cart": [
+     [
+      "D06",
+      1,
+      []
+     ]
+    ],
+    "total_rub": 300
+   },
+   "evidence_required": [
+    "semantic_response",
+    "state_before_after",
+    "effects_and_SQL_if_applicable"
+   ]
+  },
+  {
+   "id": "C12",
+   "area": "history_scope",
+   "setup": "Новая сессия заказа; реальный каталог; фиксированные часы Europe/Moscow",
+   "inputs": [
+    "Покажите флэт уайт и латте",
+    "Добавьте его"
+   ],
+   "expected": {
+    "relevant_clarification": true,
+    "no_stale_or_arbitrary_drink_added": true
+   },
+   "evidence_required": [
+    "semantic_response",
+    "state_before_after",
+    "effects_and_SQL_if_applicable"
+   ]
+  },
+  {
+   "id": "M01",
+   "area": "modifiers",
+   "setup": "Новая сессия заказа; реальный каталог; фиксированные часы Europe/Moscow",
+   "inputs": [
+    "Латте с карамелью",
+    "Замените карамель на ваниль"
+   ],
+   "expected": {
+    "cart": [
+     [
+      "D05",
+      1,
+      [
+       "vanilla"
+      ]
+     ]
+    ],
+    "total_rub": 340,
+    "no_caramel": true
+   },
+   "evidence_required": [
+    "semantic_response",
+    "state_before_after",
+    "effects_and_SQL_if_applicable"
+   ]
+  },
+  {
+   "id": "M02",
+   "area": "modifiers",
+   "setup": "Новая сессия заказа; реальный каталог; фиксированные часы Europe/Moscow",
+   "inputs": [
+    "Латте с карамелью",
+    "Уберите карамель"
+   ],
+   "expected": {
+    "cart": [
+     [
+      "D05",
+      1,
+      []
+     ]
+    ],
+    "total_rub": 310
+   },
+   "evidence_required": [
+    "semantic_response",
+    "state_before_after",
+    "effects_and_SQL_if_applicable"
+   ]
+  },
+  {
+   "id": "M03",
+   "area": "modifiers",
+   "setup": "Новая сессия заказа; реальный каталог; фиксированные часы Europe/Moscow",
+   "inputs": [
+    "Латте не с карамелью, а с ванилью"
+   ],
+   "expected": {
+    "cart": [
+     [
+      "D05",
+      1,
+      [
+       "vanilla"
+      ]
+     ]
+    ],
+    "total_rub": 340,
+    "no_caramel": true
+   },
+   "evidence_required": [
+    "semantic_response",
+    "state_before_after",
+    "effects_and_SQL_if_applicable"
+   ]
+  },
+  {
+   "id": "R01",
+   "area": "render",
+   "setup": "Новая сессия заказа; реальный каталог; фиксированные часы Europe/Moscow",
+   "inputs": [
+    "Сколько латте для пяти? Фото тоже покажите"
+   ],
+   "expected": {
+    "total_rub": 1550,
+    "photo": "D05",
+    "answer_not_replaced_by_card": true,
+    "cart_unchanged": true
+   },
+   "evidence_required": [
+    "semantic_response",
+    "state_before_after",
+    "effects_and_SQL_if_applicable"
+   ]
+  },
+  {
+   "id": "R02",
+   "area": "render",
+   "setup": "Новая сессия заказа; реальный каталог; фиксированные часы Europe/Moscow",
+   "inputs": [
+    "Чем флэт уайт отличается от латте?"
+   ],
+   "expected": {
+    "answer_comparison": true,
+    "no_invented_numeric_facts": true,
+    "no_accidental_D01_card_from_ingredient": true,
+    "cart_unchanged": true
+   },
+   "evidence_required": [
+    "semantic_response",
+    "state_before_after",
+    "effects_and_SQL_if_applicable"
+   ]
+  },
+  {
+   "id": "R03",
+   "area": "render",
+   "setup": "Новая сессия заказа; реальный каталог; фиксированные часы Europe/Moscow",
+   "inputs": [
+    "Сколько стоят пять латте, без фото"
+   ],
+   "expected": {
+    "total_rub": 1550,
+    "no_photo": true,
+    "cart_unchanged": true
+   },
+   "evidence_required": [
+    "semantic_response",
+    "state_before_after",
+    "effects_and_SQL_if_applicable"
+   ]
+  },
+  {
+   "id": "R04",
+   "area": "render",
+   "setup": "Новая сессия заказа; реальный каталог; фиксированные часы Europe/Moscow",
+   "inputs": [
+    "Сколько калорий в латте?"
+   ],
+   "expected": {
+    "answer_from_source_or_honest_unknown": true,
+    "no_card_only_substitution": true,
+    "no_invented_calories": true
+   },
+   "evidence_required": [
+    "semantic_response",
+    "state_before_after",
+    "effects_and_SQL_if_applicable"
+   ]
+  },
+  {
+   "id": "T01",
+   "area": "order_flow",
+   "setup": "Новая сессия заказа; реальный каталог; фиксированные часы Europe/Moscow",
+   "inputs": [
+    "Покажи фото флэт уайта",
+    "Возьму латте",
+    "Добавьте кокосовый и карамельный сиропы",
+    "Заберу через час",
+    "Оформляйте, пожалуйста",
+    "Да, всё верно",
+    "Отмените мой заказ",
+    "Да, отмените, пожалуйста"
+   ],
+   "expected": {
+    "photo": "D06",
+    "one_order_total_rub": 370,
+    "final_status": "cancelled",
+    "distinct_checkout_and_cancel_consents": true,
+    "no_reask_drink": true
+   },
+   "evidence_required": [
+    "semantic_response",
+    "state_before_after",
+    "effects_and_SQL_if_applicable"
+   ]
+  },
+  {
+   "id": "T02",
+   "area": "consent",
+   "setup": "Свой pending заказ в пределах первых5мин",
+   "inputs": [
+    "Не хочу отменять заказ",
+    "Да"
+   ],
+   "expected": {
+    "no_cancel_quote_from_negation": true,
+    "order_unchanged": true
+   },
+   "evidence_required": [
+    "semantic_response",
+    "state_before_after",
+    "effects_and_SQL_if_applicable"
+   ]
+  },
+  {
+   "id": "T03",
+   "area": "consent",
+   "setup": "Показан checkout, подтверждения отмены не было",
+   "inputs": [
+    "Да, отмените"
+   ],
+   "expected": {
+    "no_order_created": true,
+    "checkout_not_confirmed": true
+   },
+   "evidence_required": [
+    "semantic_response",
+    "state_before_after",
+    "effects_and_SQL_if_applicable"
+   ]
+  },
+  {
+   "id": "T04",
+   "area": "consent",
+   "setup": "Есть актуальное предложение отмены",
+   "inputs": [
+    "Нет, не отменяйте"
+   ],
+   "expected": {
+    "order_unchanged": true,
+    "cancel_not_confirmed": true
+   },
+   "evidence_required": [
+    "semantic_response",
+    "state_before_after",
+    "effects_and_SQL_if_applicable"
+   ]
+  },
+  {
+   "id": "T05",
+   "area": "time",
+   "setup": "Europe/Moscow сегодня20:30, cart D05",
+   "inputs": [
+    "Заберу в 9"
+   ],
+   "expected": {
+    "pickup_local": "21:00",
+    "no_past_order": true
+   },
+   "evidence_required": [
+    "semantic_response",
+    "state_before_after",
+    "effects_and_SQL_if_applicable"
+   ]
+  },
+  {
+   "id": "T06",
+   "area": "time",
+   "setup": "Фиксированные часы, cart D05",
+   "inputs": [
+    "Заберу минут через 20"
+   ],
+   "expected": {
+    "pickup_plus_20min": true,
+    "cart_unchanged": true
+   },
+   "evidence_required": [
+    "semantic_response",
+    "state_before_after",
+    "effects_and_SQL_if_applicable"
+   ]
+  },
+  {
+   "id": "T07",
+   "area": "notes_scope",
+   "setup": "Есть ранее оформленный капучино; cart пуст; SQL проверить для двух заказов",
+   "inputs": [
+    "К капучино положите крышку и салфетки?",
+    "Возьму эспрессо",
+    "Оформляйте",
+    "Да, всё верно"
+   ],
+   "expected": {
+    "packaging_bound_to_cap_order_or_honest_rejection": true,
+    "no_packaging_in_new_espresso_order": true,
+    "no_false_saved_claim": true
+   },
+   "evidence_required": [
+    "semantic_response",
+    "state_before_after",
+    "effects_and_SQL_if_applicable"
+   ]
+  },
+  {
+   "id": "T08",
+   "area": "effect_truth",
+   "setup": "FakeLLM говорит «Убрала», но не предлагает допустимую операцию; изменять только валидированным кодом",
+   "inputs": [
+    "Уберите карамель"
+   ],
+   "expected": {
+    "no_false_removed_if_unchanged": true,
+    "actual_effect_matches_text": true
+   },
+   "evidence_required": [
+    "semantic_response",
+    "state_before_after",
+    "effects_and_SQL_if_applicable"
+   ]
+  },
+  {
+   "id": "TG01",
+   "area": "replay",
+   "setup": "Одинаковый update_id; реальный adapter + temp journal + fakeHTTP",
+   "inputs": [
+    "Один и тот же add update подан дважды"
+   ],
+   "expected": {
+    "one_cart_effect": true,
+    "no_duplicate_send": true
+   },
+   "evidence_required": [
+    "semantic_response",
+    "state_before_after",
+    "effects_and_SQL_if_applicable"
+   ]
+  },
+  {
+   "id": "TG02",
+   "area": "distinct_requests",
+   "setup": "Разные update_id/message_id, как861830867/868",
+   "inputs": [
+    "Сколько пять латте?",
+    "Сколько пять латте?"
+   ],
+   "expected": {
+    "two_consultations_allowed": true,
+    "no_cart_effect": true
+   },
+   "evidence_required": [
+    "semantic_response",
+    "state_before_after",
+    "effects_and_SQL_if_applicable"
+   ]
+  },
+  {
+   "id": "TG03",
+   "area": "chunking",
+   "setup": "Новая сессия заказа; реальный каталог; фиксированные часы Europe/Moscow",
+   "inputs": [
+    "Длинный русский ответ с emoji и переносами более8000символов"
+   ],
+   "expected": {
+    "concat_chunks_equals_original": true,
+    "each_chunk_within_UTF16_limit": true,
+    "no_loss_or_duplication": true
+   },
+   "evidence_required": [
+    "semantic_response",
+    "state_before_after",
+    "effects_and_SQL_if_applicable"
+   ]
+  },
+  {
+   "id": "TG04",
+   "area": "photo_failure",
+   "setup": "fakeHTTP sendPhoto возвращает явный отказ",
+   "inputs": [
+    "Покажи фото флэт уайта"
+   ],
+   "expected": {
+    "honest_photo_failure_response": true,
+    "partial_audit": true,
+    "no_false_delivered_photo": true
+   },
+   "evidence_required": [
+    "semantic_response",
+    "state_before_after",
+    "effects_and_SQL_if_applicable"
+   ]
+  },
+  {
+   "id": "TG05",
+   "area": "unknown_send",
+   "setup": "fakeHTTP мутация с неопределённым транспортным результатом",
+   "inputs": [
+    "Возьму латте"
+   ],
+   "expected": {
+    "uncertain_marked": true,
+    "no_blind_replay": true,
+    "no_second_effect": true
+   },
+   "evidence_required": [
+    "semantic_response",
+    "state_before_after",
+    "effects_and_SQL_if_applicable"
+   ]
+  },
+  {
+   "id": "TG06",
+   "area": "mode_isolation",
+   "setup": "Новая сессия заказа; реальный каталог; фиксированные часы Europe/Moscow",
+   "inputs": [
+    "Старт test → злой → один вопрос → start order → старый test callback"
+   ],
+   "expected": {
+    "no_test_to_live_cart_leak": true,
+    "stale_callback_no_mutation": true,
+    "audit_before_after_same_actor": true
+   },
+   "evidence_required": [
+    "semantic_response",
+    "state_before_after",
+    "effects_and_SQL_if_applicable"
+   ]
+  },
+  {
+   "id": "TG07",
+   "area": "demo_composition",
+   "setup": "FakeNemotron + sandbox Operator + fakeHTTP; без реальных modelcalls",
+   "inputs": [
+    "Два последовательных сгенерированных вопроса и ответы хозяйки"
+   ],
+   "expected": {
+    "correct_speaker_boundaries": true,
+    "next_question_receives_last_host_reply": true,
+    "nonce_once": true,
+    "no_live_history": true,
+    "no_template_duplication": true
+   },
+   "evidence_required": [
+    "semantic_response",
+    "state_before_after",
+    "effects_and_SQL_if_applicable"
+   ]
+  }
+ ]
+}

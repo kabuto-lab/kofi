@@ -7,3 +7,7 @@ __pycache__/
 runtime/
 *.sqlite*
 *.log
+
+# Local notes, never published
+*.local.html
+evals/out/
