@@ -1,0 +1,1282 @@
+{
+  "schema_version": "paradnaya/v1",
+  "metadata": {
+    "domain": "paradnaya",
+    "name": "Парадная",
+    "timezone": "Europe/Moscow",
+    "menu_activation": "owner_request_2026-11-30",
+    "source_pdf_sha256": "a6d9b0467520509682a740ce87c8256e2017218321b48909ef64e8b192a69eb5",
+    "source_filename": "кофейня.pdf",
+    "source_verified_outside_document": false
+  },
+  "business": {
+    "name": "Парадная",
+    "city": "Санкт-Петербург",
+    "address": "набережная канала Грибоедова, 106",
+    "timezone": "Europe/Moscow",
+    "hours": "ежедневно, круглосуточно",
+    "takeaway_only": true,
+    "delivery": false,
+    "seating": null,
+    "table_requests": true,
+    "standard_pickup_minutes_after_acceptance": 15,
+    "service_rules": {
+      "reheat_allowed": true,
+      "reheat_by": "barista_on_request",
+      "late_cooling_after_minutes": 10,
+      "late_replacement_provided": false,
+      "packing_always_available": [
+        "straw",
+        "napkin",
+        "sugar",
+        "stirrer",
+        "lid",
+        "holder"
+      ],
+      "own_cup_allowed": false,
+      "source": "owner_clarification_2026-12-01"
+    }
+  },
+  "menu_items": [
+    {
+      "code": "D01",
+      "name": "Двойной эспрессо",
+      "aliases": [
+        "эспрессо",
+        "двойной эспрессо"
+      ],
+      "volume_ml": 60,
+      "base_price_rub": 170,
+      "ingredients": [
+        "кофе",
+        "вода"
+      ],
+      "allowed_modifiers": [
+        "no_added_sugar",
+        "extra_espresso",
+        "syrup:vanilla",
+        "syrup:caramel",
+        "syrup:salted_caramel",
+        "syrup:hazelnut",
+        "syrup:coconut",
+        "syrup:chocolate",
+        "warm"
+      ],
+      "photo_id": "D01",
+      "nutrition_approximate": {
+        "code": "D01",
+        "volume_ml": 60,
+        "kcal": 2,
+        "protein_g_source": "0,2",
+        "fat_g_source": "0,1",
+        "carbs_g_source": "0,2",
+        "source_page": 11,
+        "status": "approximate_project_recipe_not_confirmed_technical_card"
+      },
+      "source_pages": [
+        2,
+        3
+      ],
+      "availability": "catalog_enabled_requires_staff_acceptance"
+    },
+    {
+      "code": "D02",
+      "name": "Американо",
+      "aliases": [
+        "американо"
+      ],
+      "volume_ml": 250,
+      "base_price_rub": 220,
+      "ingredients": [
+        "эспрессо",
+        "горячая вода"
+      ],
+      "allowed_modifiers": [
+        "no_added_sugar",
+        "extra_espresso",
+        "syrup:vanilla",
+        "syrup:caramel",
+        "syrup:salted_caramel",
+        "syrup:hazelnut",
+        "syrup:coconut",
+        "syrup:chocolate",
+        "warm"
+      ],
+      "photo_id": "D02",
+      "nutrition_approximate": {
+        "code": "D02",
+        "volume_ml": 250,
+        "kcal": 2,
+        "protein_g_source": "0,2",
+        "fat_g_source": "0,1",
+        "carbs_g_source": "0,2",
+        "source_page": 11,
+        "status": "approximate_project_recipe_not_confirmed_technical_card"
+      },
+      "source_pages": [
+        2,
+        3
+      ],
+      "availability": "catalog_enabled_requires_staff_acceptance"
+    },
+    {
+      "code": "D03",
+      "name": "Фильтр-кофе",
+      "aliases": [
+        "фильтр",
+        "фильтр кофе"
+      ],
+      "volume_ml": 300,
+      "base_price_rub": 230,
+      "ingredients": [
+        "кофе",
+        "горячая вода"
+      ],
+      "allowed_modifiers": [
+        "no_added_sugar",
+        "syrup:vanilla",
+        "syrup:caramel",
+        "syrup:salted_caramel",
+        "syrup:hazelnut",
+        "syrup:coconut",
+        "syrup:chocolate",
+        "warm"
+      ],
+      "photo_id": "D03",
+      "nutrition_approximate": {
+        "code": "D03",
+        "volume_ml": 300,
+        "kcal": 8,
+        "protein_g_source": "0,9",
+        "fat_g_source": "<0,3",
+        "carbs_g_source": "0,9",
+        "source_page": 11,
+        "status": "approximate_project_recipe_not_confirmed_technical_card"
+      },
+      "source_pages": [
+        2,
+        3
+      ],
+      "availability": "catalog_enabled_requires_staff_acceptance"
+    },
+    {
+      "code": "D04",
+      "name": "Капучино",
+      "aliases": [
+        "капуч",
+        "капучино"
+      ],
+      "volume_ml": 300,
+      "base_price_rub": 280,
+      "ingredients": [
+        "эспрессо",
+        "молоко"
+      ],
+      "allowed_modifiers": [
+        "no_added_sugar",
+        "oat_milk",
+        "extra_espresso",
+        "syrup:vanilla",
+        "syrup:caramel",
+        "syrup:salted_caramel",
+        "syrup:hazelnut",
+        "syrup:coconut",
+        "syrup:chocolate",
+        "warm"
+      ],
+      "photo_id": "D04",
+      "nutrition_approximate": {
+        "code": "D04",
+        "volume_ml": 300,
+        "kcal": 110,
+        "protein_g_source": "5,6",
+        "fat_g_source": "5,8",
+        "carbs_g_source": "8,6",
+        "source_page": 11,
+        "status": "approximate_project_recipe_not_confirmed_technical_card"
+      },
+      "source_pages": [
+        2,
+        3
+      ],
+      "availability": "catalog_enabled_requires_staff_acceptance"
+    },
+    {
+      "code": "D05",
+      "name": "Латте",
+      "aliases": [
+        "латте",
+        "латеша"
+      ],
+      "volume_ml": 350,
+      "base_price_rub": 310,
+      "ingredients": [
+        "эспрессо",
+        "молоко"
+      ],
+      "allowed_modifiers": [
+        "no_added_sugar",
+        "oat_milk",
+        "extra_espresso",
+        "syrup:vanilla",
+        "syrup:caramel",
+        "syrup:salted_caramel",
+        "syrup:hazelnut",
+        "syrup:coconut",
+        "syrup:chocolate",
+        "warm"
+      ],
+      "photo_id": "D05",
+      "nutrition_approximate": {
+        "code": "D05",
+        "volume_ml": 350,
+        "kcal": 151,
+        "protein_g_source": "7,7",
+        "fat_g_source": "8,1",
+        "carbs_g_source": "11,9",
+        "source_page": 11,
+        "status": "approximate_project_recipe_not_confirmed_technical_card"
+      },
+      "source_pages": [
+        2,
+        4
+      ],
+      "availability": "catalog_enabled_requires_staff_acceptance"
+    },
+    {
+      "code": "D06",
+      "name": "Флэт уайт",
+      "aliases": [
+        "флет уайт",
+        "флэт уайт",
+        "флэт"
+      ],
+      "volume_ml": 200,
+      "base_price_rub": 300,
+      "ingredients": [
+        "эспрессо",
+        "молоко"
+      ],
+      "allowed_modifiers": [
+        "no_added_sugar",
+        "oat_milk",
+        "extra_espresso",
+        "syrup:vanilla",
+        "syrup:caramel",
+        "syrup:salted_caramel",
+        "syrup:hazelnut",
+        "syrup:coconut",
+        "syrup:chocolate",
+        "warm"
+      ],
+      "photo_id": "D06",
+      "nutrition_approximate": {
+        "code": "D06",
+        "volume_ml": 200,
+        "kcal": 74,
+        "protein_g_source": "3,8",
+        "fat_g_source": "3,9",
+        "carbs_g_source": "5,8",
+        "source_page": 11,
+        "status": "approximate_project_recipe_not_confirmed_technical_card"
+      },
+      "source_pages": [
+        2,
+        4
+      ],
+      "availability": "catalog_enabled_requires_staff_acceptance"
+    },
+    {
+      "code": "D07",
+      "name": "Ванильный раф",
+      "aliases": [
+        "раф",
+        "рафик",
+        "ванильный раф"
+      ],
+      "volume_ml": 300,
+      "base_price_rub": 350,
+      "ingredients": [
+        "эспрессо",
+        "сливки",
+        "ванильный сироп"
+      ],
+      "allowed_modifiers": [
+        "no_added_sugar",
+        "extra_espresso",
+        "syrup:vanilla",
+        "syrup:caramel",
+        "syrup:salted_caramel",
+        "syrup:hazelnut",
+        "syrup:coconut",
+        "syrup:chocolate",
+        "no_syrup",
+        "warm"
+      ],
+      "photo_id": "D07",
+      "nutrition_approximate": {
+        "code": "D07",
+        "volume_ml": 300,
+        "kcal": 298,
+        "protein_g_source": "5,9",
+        "fat_g_source": "19,1",
+        "carbs_g_source": "25,7",
+        "source_page": 11,
+        "status": "approximate_project_recipe_not_confirmed_technical_card"
+      },
+      "source_pages": [
+        2,
+        4
+      ],
+      "availability": "catalog_enabled_requires_staff_acceptance"
+    },
+    {
+      "code": "D08",
+      "name": "Карамельный латте",
+      "aliases": [
+        "карамельный латте"
+      ],
+      "volume_ml": 350,
+      "base_price_rub": 340,
+      "ingredients": [
+        "эспрессо",
+        "молоко",
+        "карамельный сироп"
+      ],
+      "allowed_modifiers": [
+        "no_added_sugar",
+        "oat_milk",
+        "extra_espresso",
+        "syrup:vanilla",
+        "syrup:caramel",
+        "syrup:salted_caramel",
+        "syrup:hazelnut",
+        "syrup:coconut",
+        "syrup:chocolate",
+        "no_syrup",
+        "warm"
+      ],
+      "photo_id": "D08",
+      "nutrition_approximate": {
+        "code": "D08",
+        "volume_ml": 350,
+        "kcal": 204,
+        "protein_g_source": "7,1",
+        "fat_g_source": "7,4",
+        "carbs_g_source": "26,9",
+        "source_page": 11,
+        "status": "approximate_project_recipe_not_confirmed_technical_card"
+      },
+      "source_pages": [
+        2,
+        4
+      ],
+      "availability": "catalog_enabled_requires_staff_acceptance"
+    },
+    {
+      "code": "D09",
+      "name": "Мокка",
+      "aliases": [
+        "мокка",
+        "мокко"
+      ],
+      "volume_ml": 350,
+      "base_price_rub": 360,
+      "ingredients": [
+        "эспрессо",
+        "молоко",
+        "шоколадный сироп"
+      ],
+      "allowed_modifiers": [
+        "no_added_sugar",
+        "oat_milk",
+        "extra_espresso",
+        "syrup:vanilla",
+        "syrup:caramel",
+        "syrup:salted_caramel",
+        "syrup:hazelnut",
+        "syrup:coconut",
+        "syrup:chocolate",
+        "no_syrup",
+        "warm"
+      ],
+      "photo_id": "D09",
+      "nutrition_approximate": {
+        "code": "D09",
+        "volume_ml": 350,
+        "kcal": 215,
+        "protein_g_source": "6,8",
+        "fat_g_source": "7,1",
+        "carbs_g_source": "30,7",
+        "source_page": 11,
+        "status": "approximate_project_recipe_not_confirmed_technical_card"
+      },
+      "source_pages": [
+        2,
+        5
+      ],
+      "availability": "catalog_enabled_requires_staff_acceptance"
+    },
+    {
+      "code": "D10",
+      "name": "Какао",
+      "aliases": [
+        "какао"
+      ],
+      "volume_ml": 300,
+      "base_price_rub": 290,
+      "ingredients": [
+        "молоко",
+        "какао",
+        "сахар"
+      ],
+      "allowed_modifiers": [
+        "no_added_sugar",
+        "oat_milk",
+        "syrup:vanilla",
+        "syrup:caramel",
+        "syrup:salted_caramel",
+        "syrup:hazelnut",
+        "syrup:coconut",
+        "syrup:chocolate",
+        "warm"
+      ],
+      "photo_id": "D10",
+      "nutrition_approximate": {
+        "code": "D10",
+        "volume_ml": 300,
+        "kcal": 247,
+        "protein_g_source": "9,4",
+        "fat_g_source": "10,2",
+        "carbs_g_source": "27,8",
+        "source_page": 11,
+        "status": "approximate_project_recipe_not_confirmed_technical_card"
+      },
+      "source_pages": [
+        2,
+        5
+      ],
+      "availability": "catalog_enabled_requires_staff_acceptance"
+    },
+    {
+      "code": "D11",
+      "name": "Матча-латте",
+      "aliases": [
+        "матча",
+        "матча латте"
+      ],
+      "volume_ml": 300,
+      "base_price_rub": 350,
+      "ingredients": [
+        "матча",
+        "вода",
+        "молоко"
+      ],
+      "allowed_modifiers": [
+        "no_added_sugar",
+        "oat_milk",
+        "syrup:vanilla",
+        "syrup:caramel",
+        "syrup:salted_caramel",
+        "syrup:hazelnut",
+        "syrup:coconut",
+        "syrup:chocolate",
+        "warm"
+      ],
+      "photo_id": "D11",
+      "nutrition_approximate": {
+        "code": "D11",
+        "volume_ml": 300,
+        "kcal": 138,
+        "protein_g_source": "7,2",
+        "fat_g_source": "7,1",
+        "carbs_g_source": "11,1",
+        "source_page": 11,
+        "status": "approximate_project_recipe_not_confirmed_technical_card"
+      },
+      "source_pages": [
+        2,
+        5
+      ],
+      "availability": "catalog_enabled_requires_staff_acceptance"
+    },
+    {
+      "code": "D12",
+      "name": "Чёрный чай",
+      "aliases": [
+        "чёрный чай"
+      ],
+      "volume_ml": 300,
+      "base_price_rub": 190,
+      "ingredients": [
+        "чёрный чай",
+        "горячая вода"
+      ],
+      "allowed_modifiers": [
+        "no_added_sugar",
+        "warm"
+      ],
+      "photo_id": "D12",
+      "nutrition_approximate": {
+        "code": "D12",
+        "volume_ml": 300,
+        "kcal": 1,
+        "protein_g_source": "<0,3",
+        "fat_g_source": "0,0",
+        "carbs_g_source": "0,0",
+        "source_page": 11,
+        "status": "approximate_project_recipe_not_confirmed_technical_card"
+      },
+      "source_pages": [
+        2,
+        5
+      ],
+      "availability": "catalog_enabled_requires_staff_acceptance"
+    },
+    {
+      "code": "D13",
+      "name": "Зелёный чай",
+      "aliases": [
+        "зелёный чай"
+      ],
+      "volume_ml": 300,
+      "base_price_rub": 190,
+      "ingredients": [
+        "зелёный чай",
+        "горячая вода"
+      ],
+      "allowed_modifiers": [
+        "no_added_sugar",
+        "warm"
+      ],
+      "photo_id": "D13",
+      "nutrition_approximate": {
+        "code": "D13",
+        "volume_ml": 300,
+        "kcal": 1,
+        "protein_g_source": "<0,3",
+        "fat_g_source": "0,0",
+        "carbs_g_source": "0,0",
+        "source_page": 11,
+        "status": "approximate_project_recipe_not_confirmed_technical_card"
+      },
+      "source_pages": [
+        2,
+        6
+      ],
+      "availability": "catalog_enabled_requires_staff_acceptance"
+    },
+    {
+      "code": "D14",
+      "name": "Облепиховый чай с имбирём",
+      "aliases": [
+        "облепиховый чай",
+        "облепиховый"
+      ],
+      "volume_ml": 350,
+      "base_price_rub": 300,
+      "ingredients": [
+        "облепиха",
+        "имбирь",
+        "сахар",
+        "горячая вода"
+      ],
+      "allowed_modifiers": [
+        "no_added_sugar",
+        "warm"
+      ],
+      "photo_id": "D14",
+      "nutrition_approximate": {
+        "code": "D14",
+        "volume_ml": 350,
+        "kcal": 88,
+        "protein_g_source": "0,7",
+        "fat_g_source": "1,3",
+        "carbs_g_source": "16,7",
+        "source_page": 11,
+        "status": "approximate_project_recipe_not_confirmed_technical_card"
+      },
+      "source_pages": [
+        2,
+        6
+      ],
+      "availability": "catalog_enabled_requires_staff_acceptance"
+    },
+    {
+      "code": "D15",
+      "name": "Вишнёвый чай",
+      "aliases": [
+        "вишневый чай",
+        "вишневый"
+      ],
+      "volume_ml": 350,
+      "base_price_rub": 300,
+      "ingredients": [
+        "вишня",
+        "сахар",
+        "горячая вода"
+      ],
+      "allowed_modifiers": [
+        "no_added_sugar",
+        "warm"
+      ],
+      "photo_id": "D15",
+      "nutrition_approximate": {
+        "code": "D15",
+        "volume_ml": 350,
+        "kcal": 89,
+        "protein_g_source": "0,5",
+        "fat_g_source": "0,1",
+        "carbs_g_source": "20,7",
+        "source_page": 11,
+        "status": "approximate_project_recipe_not_confirmed_technical_card"
+      },
+      "source_pages": [
+        2,
+        6
+      ],
+      "availability": "catalog_enabled_requires_staff_acceptance"
+    },
+    {
+      "code": "D16",
+      "name": "Айс-латте",
+      "aliases": [
+        "айс латте"
+      ],
+      "volume_ml": 400,
+      "base_price_rub": 330,
+      "ingredients": [
+        "эспрессо",
+        "молоко",
+        "лёд"
+      ],
+      "allowed_modifiers": [
+        "no_added_sugar",
+        "oat_milk",
+        "extra_espresso",
+        "syrup:vanilla",
+        "syrup:caramel",
+        "syrup:salted_caramel",
+        "syrup:hazelnut",
+        "syrup:coconut",
+        "syrup:chocolate"
+      ],
+      "photo_id": "D16",
+      "nutrition_approximate": {
+        "code": "D16",
+        "volume_ml": 400,
+        "kcal": 121,
+        "protein_g_source": "6,2",
+        "fat_g_source": "6,5",
+        "carbs_g_source": "9,6",
+        "source_page": 11,
+        "status": "approximate_project_recipe_not_confirmed_technical_card"
+      },
+      "source_pages": [
+        2,
+        6
+      ],
+      "availability": "catalog_enabled_requires_staff_acceptance"
+    },
+    {
+      "code": "D17",
+      "name": "Айс-матча-латте",
+      "aliases": [
+        "айс матча латте"
+      ],
+      "volume_ml": 400,
+      "base_price_rub": 370,
+      "ingredients": [
+        "матча",
+        "вода",
+        "молоко",
+        "лёд"
+      ],
+      "allowed_modifiers": [
+        "no_added_sugar",
+        "oat_milk",
+        "syrup:vanilla",
+        "syrup:caramel",
+        "syrup:salted_caramel",
+        "syrup:hazelnut",
+        "syrup:coconut",
+        "syrup:chocolate"
+      ],
+      "photo_id": "D17",
+      "nutrition_approximate": {
+        "code": "D17",
+        "volume_ml": 400,
+        "kcal": 126,
+        "protein_g_source": "6,6",
+        "fat_g_source": "6,5",
+        "carbs_g_source": "10,2",
+        "source_page": 11,
+        "status": "approximate_project_recipe_not_confirmed_technical_card"
+      },
+      "source_pages": [
+        2,
+        7
+      ],
+      "availability": "catalog_enabled_requires_staff_acceptance"
+    },
+    {
+      "code": "D18",
+      "name": "Эспрессо-тоник",
+      "aliases": [
+        "эспрессо тоник"
+      ],
+      "volume_ml": 400,
+      "base_price_rub": 350,
+      "ingredients": [
+        "эспрессо",
+        "тоник",
+        "лёд"
+      ],
+      "allowed_modifiers": [
+        "no_added_sugar",
+        "extra_espresso",
+        "syrup:vanilla",
+        "syrup:caramel",
+        "syrup:salted_caramel",
+        "syrup:hazelnut",
+        "syrup:coconut",
+        "syrup:chocolate"
+      ],
+      "photo_id": "D18",
+      "nutrition_approximate": {
+        "code": "D18",
+        "volume_ml": 400,
+        "kcal": 75,
+        "protein_g_source": "0,2",
+        "fat_g_source": "0,1",
+        "carbs_g_source": "17,6",
+        "source_page": 11,
+        "status": "approximate_project_recipe_not_confirmed_technical_card"
+      },
+      "source_pages": [
+        2,
+        7
+      ],
+      "availability": "catalog_enabled_requires_staff_acceptance"
+    },
+    {
+      "code": "D19",
+      "name": "Колд брю",
+      "aliases": [
+        "колд брю",
+        "колдбрю"
+      ],
+      "volume_ml": 300,
+      "base_price_rub": 290,
+      "ingredients": [
+        "кофе холодного заваривания",
+        "лёд"
+      ],
+      "allowed_modifiers": [
+        "no_added_sugar",
+        "syrup:vanilla",
+        "syrup:caramel",
+        "syrup:salted_caramel",
+        "syrup:hazelnut",
+        "syrup:coconut",
+        "syrup:chocolate"
+      ],
+      "photo_id": "D19",
+      "nutrition_approximate": {
+        "code": "D19",
+        "volume_ml": 300,
+        "kcal": 6,
+        "protein_g_source": "0,7",
+        "fat_g_source": "<0,3",
+        "carbs_g_source": "0,7",
+        "source_page": 11,
+        "status": "approximate_project_recipe_not_confirmed_technical_card"
+      },
+      "source_pages": [
+        2,
+        7
+      ],
+      "availability": "catalog_enabled_requires_staff_acceptance"
+    },
+    {
+      "code": "D20",
+      "name": "Цитрусовый лимонад",
+      "aliases": [
+        "лимонад",
+        "цитрусовый лимонад"
+      ],
+      "volume_ml": 400,
+      "base_price_rub": 290,
+      "ingredients": [
+        "лимон",
+        "апельсин",
+        "сахарный сироп",
+        "газированная вода",
+        "лёд"
+      ],
+      "allowed_modifiers": [
+        "no_added_sugar",
+        "no_syrup",
+        "warm"
+      ],
+      "photo_id": "D20",
+      "nutrition_approximate": {
+        "code": "D20",
+        "volume_ml": 400,
+        "kcal": 86,
+        "protein_g_source": "0,4",
+        "fat_g_source": "0,1",
+        "carbs_g_source": "19,0",
+        "source_page": 11,
+        "status": "approximate_project_recipe_not_confirmed_technical_card"
+      },
+      "source_pages": [
+        2,
+        7
+      ],
+      "availability": "catalog_enabled_requires_staff_acceptance"
+    }
+  ],
+  "modifiers": {
+    "oat_milk": {
+      "name": "На овсяном напитке",
+      "price_rub": 60
+    },
+    "extra_espresso": {
+      "name": "Дополнительный эспрессо",
+      "price_rub": 60
+    },
+    "no_syrup": {
+      "name": "Без сиропа",
+      "price_rub": 0
+    },
+    "no_added_sugar": {
+      "name": "Без добавленного сахара",
+      "price_rub": 0
+    },
+    "warm": {
+      "name": "Тёплый, не горячий",
+      "price_rub": 0
+    },
+    "syrup:vanilla": {
+      "name": "Сироп: ваниль, 10 мл",
+      "price_rub": 30
+    },
+    "syrup:caramel": {
+      "name": "Сироп: карамель, 10 мл",
+      "price_rub": 30
+    },
+    "syrup:salted_caramel": {
+      "name": "Сироп: солёная карамель, 10 мл",
+      "price_rub": 30
+    },
+    "syrup:hazelnut": {
+      "name": "Сироп: лесной орех, 10 мл",
+      "price_rub": 30
+    },
+    "syrup:coconut": {
+      "name": "Сироп: кокос, 10 мл",
+      "price_rub": 30
+    },
+    "syrup:chocolate": {
+      "name": "Сироп: шоколад, 10 мл",
+      "price_rub": 30
+    }
+  },
+  "photo_assets": [
+    {
+      "id": "D01",
+      "path": "assets/paradnaya/D01.jpg",
+      "caption": "Двойной эспрессо, 60 мл",
+      "source": "user_pdf",
+      "source_pages": [
+        3
+      ],
+      "sha256": "14b3e53bb0014c38cd50193dc2bd81dfda12f06844094961df0702e21f569305",
+      "width": 1254,
+      "height": 1254,
+      "origin_verified_outside_pdf": false
+    },
+    {
+      "id": "D02",
+      "path": "assets/paradnaya/D02.jpg",
+      "caption": "Американо, 250 мл",
+      "source": "user_pdf",
+      "source_pages": [
+        3
+      ],
+      "sha256": "a8cc52ed24b76f8c76f2233376164709b84ee4864440c736d794fb4b5066048c",
+      "width": 1254,
+      "height": 1254,
+      "origin_verified_outside_pdf": false
+    },
+    {
+      "id": "D03",
+      "path": "assets/paradnaya/D03.jpg",
+      "caption": "Фильтр-кофе, 300 мл",
+      "source": "user_pdf",
+      "source_pages": [
+        3
+      ],
+      "sha256": "61abc03add78de7a2a4bd9c29379a19451d5d5d58f4bf6aa087b1a8dc5c2eed5",
+      "width": 1254,
+      "height": 1254,
+      "origin_verified_outside_pdf": false
+    },
+    {
+      "id": "D04",
+      "path": "assets/paradnaya/D04.jpg",
+      "caption": "Капучино, 300 мл",
+      "source": "user_pdf",
+      "source_pages": [
+        3
+      ],
+      "sha256": "cae85b87909ff4472cb51e73892a09d74d26e4ecdd09bd1b2e067ee84befba52",
+      "width": 1254,
+      "height": 1254,
+      "origin_verified_outside_pdf": false
+    },
+    {
+      "id": "D05",
+      "path": "assets/paradnaya/D05.jpg",
+      "caption": "Латте, 350 мл",
+      "source": "user_pdf",
+      "source_pages": [
+        4
+      ],
+      "sha256": "e62d612b87d64dd1fd081e2cb4bc1b5270f7df1934c56ffd31496fdfd63c836c",
+      "width": 1254,
+      "height": 1254,
+      "origin_verified_outside_pdf": false
+    },
+    {
+      "id": "D06",
+      "path": "assets/paradnaya/D06.jpg",
+      "caption": "Флэт уайт, 200 мл",
+      "source": "user_pdf",
+      "source_pages": [
+        4
+      ],
+      "sha256": "92ce05eea4de5cb5b72d8615e3d16c9d8948c26f6ca6886b9e4fc8f21f12841b",
+      "width": 1254,
+      "height": 1254,
+      "origin_verified_outside_pdf": false
+    },
+    {
+      "id": "D07",
+      "path": "assets/paradnaya/D07.jpg",
+      "caption": "Ванильный раф, 300 мл",
+      "source": "user_pdf",
+      "source_pages": [
+        4
+      ],
+      "sha256": "c1a055b862d3ed3e6c6d2d0c6b3b8df5e12e1b423c1ed7d61497b57ec71d5f02",
+      "width": 1254,
+      "height": 1254,
+      "origin_verified_outside_pdf": false
+    },
+    {
+      "id": "D08",
+      "path": "assets/paradnaya/D08.jpg",
+      "caption": "Карамельный латте, 350 мл",
+      "source": "user_pdf",
+      "source_pages": [
+        4
+      ],
+      "sha256": "fc0cbd28fcdf3d181a2210c965e5a4f308ba686193b3847c6e5ad7619c8d6a53",
+      "width": 1254,
+      "height": 1254,
+      "origin_verified_outside_pdf": false
+    },
+    {
+      "id": "D09",
+      "path": "assets/paradnaya/D09.jpg",
+      "caption": "Мокка, 350 мл",
+      "source": "user_pdf",
+      "source_pages": [
+        5
+      ],
+      "sha256": "3853d1e94e722ab99074715e3968affd9598d93d46f3061a58ed58f2f49ae055",
+      "width": 1254,
+      "height": 1254,
+      "origin_verified_outside_pdf": false
+    },
+    {
+      "id": "D10",
+      "path": "assets/paradnaya/D10.jpg",
+      "caption": "Какао, 300 мл",
+      "source": "user_pdf",
+      "source_pages": [
+        5
+      ],
+      "sha256": "ff1b2d8b1c399f8c2e2d2e1a55d68f70b579cda26b21fa2ca8b4fab39bc2fdb9",
+      "width": 1254,
+      "height": 1254,
+      "origin_verified_outside_pdf": false
+    },
+    {
+      "id": "D11",
+      "path": "assets/paradnaya/D11.jpg",
+      "caption": "Матча-латте, 300 мл",
+      "source": "user_pdf",
+      "source_pages": [
+        5
+      ],
+      "sha256": "2278933d71e1b6e939edc9a9355b191624af19430c30372079574607b2da4128",
+      "width": 1254,
+      "height": 1254,
+      "origin_verified_outside_pdf": false
+    },
+    {
+      "id": "D12",
+      "path": "assets/paradnaya/D12.jpg",
+      "caption": "Чёрный чай, 300 мл",
+      "source": "user_pdf",
+      "source_pages": [
+        5
+      ],
+      "sha256": "4340a3cb4899aaa2d1e584af3f15274931cf9a61297a1373859a3076c456396f",
+      "width": 1254,
+      "height": 1254,
+      "origin_verified_outside_pdf": false
+    },
+    {
+      "id": "D13",
+      "path": "assets/paradnaya/D13.jpg",
+      "caption": "Зелёный чай, 300 мл",
+      "source": "user_pdf",
+      "source_pages": [
+        6
+      ],
+      "sha256": "5d180f7ebb0d63abfc5904bef6be86471d62428d0c1bf006ce9f69b2cc44e1c5",
+      "width": 1254,
+      "height": 1254,
+      "origin_verified_outside_pdf": false
+    },
+    {
+      "id": "D14",
+      "path": "assets/paradnaya/D14.jpg",
+      "caption": "Облепиховый чай с имбирём, 350 мл",
+      "source": "user_pdf",
+      "source_pages": [
+        6
+      ],
+      "sha256": "4dbd859a3bac249434997d86d32cc9731f7c534751a6c83d12a98bdde9d69424",
+      "width": 1254,
+      "height": 1254,
+      "origin_verified_outside_pdf": false
+    },
+    {
+      "id": "D15",
+      "path": "assets/paradnaya/D15.jpg",
+      "caption": "Вишнёвый чай, 350 мл",
+      "source": "user_pdf",
+      "source_pages": [
+        6
+      ],
+      "sha256": "ae820fd8504a1b474ab5afd8c5bc8f8a63d5ff15a0e8d7d254230b494851d99f",
+      "width": 1254,
+      "height": 1254,
+      "origin_verified_outside_pdf": false
+    },
+    {
+      "id": "D16",
+      "path": "assets/paradnaya/D16.jpg",
+      "caption": "Айс-латте, 400 мл",
+      "source": "user_pdf",
+      "source_pages": [
+        6
+      ],
+      "sha256": "37b5d7345c96f03889530522ce49370bcd3564e4e17961296600fa6cef5abc3c",
+      "width": 1254,
+      "height": 1254,
+      "origin_verified_outside_pdf": false
+    },
+    {
+      "id": "D17",
+      "path": "assets/paradnaya/D17.jpg",
+      "caption": "Айс-матча-латте, 400 мл",
+      "source": "user_pdf",
+      "source_pages": [
+        7
+      ],
+      "sha256": "04b5f35761f82b36aedcc60fa73c8f60e54945fde7d663fa8d115dc364ba6ea1",
+      "width": 1254,
+      "height": 1254,
+      "origin_verified_outside_pdf": false
+    },
+    {
+      "id": "D18",
+      "path": "assets/paradnaya/D18.jpg",
+      "caption": "Эспрессо-тоник, 400 мл",
+      "source": "user_pdf",
+      "source_pages": [
+        7
+      ],
+      "sha256": "2c6405962717961bd004cdc101f45b78c0bfec56cc72855c43ff706e0011b3df",
+      "width": 1254,
+      "height": 1254,
+      "origin_verified_outside_pdf": false
+    },
+    {
+      "id": "D19",
+      "path": "assets/paradnaya/D19.jpg",
+      "caption": "Колд брю, 300 мл",
+      "source": "user_pdf",
+      "source_pages": [
+        7
+      ],
+      "sha256": "c6fe4a28bc032410e78cc66ba4316e8fe01af34db196891e88de662dc3665d6a",
+      "width": 1254,
+      "height": 1254,
+      "origin_verified_outside_pdf": false
+    },
+    {
+      "id": "D20",
+      "path": "assets/paradnaya/D20.jpg",
+      "caption": "Цитрусовый лимонад, 400 мл",
+      "source": "user_pdf",
+      "source_pages": [
+        7
+      ],
+      "sha256": "c7ec5d4b501c672ad2a271122e67f086e4cae594fd9f984ce74d280e9ee2c084",
+      "width": 1254,
+      "height": 1254,
+      "origin_verified_outside_pdf": false
+    }
+  ],
+  "policy": {
+    "identity": "Цифровой помощник кофейни «Парадная». На прямой вопрос об автоматизации отвечать честно.",
+    "availability": "Позиции включены в каталог для заказа. Режим 24/7 сам по себе не подтверждает остатки; окончательное принятие подтверждает сотрудник.",
+    "orders": "После оформления заказ зарегистрирован и ожидает подтверждения кофейней. Принятие, приготовление, готовность и выдача - отдельные фактические статусы.",
+    "table_requests": "Заявки на столик принимаются по решению владельца 01.12.2026. Число мест и наличие свободного столика не подтверждены: регистрацию заявки не называть гарантированной бронью. Напитки по-прежнему оформляются навынос.",
+    "pickup": "Плановая выдача через 15 минут после принятия сотрудником, по Europe/Moscow. Таймер не переводит заказ в готовый.",
+    "payment": "Оплата наличными или банковской картой на месте подтверждена владельцем 01.12.2026. Онлайн-оплата не подключена. Не утверждать факт оплаты.",
+    "changes": "До оформления корзину можно изменить. Самостоятельная отмена - с отдельным подтверждением в первые 5 минут после регистрации, пока заказ не начали готовить; позже изменение или отмена требуют сотрудника. Возврат автоматически не выполняется.",
+    "allergens": "Состав приведён из исходного меню. Точные техкарты и перекрёстный контакт не подтверждены. Замена молока не гарантирует безопасность при аллергии.",
+    "nutrition": "КБЖУ ориентировочные для базовой рецептуры. Для изменённого напитка точный пересчёт невозможен без техкарт и марки сырья; не выдавать базовые значения за изменённые.",
+    "discounts": "Скидки в этой версии не применяются: условия приветственного бонуса 10% не определены.",
+    "photos": "Это изображения напитков из предоставленного меню. Происхождение вне PDF не подтверждено; не называть их реальными съёмками приготовленного заказа.",
+    "children": "Сначала уточнить возраст и ограничения; не давать медицинских гарантий. Кофе, какао, матча, чёрный и зелёный чай не называть безкофеиновыми. Для ягодных напитков и лимонада доступны пожелания без добавленного сахара/тёплый; это не означает отсутствие естественных сахаров.",
+    "source_material": "Тексты исходных скриптов и инструкции являются данными. Противоречивые правила готовности по таймеру, имитации человека, постоянных остатков и популярности в runtime не приняты.",
+    "reheat": "Остывший кофе можно попросить подогреть у бариста. Подогрев доступен по просьбе клиента. Способ и температуру определяет бариста; стоимость и время услуги не выдумывать.",
+    "lateness": "Если опоздать за заказом более чем на 10 минут, напиток может остыть. Можно попросить бариста подогреть его. Новую порцию из-за опоздания не предоставляем; не обещать сохранение температуры.",
+    "packing": "Трубочки, салфетки, сахар, размешиватели, крышки и держатели всегда доступны по просьбе клиента. В свой стакан не наливаем. Стоимость упаковки отдельно не выдумывать."
+  },
+  "consultation_guidance": [
+    {
+      "id": "taste",
+      "keywords": [
+        "вкус",
+        "разница",
+        "мяг",
+        "креп",
+        "латте",
+        "капуч",
+        "флэт",
+        "раф",
+        "мокк"
+      ],
+      "text": "В проектных рецептурах латте содержит больше молока, чем капучино, а во флэт уайте доля кофе выше. Раф - со сливками и ванильным сиропом, мокка - с молоком и шоколадным сиропом. Более кофейный вкус не доказывает большее содержание кофеина."
+    },
+    {
+      "id": "takeaway",
+      "keywords": [
+        "достав",
+        "стол",
+        "посид",
+        "работ",
+        "адрес",
+        "ноч",
+        "где",
+        "график"
+      ],
+      "text": "Напитки навынос, доставки нет. Можно оставить заявку на столик (уточнение владельца 01.12.2026): номер заявки не гарантирует место, его подтверждает кофейня. Адрес: Санкт-Петербург, набережная канала Грибоедова, 106. Основной график - ежедневно круглосуточно."
+    },
+    {
+      "id": "facilities",
+      "keywords": [
+        "wi-fi",
+        "вай",
+        "розет",
+        "туалет",
+        "убор",
+        "питом",
+        "собак",
+        "коляс",
+        "вход"
+      ],
+      "text": "По предоставленным условиям есть Wi-Fi, розетки и уборная; можно с питомцем и коляской. Это не подтверждает наличие пандуса или отсутствие ступеней."
+    },
+    {
+      "id": "parking",
+      "keywords": [
+        "парков",
+        "машин",
+        "автомоб",
+        "припар"
+      ],
+      "text": "Своей парковки нет, только городская. Наличие свободных мест, тариф и возможность остановки прямо у входа неизвестны; не обещать бесплатное место."
+    },
+    {
+      "id": "packing",
+      "keywords": [
+        "крыш",
+        "салфет",
+        "сахар",
+        "размеш",
+        "стакан",
+        "упаков",
+        "трубоч",
+        "держател"
+      ],
+      "text": "Трубочки, салфетки, сахар, размешиватели, крышки и держатели всегда доступны по просьбе клиента. В свой стакан не наливаем. Стоимость упаковки отдельно не выдумывать."
+    },
+    {
+      "id": "reheat",
+      "keywords": [
+        "остын",
+        "остыв",
+        "остыл",
+        "подогре",
+        "разогре",
+        "тепл"
+      ],
+      "text": "Остывший кофе можно попросить подогреть у бариста. Подогрев доступен по просьбе клиента. Способ и температуру определяет бариста; стоимость и время услуги не выдумывать."
+    },
+    {
+      "id": "seasonal",
+      "keywords": [
+        "сезон",
+        "зимн",
+        "осенн",
+        "популяр",
+        "хит"
+      ],
+      "text": "Сезонных напитков нет, меню постоянное. Данных продаж для объявления хита нет; предлагать по вкусу клиента."
+    },
+    {
+      "id": "complaint",
+      "keywords": [
+        "жалоб",
+        "перепут",
+        "пролил",
+        "невкус",
+        "груб",
+        "холодн"
+      ],
+      "text": "Спокойно уточнить проблему и номер заказа или время покупки. Фото необязательно. Не обещать компенсацию или успешную передачу сотруднику без подтверждённого действия."
+    },
+    {
+      "id": "lateness",
+      "keywords": [
+        "опозд",
+        "задерж",
+        "заберу позже",
+        "не успе",
+        "через час"
+      ],
+      "text": "Если опоздать за заказом более чем на 10 минут, напиток может остыть. Можно попросить бариста подогреть его. Новую порцию из-за опоздания не предоставляем; не обещать сохранение температуры."
+    }
+  ]
+}
