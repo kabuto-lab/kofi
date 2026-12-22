@@ -1,4 +1,4 @@
-"""Select an explicit domain pack without mixing its runtime with legacy demos."""
+"""Check the catalog schema and build the operator for it."""
 
 import json
 from pathlib import Path
@@ -10,18 +10,15 @@ def catalog_kind(catalog_path):
         raise ValueError("Catalog must be an object")
     if data.get("schema_version") == "paradnaya/v1":
         return "paradnaya"
-    if data.get("schema_version") == 1:
-        return "legacy"
     raise ValueError("Unsupported catalog schema")
 
 
 def operator_state_filename(catalog_path):
-    return "paradnaya.sqlite" if catalog_kind(catalog_path) == "paradnaya" else "operator.sqlite"
+    catalog_kind(catalog_path)
+    return "paradnaya.sqlite"
 
 
 def create_operator(catalog_path, state_path, llm=None):
-    if catalog_kind(catalog_path) == "paradnaya":
-        from .paradnaya import Operator
-    else:
-        from .engine import Operator
+    catalog_kind(catalog_path)
+    from .paradnaya import Operator
     return Operator(catalog_path, state_path, llm=llm)
