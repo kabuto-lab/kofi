@@ -47,8 +47,9 @@ class ParadnayaCatalog:
         """
         if not isinstance(code, str) or code not in self.items:
             raise ValueError("Unknown drink")
-        if type(quantity) is not int or not 1 <= quantity <= 20:
-            raise ValueError("Quantity must be an integer from 1 to 20")
+        # per line up to the whole-order limit (40 cups).
+        if type(quantity) is not int or not 1 <= quantity <= 40:
+            raise ValueError("Quantity must be an integer from 1 to 40")
         if modifiers is None:
             modifiers = []
         if (not isinstance(modifiers, list)
@@ -92,12 +93,25 @@ class ParadnayaCatalog:
                 "quantity": quantity, "unit_price_rub": price, "modifiers": modifiers,
                 "ingredients": ingredients, "notes": notes}
 
-    def snapshot(self, query=""):
+    def modifier_effects(self):
+        """Pure ingredient differences from the actual single-modifier recipe."""
+        result = {}
+        for code, item in self.items.items():
+            base = self.price_line(code)['ingredients']
+            result[code] = {}
+            for modifier in item['allowed_modifiers']:
+                variant = self.price_line(code, modifiers=[modifier])['ingredients']
+                result[code][modifier] = {
+                    'removed': [x for x in base if x not in variant],
+                    'added': [x for x in variant if x not in base]}
+        return result
+
+    def snapshot(self, query="", *, all_guidance=False):
         """Compact trusted facts, without executing the PDF's raw instructions."""
         query = query.casefold().replace("ё", "е") if isinstance(query, str) else ""
         guidance = []
         for topic in self.data.get("consultation_guidance", []):
-            if any(word.casefold().replace("ё", "е") in query for word in topic["keywords"]):
+            if all_guidance or any(word.casefold().replace("ё", "е") in query for word in topic["keywords"]):
                 guidance.append({"id": topic["id"], "text": topic["text"]})
         menu = [{key: copy.deepcopy(item[key]) for key in (
             "code", "name", "volume_ml", "base_price_rub", "ingredients",
@@ -106,4 +120,4 @@ class ParadnayaCatalog:
         return {"business": copy.deepcopy(self.data["business"]),
                 "policy": copy.deepcopy(self.data["policy"]),
                 "menu_items": menu, "modifiers": copy.deepcopy(self.modifiers),
-                "photo_ids": list(self.photos), "consultation_guidance": guidance[:6]}
+                "photo_ids": list(self.photos), "consultation_guidance": guidance if all_guidance else guidance[:6]}

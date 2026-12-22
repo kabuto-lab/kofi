@@ -189,7 +189,7 @@ def pickup_time(text, now=None):
             raise TimeRequestError(DATE_ERROR) from None
     result = datetime.combine(day, datetime.min.time(), ZONE).replace(hour=hour, minute=minute)
     if not period and not date and not tomorrow and 1 <= hour <= 11 and result <= now:
-        # Owner decision 02.12: an ambiguous "в 9" means the nearest future 9 o'clock (21:00 tonight).
+        # an ambiguous "в 9" means the nearest future 9 o'clock (21:00 tonight).
         evening = result + timedelta(hours=12)
         if evening > now:
             result = evening

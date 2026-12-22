@@ -17,7 +17,7 @@ from core.paradnaya import Operator
 
 
 ROOT = Path(__file__).resolve().parents[1]
-CUSTOMER = "telegram:9061642584:111"
+CUSTOMER = "telegram:1234567890:111"
 
 
 class RepeatingModel:
@@ -226,8 +226,8 @@ class ScreenshotRegressions(unittest.TestCase):
         self.assertEqual(len(confirms), 1)
         self.assertIn("18:30", quote["text"])
         key = confirms[0]
-        self.operator.handle_callback("telegram:9061642584:222", key)
-        self.assertEqual(self.operator.store.list_bookings("telegram:9061642584:222"), [])
+        self.operator.handle_callback("telegram:1234567890:222", key)
+        self.assertEqual(self.operator.store.list_bookings("telegram:1234567890:222"), [])
         result = self.operator.handle_callback(CUSTOMER, key)
         self.assertRegex(result["text"], r"№\d+")
         bookings = self.operator.store.list_bookings(CUSTOMER)
@@ -253,7 +253,7 @@ class ScreenshotRegressions(unittest.TestCase):
         self.assertEqual(len(confirms), 1)
         self.assertEqual(self.orders()[0]["status"], "pending", "Asking to cancel is not confirmation")
         key = confirms[0]
-        self.operator.handle_callback("telegram:9061642584:222", key)
+        self.operator.handle_callback("telegram:1234567890:222", key)
         self.assertEqual(self.orders()[0]["status"], "pending")
         self.operator.handle_callback(CUSTOMER, key)
         self.assertEqual(self.orders()[0]["status"], "cancelled")
@@ -284,7 +284,7 @@ class ScreenshotRegressions(unittest.TestCase):
                 if b["callback_data"].startswith("p:bookcancel:")]
         self.assertEqual(len(keys), 1)
         self.assertEqual(self.operator.store.list_bookings(CUSTOMER)[0]["status"], "pending")
-        self.operator.handle_callback("telegram:9061642584:222", keys[0])
+        self.operator.handle_callback("telegram:1234567890:222", keys[0])
         self.assertEqual(self.operator.store.list_bookings(CUSTOMER)[0]["status"], "pending")
         self.operator.handle_callback(CUSTOMER, keys[0])
         self.assertEqual(self.operator.store.list_bookings(CUSTOMER)[0]["status"], "cancelled")
@@ -300,15 +300,15 @@ class ScreenshotRegressions(unittest.TestCase):
                    if b["callback_data"].startswith("p:bookconfirm:"))
         self.operator.handle_callback(CUSTOMER, key)
         bid = self.operator.store.list_bookings(CUSTOMER)[0]["id"]
-        denied = self.operator.handle("telegram:9061642584:222", "/staff")
+        denied = self.operator.handle("telegram:1234567890:222", "/staff")
         self.assertNotIn("Заявки на столик:", denied["text"])
         self.assertNotIn("p:staffbookingview:", str(denied.get("reply_markup", {})))
-        staff = self.operator.handle("telegram:9061642584:900", "/staff")
+        staff = self.operator.handle("telegram:1234567890:900", "/staff")
         self.assertIn("Заявки на столик:", staff["text"])
         self.assertIn(f"p:staffbookingview:{bid}", str(staff.get("reply_markup", {})))
-        self.operator.handle_callback("telegram:9061642584:222", f"p:staffbooking:{bid}:accepted")
+        self.operator.handle_callback("telegram:1234567890:222", f"p:staffbooking:{bid}:accepted")
         self.assertEqual(self.operator.store.list_bookings(CUSTOMER)[0]["status"], "pending")
-        self.operator.handle_callback("telegram:9061642584:900", f"p:staffbooking:{bid}:accepted")
+        self.operator.handle_callback("telegram:1234567890:900", f"p:staffbooking:{bid}:accepted")
         self.assertEqual(self.operator.store.list_bookings(CUSTOMER)[0]["status"], "accepted")
 
     def test_direct_creation_phrase_reaches_real_quote_instead_of_empty_cart(self):

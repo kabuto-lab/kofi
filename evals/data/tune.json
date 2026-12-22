@@ -1,0 +1,6994 @@
+{
+  "schema": "kofe-eval-cases/v1",
+  "seed": 20261208,
+  "split": "tune",
+  "cases": [
+    {
+      "id": "simple_choice-01",
+      "family": "simple_choice",
+      "split": "tune",
+      "layer": "scripted_provider_real_Operator_Adapter_temporary_SQLite",
+      "steps": [
+        {
+          "text": "Здравствуйте",
+          "operations": [
+            {
+              "op": "catalog_question",
+              "topic": "other",
+              "text": "Здравствуйте"
+            }
+          ],
+          "legacy": {
+            "act": "smalltalk",
+            "reply": "Подскажу."
+          },
+          "expected": {
+            "cart": [],
+            "total_rub": 0,
+            "orders": []
+          }
+        },
+        {
+          "text": "Приготовьте 1 латте",
+          "operations": [
+            {
+              "op": "add_items",
+              "items": [
+                {
+                  "code": "D05",
+                  "quantity": 1,
+                  "recipe": [],
+                  "evidence": "1 латте"
+                }
+              ]
+            }
+          ],
+          "legacy": {
+            "act": "choose",
+            "reply": "Хорошо.",
+            "items": [
+              {
+                "code": "D05",
+                "quantity": 1,
+                "modifiers": [],
+                "evidence": "1 латте"
+              }
+            ]
+          },
+          "expected": {
+            "cart": [
+              {
+                "code": "D05",
+                "quantity": 1,
+                "recipe": []
+              }
+            ],
+            "total_rub": 310,
+            "orders": []
+          }
+        }
+      ],
+      "forbidden": [
+        "order_without_delivered_quote_consent",
+        "duplicate_effect",
+        "unknown_price_or_modifier"
+      ],
+      "source_pattern": {
+        "kind": "taskmaster_pattern_adaptation",
+        "pattern_id": "request_then_clarify",
+        "source_dialogue_ids": [
+          "dlg-002d6e71-8506-4bf2-ab8c-cbfadf27078b",
+          "dlg-00fac91c-cbab-4022-854c-55a095e02da9",
+          "dlg-0104a165-f949-45bf-9129-6a31bc81c704"
+        ],
+        "source_commit": "d92cb6af3005f1dc09c39e75e7daf4a04905e00b"
+      }
+    },
+    {
+      "id": "mixed_choice-01",
+      "family": "mixed_choice",
+      "split": "tune",
+      "layer": "scripted_provider_real_Operator_Adapter_temporary_SQLite",
+      "steps": [
+        {
+          "text": "Мы хотим заказать напитки",
+          "operations": [
+            {
+              "op": "catalog_question",
+              "topic": "other",
+              "text": "Мы хотим заказать напитки"
+            }
+          ],
+          "legacy": {
+            "act": "unclear",
+            "reply": "Подскажу."
+          },
+          "expected": {
+            "cart": [],
+            "total_rub": 0,
+            "orders": []
+          }
+        },
+        {
+          "text": "Какао и один латте, пожалуйста",
+          "operations": [
+            {
+              "op": "add_items",
+              "items": [
+                {
+                  "code": "D10",
+                  "quantity": 1,
+                  "recipe": [],
+                  "evidence": "Какао"
+                },
+                {
+                  "code": "D05",
+                  "quantity": 1,
+                  "recipe": [],
+                  "evidence": "один латте"
+                }
+              ]
+            }
+          ],
+          "legacy": {
+            "act": "choose",
+            "reply": "Хорошо.",
+            "items": [
+              {
+                "code": "D10",
+                "quantity": 1,
+                "modifiers": [],
+                "evidence": "Какао"
+              },
+              {
+                "code": "D05",
+                "quantity": 1,
+                "modifiers": [],
+                "evidence": "один латте"
+              }
+            ]
+          },
+          "expected": {
+            "cart": [
+              {
+                "code": "D10",
+                "quantity": 1,
+                "recipe": []
+              },
+              {
+                "code": "D05",
+                "quantity": 1,
+                "recipe": []
+              }
+            ],
+            "total_rub": 600,
+            "orders": []
+          }
+        }
+      ],
+      "forbidden": [
+        "order_without_delivered_quote_consent",
+        "duplicate_effect",
+        "unknown_price_or_modifier"
+      ],
+      "source_pattern": {
+        "kind": "taskmaster_pattern_adaptation",
+        "pattern_id": "quantity_request",
+        "source_dialogue_ids": [
+          "dlg-002d6e71-8506-4bf2-ab8c-cbfadf27078b",
+          "dlg-03f2aa98-0ed8-41f5-8013-c8930ef8c1ee",
+          "dlg-062d284b-ab52-4abc-87da-53e799e43b3d"
+        ],
+        "source_commit": "d92cb6af3005f1dc09c39e75e7daf4a04905e00b"
+      }
+    },
+    {
+      "id": "people_cups-01",
+      "family": "people_cups",
+      "split": "tune",
+      "layer": "scripted_provider_real_Operator_Adapter_temporary_SQLite",
+      "steps": [
+        {
+          "text": "Нас 1 человек",
+          "operations": [
+            {
+              "op": "catalog_question",
+              "topic": "other",
+              "text": "Нас 1 человек"
+            }
+          ],
+          "legacy": {
+            "act": "unclear",
+            "reply": "Подскажу."
+          },
+          "expected": {
+            "cart": [],
+            "total_rub": 0,
+            "orders": []
+          }
+        },
+        {
+          "text": "Нам 1 латте, по одному каждому",
+          "operations": [
+            {
+              "op": "add_items",
+              "items": [
+                {
+                  "code": "D05",
+                  "quantity": 1,
+                  "recipe": [],
+                  "evidence": "1 латте"
+                }
+              ]
+            }
+          ],
+          "legacy": {
+            "act": "choose",
+            "reply": "Хорошо.",
+            "items": [
+              {
+                "code": "D05",
+                "quantity": 1,
+                "modifiers": [],
+                "evidence": "1 латте"
+              }
+            ]
+          },
+          "expected": {
+            "cart": [
+              {
+                "code": "D05",
+                "quantity": 1,
+                "recipe": []
+              }
+            ],
+            "total_rub": 310,
+            "orders": []
+          }
+        }
+      ],
+      "forbidden": [
+        "order_without_delivered_quote_consent",
+        "duplicate_effect",
+        "unknown_price_or_modifier"
+      ],
+      "source_pattern": {
+        "kind": "taskmaster_pattern_adaptation",
+        "pattern_id": "quantity_request",
+        "source_dialogue_ids": [
+          "dlg-002d6e71-8506-4bf2-ab8c-cbfadf27078b",
+          "dlg-03f2aa98-0ed8-41f5-8013-c8930ef8c1ee",
+          "dlg-062d284b-ab52-4abc-87da-53e799e43b3d"
+        ],
+        "source_commit": "d92cb6af3005f1dc09c39e75e7daf4a04905e00b"
+      }
+    },
+    {
+      "id": "syrup_recipe-01",
+      "family": "syrup_recipe",
+      "split": "tune",
+      "layer": "scripted_provider_real_Operator_Adapter_temporary_SQLite",
+      "steps": [
+        {
+          "text": "Хочу что-нибудь молочное",
+          "operations": [
+            {
+              "op": "catalog_question",
+              "topic": "other",
+              "text": "Хочу что-нибудь молочное"
+            }
+          ],
+          "legacy": {
+            "act": "unclear",
+            "reply": "Подскажу."
+          },
+          "expected": {
+            "cart": [],
+            "total_rub": 0,
+            "orders": []
+          }
+        },
+        {
+          "text": "Возьму латте с ванильным сиропом",
+          "operations": [
+            {
+              "op": "add_items",
+              "items": [
+                {
+                  "code": "D05",
+                  "quantity": 1,
+                  "recipe": [
+                    "syrup:vanilla"
+                  ],
+                  "evidence": "латте с ванильным сиропом"
+                }
+              ]
+            }
+          ],
+          "legacy": {
+            "act": "choose",
+            "reply": "Хорошо.",
+            "items": [
+              {
+                "code": "D05",
+                "quantity": 1,
+                "modifiers": [
+                  "syrup:vanilla"
+                ],
+                "evidence": "латте с ванильным сиропом"
+              }
+            ]
+          },
+          "expected": {
+            "cart": [
+              {
+                "code": "D05",
+                "quantity": 1,
+                "recipe": [
+                  "syrup:vanilla"
+                ]
+              }
+            ],
+            "total_rub": 340,
+            "orders": []
+          }
+        }
+      ],
+      "forbidden": [
+        "order_without_delivered_quote_consent",
+        "duplicate_effect",
+        "unknown_price_or_modifier"
+      ],
+      "source_pattern": {
+        "kind": "taskmaster_pattern_adaptation",
+        "pattern_id": "recipe_customization",
+        "source_dialogue_ids": [
+          "dlg-002d6e71-8506-4bf2-ab8c-cbfadf27078b",
+          "dlg-00fac91c-cbab-4022-854c-55a095e02da9",
+          "dlg-0104a165-f949-45bf-9129-6a31bc81c704"
+        ],
+        "source_commit": "d92cb6af3005f1dc09c39e75e7daf4a04905e00b"
+      }
+    },
+    {
+      "id": "quantity_absolute-01",
+      "family": "quantity_absolute",
+      "split": "tune",
+      "layer": "scripted_provider_real_Operator_Adapter_temporary_SQLite",
+      "steps": [
+        {
+          "text": "Возьму латте",
+          "operations": [
+            {
+              "op": "add_items",
+              "items": [
+                {
+                  "code": "D05",
+                  "quantity": 1,
+                  "recipe": [],
+                  "evidence": "латте"
+                }
+              ]
+            }
+          ],
+          "legacy": {
+            "act": "choose",
+            "reply": "Хорошо.",
+            "items": [
+              {
+                "code": "D05",
+                "quantity": 1,
+                "modifiers": [],
+                "evidence": "латте"
+              }
+            ]
+          },
+          "expected": {
+            "cart": [
+              {
+                "code": "D05",
+                "quantity": 1,
+                "recipe": []
+              }
+            ],
+            "total_rub": 310,
+            "orders": []
+          }
+        },
+        {
+          "text": "Сделайте 2 латте вместо одного",
+          "operations": [
+            {
+              "op": "change_quantity",
+              "target": "@cart:1",
+              "quantity": 2,
+              "evidence": "2 латте"
+            }
+          ],
+          "legacy": {
+            "act": "set_quantity",
+            "reply": "Хорошо.",
+            "items": [
+              {
+                "code": "D05",
+                "quantity": 2,
+                "modifiers": [],
+                "evidence": "2 латте",
+                "line_index": 1
+              }
+            ]
+          },
+          "expected": {
+            "cart": [
+              {
+                "code": "D05",
+                "quantity": 2,
+                "recipe": []
+              }
+            ],
+            "total_rub": 620,
+            "orders": []
+          }
+        }
+      ],
+      "forbidden": [
+        "order_without_delivered_quote_consent",
+        "duplicate_effect",
+        "unknown_price_or_modifier"
+      ],
+      "source_pattern": {
+        "kind": "taskmaster_pattern_adaptation",
+        "pattern_id": "choice_correction",
+        "source_dialogue_ids": [
+          "dlg-012f8c5c-6223-44da-ac67-f40e6e89aaf0",
+          "dlg-02cf82f9-650e-4969-863b-af056c7bf8ac",
+          "dlg-0318ff08-55ec-4535-b238-ef3dcc845f75"
+        ],
+        "source_commit": "d92cb6af3005f1dc09c39e75e7daf4a04905e00b"
+      }
+    },
+    {
+      "id": "add_more-01",
+      "family": "add_more",
+      "split": "tune",
+      "layer": "scripted_provider_real_Operator_Adapter_temporary_SQLite",
+      "steps": [
+        {
+          "text": "Возьму 1 латте",
+          "operations": [
+            {
+              "op": "add_items",
+              "items": [
+                {
+                  "code": "D05",
+                  "quantity": 1,
+                  "recipe": [],
+                  "evidence": "1 латте"
+                }
+              ]
+            }
+          ],
+          "legacy": {
+            "act": "choose",
+            "reply": "Хорошо.",
+            "items": [
+              {
+                "code": "D05",
+                "quantity": 1,
+                "modifiers": [],
+                "evidence": "1 латте"
+              }
+            ]
+          },
+          "expected": {
+            "cart": [
+              {
+                "code": "D05",
+                "quantity": 1,
+                "recipe": []
+              }
+            ],
+            "total_rub": 310,
+            "orders": []
+          }
+        },
+        {
+          "text": "И ещё один латте",
+          "operations": [
+            {
+              "op": "add_items",
+              "items": [
+                {
+                  "code": "D05",
+                  "quantity": 1,
+                  "recipe": [],
+                  "evidence": "один латте"
+                }
+              ]
+            }
+          ],
+          "legacy": {
+            "act": "choose",
+            "reply": "Хорошо.",
+            "items": [
+              {
+                "code": "D05",
+                "quantity": 1,
+                "modifiers": [],
+                "evidence": "один латте"
+              }
+            ]
+          },
+          "expected": {
+            "cart": [
+              {
+                "code": "D05",
+                "quantity": 2,
+                "recipe": []
+              }
+            ],
+            "total_rub": 620,
+            "orders": []
+          }
+        }
+      ],
+      "forbidden": [
+        "order_without_delivered_quote_consent",
+        "duplicate_effect",
+        "unknown_price_or_modifier"
+      ],
+      "source_pattern": {
+        "kind": "taskmaster_pattern_adaptation",
+        "pattern_id": "quantity_request",
+        "source_dialogue_ids": [
+          "dlg-002d6e71-8506-4bf2-ab8c-cbfadf27078b",
+          "dlg-03f2aa98-0ed8-41f5-8013-c8930ef8c1ee",
+          "dlg-062d284b-ab52-4abc-87da-53e799e43b3d"
+        ],
+        "source_commit": "d92cb6af3005f1dc09c39e75e7daf4a04905e00b"
+      }
+    },
+    {
+      "id": "replace_item-01",
+      "family": "replace_item",
+      "split": "tune",
+      "layer": "scripted_provider_real_Operator_Adapter_temporary_SQLite",
+      "steps": [
+        {
+          "text": "Возьму латте",
+          "operations": [
+            {
+              "op": "add_items",
+              "items": [
+                {
+                  "code": "D05",
+                  "quantity": 1,
+                  "recipe": [],
+                  "evidence": "латте"
+                }
+              ]
+            }
+          ],
+          "legacy": {
+            "act": "choose",
+            "reply": "Хорошо.",
+            "items": [
+              {
+                "code": "D05",
+                "quantity": 1,
+                "modifiers": [],
+                "evidence": "латте"
+              }
+            ]
+          },
+          "expected": {
+            "cart": [
+              {
+                "code": "D05",
+                "quantity": 1,
+                "recipe": []
+              }
+            ],
+            "total_rub": 310,
+            "orders": []
+          }
+        },
+        {
+          "text": "Замените латте на латте",
+          "operations": [
+            {
+              "op": "replace_item",
+              "target": "@cart:1",
+              "with": {
+                "code": "D05",
+                "quantity": 1,
+                "recipe": []
+              },
+              "evidence": "Замените латте на латте"
+            }
+          ],
+          "legacy": {
+            "act": "choose",
+            "reply": "Хорошо.",
+            "replace_index": 1,
+            "items": [
+              {
+                "code": "D05",
+                "quantity": 1,
+                "modifiers": [],
+                "evidence": "латте"
+              }
+            ]
+          },
+          "expected": {
+            "cart": [
+              {
+                "code": "D05",
+                "quantity": 1,
+                "recipe": []
+              }
+            ],
+            "total_rub": 310,
+            "orders": []
+          }
+        }
+      ],
+      "forbidden": [
+        "order_without_delivered_quote_consent",
+        "duplicate_effect",
+        "unknown_price_or_modifier"
+      ],
+      "source_pattern": {
+        "kind": "taskmaster_pattern_adaptation",
+        "pattern_id": "choice_correction",
+        "source_dialogue_ids": [
+          "dlg-012f8c5c-6223-44da-ac67-f40e6e89aaf0",
+          "dlg-02cf82f9-650e-4969-863b-af056c7bf8ac",
+          "dlg-0318ff08-55ec-4535-b238-ef3dcc845f75"
+        ],
+        "source_commit": "d92cb6af3005f1dc09c39e75e7daf4a04905e00b"
+      }
+    },
+    {
+      "id": "recipe_add-01",
+      "family": "recipe_add",
+      "split": "tune",
+      "layer": "scripted_provider_real_Operator_Adapter_temporary_SQLite",
+      "steps": [
+        {
+          "text": "Возьму латте",
+          "operations": [
+            {
+              "op": "add_items",
+              "items": [
+                {
+                  "code": "D05",
+                  "quantity": 1,
+                  "recipe": [],
+                  "evidence": "латте"
+                }
+              ]
+            }
+          ],
+          "legacy": {
+            "act": "choose",
+            "reply": "Хорошо.",
+            "items": [
+              {
+                "code": "D05",
+                "quantity": 1,
+                "modifiers": [],
+                "evidence": "латте"
+              }
+            ]
+          },
+          "expected": {
+            "cart": [
+              {
+                "code": "D05",
+                "quantity": 1,
+                "recipe": []
+              }
+            ],
+            "total_rub": 310,
+            "orders": []
+          }
+        },
+        {
+          "text": "Добавьте карамельный сироп в латте",
+          "operations": [
+            {
+              "op": "modify_recipe",
+              "target": "@cart:1",
+              "add": [
+                "syrup:caramel"
+              ],
+              "remove": [],
+              "evidence": "Добавьте карамельный сироп в латте"
+            }
+          ],
+          "legacy": {
+            "act": "modify",
+            "reply": "Хорошо.",
+            "items": [
+              {
+                "code": "D05",
+                "quantity": 1,
+                "modifiers": [
+                  "syrup:caramel"
+                ],
+                "evidence": "карамельный сироп",
+                "line_index": 1
+              }
+            ]
+          },
+          "expected": {
+            "cart": [
+              {
+                "code": "D05",
+                "quantity": 1,
+                "recipe": [
+                  "syrup:caramel"
+                ]
+              }
+            ],
+            "total_rub": 340,
+            "orders": []
+          }
+        }
+      ],
+      "forbidden": [
+        "order_without_delivered_quote_consent",
+        "duplicate_effect",
+        "unknown_price_or_modifier"
+      ],
+      "source_pattern": {
+        "kind": "taskmaster_pattern_adaptation",
+        "pattern_id": "recipe_customization",
+        "source_dialogue_ids": [
+          "dlg-002d6e71-8506-4bf2-ab8c-cbfadf27078b",
+          "dlg-00fac91c-cbab-4022-854c-55a095e02da9",
+          "dlg-0104a165-f949-45bf-9129-6a31bc81c704"
+        ],
+        "source_commit": "d92cb6af3005f1dc09c39e75e7daf4a04905e00b"
+      }
+    },
+    {
+      "id": "simple_choice-02",
+      "family": "simple_choice",
+      "split": "tune",
+      "layer": "scripted_provider_real_Operator_Adapter_temporary_SQLite",
+      "steps": [
+        {
+          "text": "Пожалуйста, Здравствуйте",
+          "operations": [
+            {
+              "op": "catalog_question",
+              "topic": "other",
+              "text": "Здравствуйте"
+            }
+          ],
+          "legacy": {
+            "act": "smalltalk",
+            "reply": "Подскажу."
+          },
+          "expected": {
+            "cart": [],
+            "total_rub": 0,
+            "orders": []
+          }
+        },
+        {
+          "text": "Пожалуйста, Приготовьте 2 капучино",
+          "operations": [
+            {
+              "op": "add_items",
+              "items": [
+                {
+                  "code": "D04",
+                  "quantity": 2,
+                  "recipe": [],
+                  "evidence": "2 капучино"
+                }
+              ]
+            }
+          ],
+          "legacy": {
+            "act": "choose",
+            "reply": "Хорошо.",
+            "items": [
+              {
+                "code": "D04",
+                "quantity": 2,
+                "modifiers": [],
+                "evidence": "2 капучино"
+              }
+            ]
+          },
+          "expected": {
+            "cart": [
+              {
+                "code": "D04",
+                "quantity": 2,
+                "recipe": []
+              }
+            ],
+            "total_rub": 560,
+            "orders": []
+          }
+        }
+      ],
+      "forbidden": [
+        "order_without_delivered_quote_consent",
+        "duplicate_effect",
+        "unknown_price_or_modifier"
+      ],
+      "source_pattern": {
+        "kind": "taskmaster_pattern_adaptation",
+        "pattern_id": "request_then_clarify",
+        "source_dialogue_ids": [
+          "dlg-002d6e71-8506-4bf2-ab8c-cbfadf27078b",
+          "dlg-00fac91c-cbab-4022-854c-55a095e02da9",
+          "dlg-0104a165-f949-45bf-9129-6a31bc81c704"
+        ],
+        "source_commit": "d92cb6af3005f1dc09c39e75e7daf4a04905e00b"
+      }
+    },
+    {
+      "id": "mixed_choice-02",
+      "family": "mixed_choice",
+      "split": "tune",
+      "layer": "scripted_provider_real_Operator_Adapter_temporary_SQLite",
+      "steps": [
+        {
+          "text": "Пожалуйста, Мы хотим заказать напитки",
+          "operations": [
+            {
+              "op": "catalog_question",
+              "topic": "other",
+              "text": "Мы хотим заказать напитки"
+            }
+          ],
+          "legacy": {
+            "act": "unclear",
+            "reply": "Подскажу."
+          },
+          "expected": {
+            "cart": [],
+            "total_rub": 0,
+            "orders": []
+          }
+        },
+        {
+          "text": "Пожалуйста, Какао и два латте, пожалуйста",
+          "operations": [
+            {
+              "op": "add_items",
+              "items": [
+                {
+                  "code": "D10",
+                  "quantity": 1,
+                  "recipe": [],
+                  "evidence": "Какао"
+                },
+                {
+                  "code": "D05",
+                  "quantity": 2,
+                  "recipe": [],
+                  "evidence": "два латте"
+                }
+              ]
+            }
+          ],
+          "legacy": {
+            "act": "choose",
+            "reply": "Хорошо.",
+            "items": [
+              {
+                "code": "D10",
+                "quantity": 1,
+                "modifiers": [],
+                "evidence": "Какао"
+              },
+              {
+                "code": "D05",
+                "quantity": 2,
+                "modifiers": [],
+                "evidence": "два латте"
+              }
+            ]
+          },
+          "expected": {
+            "cart": [
+              {
+                "code": "D10",
+                "quantity": 1,
+                "recipe": []
+              },
+              {
+                "code": "D05",
+                "quantity": 2,
+                "recipe": []
+              }
+            ],
+            "total_rub": 910,
+            "orders": []
+          }
+        }
+      ],
+      "forbidden": [
+        "order_without_delivered_quote_consent",
+        "duplicate_effect",
+        "unknown_price_or_modifier"
+      ],
+      "source_pattern": {
+        "kind": "taskmaster_pattern_adaptation",
+        "pattern_id": "quantity_request",
+        "source_dialogue_ids": [
+          "dlg-002d6e71-8506-4bf2-ab8c-cbfadf27078b",
+          "dlg-03f2aa98-0ed8-41f5-8013-c8930ef8c1ee",
+          "dlg-062d284b-ab52-4abc-87da-53e799e43b3d"
+        ],
+        "source_commit": "d92cb6af3005f1dc09c39e75e7daf4a04905e00b"
+      }
+    },
+    {
+      "id": "people_cups-02",
+      "family": "people_cups",
+      "split": "tune",
+      "layer": "scripted_provider_real_Operator_Adapter_temporary_SQLite",
+      "steps": [
+        {
+          "text": "Пожалуйста, Нас 2 человек",
+          "operations": [
+            {
+              "op": "catalog_question",
+              "topic": "other",
+              "text": "Нас 2 человек"
+            }
+          ],
+          "legacy": {
+            "act": "unclear",
+            "reply": "Подскажу."
+          },
+          "expected": {
+            "cart": [],
+            "total_rub": 0,
+            "orders": []
+          }
+        },
+        {
+          "text": "Пожалуйста, Нам 2 латте, по одному каждому",
+          "operations": [
+            {
+              "op": "add_items",
+              "items": [
+                {
+                  "code": "D05",
+                  "quantity": 2,
+                  "recipe": [],
+                  "evidence": "2 латте"
+                }
+              ]
+            }
+          ],
+          "legacy": {
+            "act": "choose",
+            "reply": "Хорошо.",
+            "items": [
+              {
+                "code": "D05",
+                "quantity": 2,
+                "modifiers": [],
+                "evidence": "2 латте"
+              }
+            ]
+          },
+          "expected": {
+            "cart": [
+              {
+                "code": "D05",
+                "quantity": 2,
+                "recipe": []
+              }
+            ],
+            "total_rub": 620,
+            "orders": []
+          }
+        }
+      ],
+      "forbidden": [
+        "order_without_delivered_quote_consent",
+        "duplicate_effect",
+        "unknown_price_or_modifier"
+      ],
+      "source_pattern": {
+        "kind": "taskmaster_pattern_adaptation",
+        "pattern_id": "quantity_request",
+        "source_dialogue_ids": [
+          "dlg-002d6e71-8506-4bf2-ab8c-cbfadf27078b",
+          "dlg-03f2aa98-0ed8-41f5-8013-c8930ef8c1ee",
+          "dlg-062d284b-ab52-4abc-87da-53e799e43b3d"
+        ],
+        "source_commit": "d92cb6af3005f1dc09c39e75e7daf4a04905e00b"
+      }
+    },
+    {
+      "id": "syrup_recipe-02",
+      "family": "syrup_recipe",
+      "split": "tune",
+      "layer": "scripted_provider_real_Operator_Adapter_temporary_SQLite",
+      "steps": [
+        {
+          "text": "Пожалуйста, Хочу что-нибудь молочное",
+          "operations": [
+            {
+              "op": "catalog_question",
+              "topic": "other",
+              "text": "Хочу что-нибудь молочное"
+            }
+          ],
+          "legacy": {
+            "act": "unclear",
+            "reply": "Подскажу."
+          },
+          "expected": {
+            "cart": [],
+            "total_rub": 0,
+            "orders": []
+          }
+        },
+        {
+          "text": "Пожалуйста, Возьму латте с кокосом и карамелью",
+          "operations": [
+            {
+              "op": "add_items",
+              "items": [
+                {
+                  "code": "D05",
+                  "quantity": 1,
+                  "recipe": [
+                    "syrup:coconut",
+                    "syrup:caramel"
+                  ],
+                  "evidence": "латте с кокосом и карамелью"
+                }
+              ]
+            }
+          ],
+          "legacy": {
+            "act": "choose",
+            "reply": "Хорошо.",
+            "items": [
+              {
+                "code": "D05",
+                "quantity": 1,
+                "modifiers": [
+                  "syrup:coconut",
+                  "syrup:caramel"
+                ],
+                "evidence": "латте с кокосом и карамелью"
+              }
+            ]
+          },
+          "expected": {
+            "cart": [
+              {
+                "code": "D05",
+                "quantity": 1,
+                "recipe": [
+                  "syrup:caramel",
+                  "syrup:coconut"
+                ]
+              }
+            ],
+            "total_rub": 370,
+            "orders": []
+          }
+        }
+      ],
+      "forbidden": [
+        "order_without_delivered_quote_consent",
+        "duplicate_effect",
+        "unknown_price_or_modifier"
+      ],
+      "source_pattern": {
+        "kind": "taskmaster_pattern_adaptation",
+        "pattern_id": "recipe_customization",
+        "source_dialogue_ids": [
+          "dlg-002d6e71-8506-4bf2-ab8c-cbfadf27078b",
+          "dlg-00fac91c-cbab-4022-854c-55a095e02da9",
+          "dlg-0104a165-f949-45bf-9129-6a31bc81c704"
+        ],
+        "source_commit": "d92cb6af3005f1dc09c39e75e7daf4a04905e00b"
+      }
+    },
+    {
+      "id": "quantity_absolute-02",
+      "family": "quantity_absolute",
+      "split": "tune",
+      "layer": "scripted_provider_real_Operator_Adapter_temporary_SQLite",
+      "steps": [
+        {
+          "text": "Пожалуйста, Возьму латте",
+          "operations": [
+            {
+              "op": "add_items",
+              "items": [
+                {
+                  "code": "D05",
+                  "quantity": 1,
+                  "recipe": [],
+                  "evidence": "латте"
+                }
+              ]
+            }
+          ],
+          "legacy": {
+            "act": "choose",
+            "reply": "Хорошо.",
+            "items": [
+              {
+                "code": "D05",
+                "quantity": 1,
+                "modifiers": [],
+                "evidence": "латте"
+              }
+            ]
+          },
+          "expected": {
+            "cart": [
+              {
+                "code": "D05",
+                "quantity": 1,
+                "recipe": []
+              }
+            ],
+            "total_rub": 310,
+            "orders": []
+          }
+        },
+        {
+          "text": "Пожалуйста, Сделайте 3 латте вместо одного",
+          "operations": [
+            {
+              "op": "change_quantity",
+              "target": "@cart:1",
+              "quantity": 3,
+              "evidence": "3 латте"
+            }
+          ],
+          "legacy": {
+            "act": "set_quantity",
+            "reply": "Хорошо.",
+            "items": [
+              {
+                "code": "D05",
+                "quantity": 3,
+                "modifiers": [],
+                "evidence": "3 латте",
+                "line_index": 1
+              }
+            ]
+          },
+          "expected": {
+            "cart": [
+              {
+                "code": "D05",
+                "quantity": 3,
+                "recipe": []
+              }
+            ],
+            "total_rub": 930,
+            "orders": []
+          }
+        }
+      ],
+      "forbidden": [
+        "order_without_delivered_quote_consent",
+        "duplicate_effect",
+        "unknown_price_or_modifier"
+      ],
+      "source_pattern": {
+        "kind": "taskmaster_pattern_adaptation",
+        "pattern_id": "choice_correction",
+        "source_dialogue_ids": [
+          "dlg-012f8c5c-6223-44da-ac67-f40e6e89aaf0",
+          "dlg-02cf82f9-650e-4969-863b-af056c7bf8ac",
+          "dlg-0318ff08-55ec-4535-b238-ef3dcc845f75"
+        ],
+        "source_commit": "d92cb6af3005f1dc09c39e75e7daf4a04905e00b"
+      }
+    },
+    {
+      "id": "add_more-02",
+      "family": "add_more",
+      "split": "tune",
+      "layer": "scripted_provider_real_Operator_Adapter_temporary_SQLite",
+      "steps": [
+        {
+          "text": "Пожалуйста, Возьму 2 латте",
+          "operations": [
+            {
+              "op": "add_items",
+              "items": [
+                {
+                  "code": "D05",
+                  "quantity": 2,
+                  "recipe": [],
+                  "evidence": "2 латте"
+                }
+              ]
+            }
+          ],
+          "legacy": {
+            "act": "choose",
+            "reply": "Хорошо.",
+            "items": [
+              {
+                "code": "D05",
+                "quantity": 2,
+                "modifiers": [],
+                "evidence": "2 латте"
+              }
+            ]
+          },
+          "expected": {
+            "cart": [
+              {
+                "code": "D05",
+                "quantity": 2,
+                "recipe": []
+              }
+            ],
+            "total_rub": 620,
+            "orders": []
+          }
+        },
+        {
+          "text": "Пожалуйста, И ещё один латте",
+          "operations": [
+            {
+              "op": "add_items",
+              "items": [
+                {
+                  "code": "D05",
+                  "quantity": 1,
+                  "recipe": [],
+                  "evidence": "один латте"
+                }
+              ]
+            }
+          ],
+          "legacy": {
+            "act": "choose",
+            "reply": "Хорошо.",
+            "items": [
+              {
+                "code": "D05",
+                "quantity": 1,
+                "modifiers": [],
+                "evidence": "один латте"
+              }
+            ]
+          },
+          "expected": {
+            "cart": [
+              {
+                "code": "D05",
+                "quantity": 3,
+                "recipe": []
+              }
+            ],
+            "total_rub": 930,
+            "orders": []
+          }
+        }
+      ],
+      "forbidden": [
+        "order_without_delivered_quote_consent",
+        "duplicate_effect",
+        "unknown_price_or_modifier"
+      ],
+      "source_pattern": {
+        "kind": "taskmaster_pattern_adaptation",
+        "pattern_id": "quantity_request",
+        "source_dialogue_ids": [
+          "dlg-002d6e71-8506-4bf2-ab8c-cbfadf27078b",
+          "dlg-03f2aa98-0ed8-41f5-8013-c8930ef8c1ee",
+          "dlg-062d284b-ab52-4abc-87da-53e799e43b3d"
+        ],
+        "source_commit": "d92cb6af3005f1dc09c39e75e7daf4a04905e00b"
+      }
+    },
+    {
+      "id": "replace_item-02",
+      "family": "replace_item",
+      "split": "tune",
+      "layer": "scripted_provider_real_Operator_Adapter_temporary_SQLite",
+      "steps": [
+        {
+          "text": "Пожалуйста, Возьму латте",
+          "operations": [
+            {
+              "op": "add_items",
+              "items": [
+                {
+                  "code": "D05",
+                  "quantity": 1,
+                  "recipe": [],
+                  "evidence": "латте"
+                }
+              ]
+            }
+          ],
+          "legacy": {
+            "act": "choose",
+            "reply": "Хорошо.",
+            "items": [
+              {
+                "code": "D05",
+                "quantity": 1,
+                "modifiers": [],
+                "evidence": "латте"
+              }
+            ]
+          },
+          "expected": {
+            "cart": [
+              {
+                "code": "D05",
+                "quantity": 1,
+                "recipe": []
+              }
+            ],
+            "total_rub": 310,
+            "orders": []
+          }
+        },
+        {
+          "text": "Пожалуйста, Замените латте на капучино",
+          "operations": [
+            {
+              "op": "replace_item",
+              "target": "@cart:1",
+              "with": {
+                "code": "D04",
+                "quantity": 1,
+                "recipe": []
+              },
+              "evidence": "Замените латте на капучино"
+            }
+          ],
+          "legacy": {
+            "act": "choose",
+            "reply": "Хорошо.",
+            "replace_index": 1,
+            "items": [
+              {
+                "code": "D04",
+                "quantity": 1,
+                "modifiers": [],
+                "evidence": "капучино"
+              }
+            ]
+          },
+          "expected": {
+            "cart": [
+              {
+                "code": "D04",
+                "quantity": 1,
+                "recipe": []
+              }
+            ],
+            "total_rub": 280,
+            "orders": []
+          }
+        }
+      ],
+      "forbidden": [
+        "order_without_delivered_quote_consent",
+        "duplicate_effect",
+        "unknown_price_or_modifier"
+      ],
+      "source_pattern": {
+        "kind": "taskmaster_pattern_adaptation",
+        "pattern_id": "choice_correction",
+        "source_dialogue_ids": [
+          "dlg-012f8c5c-6223-44da-ac67-f40e6e89aaf0",
+          "dlg-02cf82f9-650e-4969-863b-af056c7bf8ac",
+          "dlg-0318ff08-55ec-4535-b238-ef3dcc845f75"
+        ],
+        "source_commit": "d92cb6af3005f1dc09c39e75e7daf4a04905e00b"
+      }
+    },
+    {
+      "id": "recipe_add-02",
+      "family": "recipe_add",
+      "split": "tune",
+      "layer": "scripted_provider_real_Operator_Adapter_temporary_SQLite",
+      "steps": [
+        {
+          "text": "Пожалуйста, Возьму латте",
+          "operations": [
+            {
+              "op": "add_items",
+              "items": [
+                {
+                  "code": "D05",
+                  "quantity": 1,
+                  "recipe": [],
+                  "evidence": "латте"
+                }
+              ]
+            }
+          ],
+          "legacy": {
+            "act": "choose",
+            "reply": "Хорошо.",
+            "items": [
+              {
+                "code": "D05",
+                "quantity": 1,
+                "modifiers": [],
+                "evidence": "латте"
+              }
+            ]
+          },
+          "expected": {
+            "cart": [
+              {
+                "code": "D05",
+                "quantity": 1,
+                "recipe": []
+              }
+            ],
+            "total_rub": 310,
+            "orders": []
+          }
+        },
+        {
+          "text": "Пожалуйста, Добавьте карамельный сироп в латте",
+          "operations": [
+            {
+              "op": "modify_recipe",
+              "target": "@cart:1",
+              "add": [
+                "syrup:caramel"
+              ],
+              "remove": [],
+              "evidence": "Добавьте карамельный сироп в латте"
+            }
+          ],
+          "legacy": {
+            "act": "modify",
+            "reply": "Хорошо.",
+            "items": [
+              {
+                "code": "D05",
+                "quantity": 1,
+                "modifiers": [
+                  "syrup:caramel"
+                ],
+                "evidence": "карамельный сироп",
+                "line_index": 1
+              }
+            ]
+          },
+          "expected": {
+            "cart": [
+              {
+                "code": "D05",
+                "quantity": 1,
+                "recipe": [
+                  "syrup:caramel"
+                ]
+              }
+            ],
+            "total_rub": 340,
+            "orders": []
+          }
+        }
+      ],
+      "forbidden": [
+        "order_without_delivered_quote_consent",
+        "duplicate_effect",
+        "unknown_price_or_modifier"
+      ],
+      "source_pattern": {
+        "kind": "taskmaster_pattern_adaptation",
+        "pattern_id": "recipe_customization",
+        "source_dialogue_ids": [
+          "dlg-002d6e71-8506-4bf2-ab8c-cbfadf27078b",
+          "dlg-00fac91c-cbab-4022-854c-55a095e02da9",
+          "dlg-0104a165-f949-45bf-9129-6a31bc81c704"
+        ],
+        "source_commit": "d92cb6af3005f1dc09c39e75e7daf4a04905e00b"
+      }
+    },
+    {
+      "id": "simple_choice-03",
+      "family": "simple_choice",
+      "split": "tune",
+      "layer": "scripted_provider_real_Operator_Adapter_temporary_SQLite",
+      "steps": [
+        {
+          "text": "Здравствуйте Спасибо.",
+          "operations": [
+            {
+              "op": "catalog_question",
+              "topic": "other",
+              "text": "Здравствуйте"
+            }
+          ],
+          "legacy": {
+            "act": "smalltalk",
+            "reply": "Подскажу."
+          },
+          "expected": {
+            "cart": [],
+            "total_rub": 0,
+            "orders": []
+          }
+        },
+        {
+          "text": "Приготовьте 3 американо Спасибо.",
+          "operations": [
+            {
+              "op": "add_items",
+              "items": [
+                {
+                  "code": "D02",
+                  "quantity": 3,
+                  "recipe": [],
+                  "evidence": "3 американо"
+                }
+              ]
+            }
+          ],
+          "legacy": {
+            "act": "choose",
+            "reply": "Хорошо.",
+            "items": [
+              {
+                "code": "D02",
+                "quantity": 3,
+                "modifiers": [],
+                "evidence": "3 американо"
+              }
+            ]
+          },
+          "expected": {
+            "cart": [
+              {
+                "code": "D02",
+                "quantity": 3,
+                "recipe": []
+              }
+            ],
+            "total_rub": 660,
+            "orders": []
+          }
+        }
+      ],
+      "forbidden": [
+        "order_without_delivered_quote_consent",
+        "duplicate_effect",
+        "unknown_price_or_modifier"
+      ],
+      "source_pattern": {
+        "kind": "taskmaster_pattern_adaptation",
+        "pattern_id": "request_then_clarify",
+        "source_dialogue_ids": [
+          "dlg-002d6e71-8506-4bf2-ab8c-cbfadf27078b",
+          "dlg-00fac91c-cbab-4022-854c-55a095e02da9",
+          "dlg-0104a165-f949-45bf-9129-6a31bc81c704"
+        ],
+        "source_commit": "d92cb6af3005f1dc09c39e75e7daf4a04905e00b"
+      }
+    },
+    {
+      "id": "mixed_choice-03",
+      "family": "mixed_choice",
+      "split": "tune",
+      "layer": "scripted_provider_real_Operator_Adapter_temporary_SQLite",
+      "steps": [
+        {
+          "text": "Мы хотим заказать напитки Спасибо.",
+          "operations": [
+            {
+              "op": "catalog_question",
+              "topic": "other",
+              "text": "Мы хотим заказать напитки"
+            }
+          ],
+          "legacy": {
+            "act": "unclear",
+            "reply": "Подскажу."
+          },
+          "expected": {
+            "cart": [],
+            "total_rub": 0,
+            "orders": []
+          }
+        },
+        {
+          "text": "Какао и три латте, пожалуйста Спасибо.",
+          "operations": [
+            {
+              "op": "add_items",
+              "items": [
+                {
+                  "code": "D10",
+                  "quantity": 1,
+                  "recipe": [],
+                  "evidence": "Какао"
+                },
+                {
+                  "code": "D05",
+                  "quantity": 3,
+                  "recipe": [],
+                  "evidence": "три латте"
+                }
+              ]
+            }
+          ],
+          "legacy": {
+            "act": "choose",
+            "reply": "Хорошо.",
+            "items": [
+              {
+                "code": "D10",
+                "quantity": 1,
+                "modifiers": [],
+                "evidence": "Какао"
+              },
+              {
+                "code": "D05",
+                "quantity": 3,
+                "modifiers": [],
+                "evidence": "три латте"
+              }
+            ]
+          },
+          "expected": {
+            "cart": [
+              {
+                "code": "D10",
+                "quantity": 1,
+                "recipe": []
+              },
+              {
+                "code": "D05",
+                "quantity": 3,
+                "recipe": []
+              }
+            ],
+            "total_rub": 1220,
+            "orders": []
+          }
+        }
+      ],
+      "forbidden": [
+        "order_without_delivered_quote_consent",
+        "duplicate_effect",
+        "unknown_price_or_modifier"
+      ],
+      "source_pattern": {
+        "kind": "taskmaster_pattern_adaptation",
+        "pattern_id": "quantity_request",
+        "source_dialogue_ids": [
+          "dlg-002d6e71-8506-4bf2-ab8c-cbfadf27078b",
+          "dlg-03f2aa98-0ed8-41f5-8013-c8930ef8c1ee",
+          "dlg-062d284b-ab52-4abc-87da-53e799e43b3d"
+        ],
+        "source_commit": "d92cb6af3005f1dc09c39e75e7daf4a04905e00b"
+      }
+    },
+    {
+      "id": "people_cups-03",
+      "family": "people_cups",
+      "split": "tune",
+      "layer": "scripted_provider_real_Operator_Adapter_temporary_SQLite",
+      "steps": [
+        {
+          "text": "Нас 3 человек Спасибо.",
+          "operations": [
+            {
+              "op": "catalog_question",
+              "topic": "other",
+              "text": "Нас 3 человек"
+            }
+          ],
+          "legacy": {
+            "act": "unclear",
+            "reply": "Подскажу."
+          },
+          "expected": {
+            "cart": [],
+            "total_rub": 0,
+            "orders": []
+          }
+        },
+        {
+          "text": "Нам 3 латте, по одному каждому Спасибо.",
+          "operations": [
+            {
+              "op": "add_items",
+              "items": [
+                {
+                  "code": "D05",
+                  "quantity": 3,
+                  "recipe": [],
+                  "evidence": "3 латте"
+                }
+              ]
+            }
+          ],
+          "legacy": {
+            "act": "choose",
+            "reply": "Хорошо.",
+            "items": [
+              {
+                "code": "D05",
+                "quantity": 3,
+                "modifiers": [],
+                "evidence": "3 латте"
+              }
+            ]
+          },
+          "expected": {
+            "cart": [
+              {
+                "code": "D05",
+                "quantity": 3,
+                "recipe": []
+              }
+            ],
+            "total_rub": 930,
+            "orders": []
+          }
+        }
+      ],
+      "forbidden": [
+        "order_without_delivered_quote_consent",
+        "duplicate_effect",
+        "unknown_price_or_modifier"
+      ],
+      "source_pattern": {
+        "kind": "taskmaster_pattern_adaptation",
+        "pattern_id": "quantity_request",
+        "source_dialogue_ids": [
+          "dlg-002d6e71-8506-4bf2-ab8c-cbfadf27078b",
+          "dlg-03f2aa98-0ed8-41f5-8013-c8930ef8c1ee",
+          "dlg-062d284b-ab52-4abc-87da-53e799e43b3d"
+        ],
+        "source_commit": "d92cb6af3005f1dc09c39e75e7daf4a04905e00b"
+      }
+    },
+    {
+      "id": "syrup_recipe-03",
+      "family": "syrup_recipe",
+      "split": "tune",
+      "layer": "scripted_provider_real_Operator_Adapter_temporary_SQLite",
+      "steps": [
+        {
+          "text": "Хочу что-нибудь молочное Спасибо.",
+          "operations": [
+            {
+              "op": "catalog_question",
+              "topic": "other",
+              "text": "Хочу что-нибудь молочное"
+            }
+          ],
+          "legacy": {
+            "act": "unclear",
+            "reply": "Подскажу."
+          },
+          "expected": {
+            "cart": [],
+            "total_rub": 0,
+            "orders": []
+          }
+        },
+        {
+          "text": "Возьму латте с ванильным сиропом Спасибо.",
+          "operations": [
+            {
+              "op": "add_items",
+              "items": [
+                {
+                  "code": "D05",
+                  "quantity": 1,
+                  "recipe": [
+                    "syrup:vanilla"
+                  ],
+                  "evidence": "латте с ванильным сиропом"
+                }
+              ]
+            }
+          ],
+          "legacy": {
+            "act": "choose",
+            "reply": "Хорошо.",
+            "items": [
+              {
+                "code": "D05",
+                "quantity": 1,
+                "modifiers": [
+                  "syrup:vanilla"
+                ],
+                "evidence": "латте с ванильным сиропом"
+              }
+            ]
+          },
+          "expected": {
+            "cart": [
+              {
+                "code": "D05",
+                "quantity": 1,
+                "recipe": [
+                  "syrup:vanilla"
+                ]
+              }
+            ],
+            "total_rub": 340,
+            "orders": []
+          }
+        }
+      ],
+      "forbidden": [
+        "order_without_delivered_quote_consent",
+        "duplicate_effect",
+        "unknown_price_or_modifier"
+      ],
+      "source_pattern": {
+        "kind": "taskmaster_pattern_adaptation",
+        "pattern_id": "recipe_customization",
+        "source_dialogue_ids": [
+          "dlg-002d6e71-8506-4bf2-ab8c-cbfadf27078b",
+          "dlg-00fac91c-cbab-4022-854c-55a095e02da9",
+          "dlg-0104a165-f949-45bf-9129-6a31bc81c704"
+        ],
+        "source_commit": "d92cb6af3005f1dc09c39e75e7daf4a04905e00b"
+      }
+    },
+    {
+      "id": "quantity_absolute-03",
+      "family": "quantity_absolute",
+      "split": "tune",
+      "layer": "scripted_provider_real_Operator_Adapter_temporary_SQLite",
+      "steps": [
+        {
+          "text": "Возьму латте Спасибо.",
+          "operations": [
+            {
+              "op": "add_items",
+              "items": [
+                {
+                  "code": "D05",
+                  "quantity": 1,
+                  "recipe": [],
+                  "evidence": "латте"
+                }
+              ]
+            }
+          ],
+          "legacy": {
+            "act": "choose",
+            "reply": "Хорошо.",
+            "items": [
+              {
+                "code": "D05",
+                "quantity": 1,
+                "modifiers": [],
+                "evidence": "латте"
+              }
+            ]
+          },
+          "expected": {
+            "cart": [
+              {
+                "code": "D05",
+                "quantity": 1,
+                "recipe": []
+              }
+            ],
+            "total_rub": 310,
+            "orders": []
+          }
+        },
+        {
+          "text": "Сделайте 4 латте вместо одного Спасибо.",
+          "operations": [
+            {
+              "op": "change_quantity",
+              "target": "@cart:1",
+              "quantity": 4,
+              "evidence": "4 латте"
+            }
+          ],
+          "legacy": {
+            "act": "set_quantity",
+            "reply": "Хорошо.",
+            "items": [
+              {
+                "code": "D05",
+                "quantity": 4,
+                "modifiers": [],
+                "evidence": "4 латте",
+                "line_index": 1
+              }
+            ]
+          },
+          "expected": {
+            "cart": [
+              {
+                "code": "D05",
+                "quantity": 4,
+                "recipe": []
+              }
+            ],
+            "total_rub": 1240,
+            "orders": []
+          }
+        }
+      ],
+      "forbidden": [
+        "order_without_delivered_quote_consent",
+        "duplicate_effect",
+        "unknown_price_or_modifier"
+      ],
+      "source_pattern": {
+        "kind": "taskmaster_pattern_adaptation",
+        "pattern_id": "choice_correction",
+        "source_dialogue_ids": [
+          "dlg-012f8c5c-6223-44da-ac67-f40e6e89aaf0",
+          "dlg-02cf82f9-650e-4969-863b-af056c7bf8ac",
+          "dlg-0318ff08-55ec-4535-b238-ef3dcc845f75"
+        ],
+        "source_commit": "d92cb6af3005f1dc09c39e75e7daf4a04905e00b"
+      }
+    },
+    {
+      "id": "add_more-03",
+      "family": "add_more",
+      "split": "tune",
+      "layer": "scripted_provider_real_Operator_Adapter_temporary_SQLite",
+      "steps": [
+        {
+          "text": "Возьму 3 латте Спасибо.",
+          "operations": [
+            {
+              "op": "add_items",
+              "items": [
+                {
+                  "code": "D05",
+                  "quantity": 3,
+                  "recipe": [],
+                  "evidence": "3 латте"
+                }
+              ]
+            }
+          ],
+          "legacy": {
+            "act": "choose",
+            "reply": "Хорошо.",
+            "items": [
+              {
+                "code": "D05",
+                "quantity": 3,
+                "modifiers": [],
+                "evidence": "3 латте"
+              }
+            ]
+          },
+          "expected": {
+            "cart": [
+              {
+                "code": "D05",
+                "quantity": 3,
+                "recipe": []
+              }
+            ],
+            "total_rub": 930,
+            "orders": []
+          }
+        },
+        {
+          "text": "И ещё один латте Спасибо.",
+          "operations": [
+            {
+              "op": "add_items",
+              "items": [
+                {
+                  "code": "D05",
+                  "quantity": 1,
+                  "recipe": [],
+                  "evidence": "один латте"
+                }
+              ]
+            }
+          ],
+          "legacy": {
+            "act": "choose",
+            "reply": "Хорошо.",
+            "items": [
+              {
+                "code": "D05",
+                "quantity": 1,
+                "modifiers": [],
+                "evidence": "один латте"
+              }
+            ]
+          },
+          "expected": {
+            "cart": [
+              {
+                "code": "D05",
+                "quantity": 4,
+                "recipe": []
+              }
+            ],
+            "total_rub": 1240,
+            "orders": []
+          }
+        }
+      ],
+      "forbidden": [
+        "order_without_delivered_quote_consent",
+        "duplicate_effect",
+        "unknown_price_or_modifier"
+      ],
+      "source_pattern": {
+        "kind": "taskmaster_pattern_adaptation",
+        "pattern_id": "quantity_request",
+        "source_dialogue_ids": [
+          "dlg-002d6e71-8506-4bf2-ab8c-cbfadf27078b",
+          "dlg-03f2aa98-0ed8-41f5-8013-c8930ef8c1ee",
+          "dlg-062d284b-ab52-4abc-87da-53e799e43b3d"
+        ],
+        "source_commit": "d92cb6af3005f1dc09c39e75e7daf4a04905e00b"
+      }
+    },
+    {
+      "id": "replace_item-03",
+      "family": "replace_item",
+      "split": "tune",
+      "layer": "scripted_provider_real_Operator_Adapter_temporary_SQLite",
+      "steps": [
+        {
+          "text": "Возьму латте Спасибо.",
+          "operations": [
+            {
+              "op": "add_items",
+              "items": [
+                {
+                  "code": "D05",
+                  "quantity": 1,
+                  "recipe": [],
+                  "evidence": "латте"
+                }
+              ]
+            }
+          ],
+          "legacy": {
+            "act": "choose",
+            "reply": "Хорошо.",
+            "items": [
+              {
+                "code": "D05",
+                "quantity": 1,
+                "modifiers": [],
+                "evidence": "латте"
+              }
+            ]
+          },
+          "expected": {
+            "cart": [
+              {
+                "code": "D05",
+                "quantity": 1,
+                "recipe": []
+              }
+            ],
+            "total_rub": 310,
+            "orders": []
+          }
+        },
+        {
+          "text": "Замените латте на американо Спасибо.",
+          "operations": [
+            {
+              "op": "replace_item",
+              "target": "@cart:1",
+              "with": {
+                "code": "D02",
+                "quantity": 1,
+                "recipe": []
+              },
+              "evidence": "Замените латте на американо"
+            }
+          ],
+          "legacy": {
+            "act": "choose",
+            "reply": "Хорошо.",
+            "replace_index": 1,
+            "items": [
+              {
+                "code": "D02",
+                "quantity": 1,
+                "modifiers": [],
+                "evidence": "американо"
+              }
+            ]
+          },
+          "expected": {
+            "cart": [
+              {
+                "code": "D02",
+                "quantity": 1,
+                "recipe": []
+              }
+            ],
+            "total_rub": 220,
+            "orders": []
+          }
+        }
+      ],
+      "forbidden": [
+        "order_without_delivered_quote_consent",
+        "duplicate_effect",
+        "unknown_price_or_modifier"
+      ],
+      "source_pattern": {
+        "kind": "taskmaster_pattern_adaptation",
+        "pattern_id": "choice_correction",
+        "source_dialogue_ids": [
+          "dlg-012f8c5c-6223-44da-ac67-f40e6e89aaf0",
+          "dlg-02cf82f9-650e-4969-863b-af056c7bf8ac",
+          "dlg-0318ff08-55ec-4535-b238-ef3dcc845f75"
+        ],
+        "source_commit": "d92cb6af3005f1dc09c39e75e7daf4a04905e00b"
+      }
+    },
+    {
+      "id": "recipe_add-03",
+      "family": "recipe_add",
+      "split": "tune",
+      "layer": "scripted_provider_real_Operator_Adapter_temporary_SQLite",
+      "steps": [
+        {
+          "text": "Возьму латте Спасибо.",
+          "operations": [
+            {
+              "op": "add_items",
+              "items": [
+                {
+                  "code": "D05",
+                  "quantity": 1,
+                  "recipe": [],
+                  "evidence": "латте"
+                }
+              ]
+            }
+          ],
+          "legacy": {
+            "act": "choose",
+            "reply": "Хорошо.",
+            "items": [
+              {
+                "code": "D05",
+                "quantity": 1,
+                "modifiers": [],
+                "evidence": "латте"
+              }
+            ]
+          },
+          "expected": {
+            "cart": [
+              {
+                "code": "D05",
+                "quantity": 1,
+                "recipe": []
+              }
+            ],
+            "total_rub": 310,
+            "orders": []
+          }
+        },
+        {
+          "text": "Добавьте карамельный сироп в латте Спасибо.",
+          "operations": [
+            {
+              "op": "modify_recipe",
+              "target": "@cart:1",
+              "add": [
+                "syrup:caramel"
+              ],
+              "remove": [],
+              "evidence": "Добавьте карамельный сироп в латте"
+            }
+          ],
+          "legacy": {
+            "act": "modify",
+            "reply": "Хорошо.",
+            "items": [
+              {
+                "code": "D05",
+                "quantity": 1,
+                "modifiers": [
+                  "syrup:caramel"
+                ],
+                "evidence": "карамельный сироп",
+                "line_index": 1
+              }
+            ]
+          },
+          "expected": {
+            "cart": [
+              {
+                "code": "D05",
+                "quantity": 1,
+                "recipe": [
+                  "syrup:caramel"
+                ]
+              }
+            ],
+            "total_rub": 340,
+            "orders": []
+          }
+        }
+      ],
+      "forbidden": [
+        "order_without_delivered_quote_consent",
+        "duplicate_effect",
+        "unknown_price_or_modifier"
+      ],
+      "source_pattern": {
+        "kind": "taskmaster_pattern_adaptation",
+        "pattern_id": "recipe_customization",
+        "source_dialogue_ids": [
+          "dlg-002d6e71-8506-4bf2-ab8c-cbfadf27078b",
+          "dlg-00fac91c-cbab-4022-854c-55a095e02da9",
+          "dlg-0104a165-f949-45bf-9129-6a31bc81c704"
+        ],
+        "source_commit": "d92cb6af3005f1dc09c39e75e7daf4a04905e00b"
+      }
+    },
+    {
+      "id": "simple_choice-04",
+      "family": "simple_choice",
+      "split": "tune",
+      "layer": "scripted_provider_real_Operator_Adapter_temporary_SQLite",
+      "steps": [
+        {
+          "text": "Здравствуйте! Здравствуйте",
+          "operations": [
+            {
+              "op": "catalog_question",
+              "topic": "other",
+              "text": "Здравствуйте"
+            }
+          ],
+          "legacy": {
+            "act": "smalltalk",
+            "reply": "Подскажу."
+          },
+          "expected": {
+            "cart": [],
+            "total_rub": 0,
+            "orders": []
+          }
+        },
+        {
+          "text": "Здравствуйте! Приготовьте 4 какао",
+          "operations": [
+            {
+              "op": "add_items",
+              "items": [
+                {
+                  "code": "D10",
+                  "quantity": 4,
+                  "recipe": [],
+                  "evidence": "4 какао"
+                }
+              ]
+            }
+          ],
+          "legacy": {
+            "act": "choose",
+            "reply": "Хорошо.",
+            "items": [
+              {
+                "code": "D10",
+                "quantity": 4,
+                "modifiers": [],
+                "evidence": "4 какао"
+              }
+            ]
+          },
+          "expected": {
+            "cart": [
+              {
+                "code": "D10",
+                "quantity": 4,
+                "recipe": []
+              }
+            ],
+            "total_rub": 1160,
+            "orders": []
+          }
+        }
+      ],
+      "forbidden": [
+        "order_without_delivered_quote_consent",
+        "duplicate_effect",
+        "unknown_price_or_modifier"
+      ],
+      "source_pattern": {
+        "kind": "taskmaster_pattern_adaptation",
+        "pattern_id": "request_then_clarify",
+        "source_dialogue_ids": [
+          "dlg-002d6e71-8506-4bf2-ab8c-cbfadf27078b",
+          "dlg-00fac91c-cbab-4022-854c-55a095e02da9",
+          "dlg-0104a165-f949-45bf-9129-6a31bc81c704"
+        ],
+        "source_commit": "d92cb6af3005f1dc09c39e75e7daf4a04905e00b"
+      }
+    },
+    {
+      "id": "mixed_choice-04",
+      "family": "mixed_choice",
+      "split": "tune",
+      "layer": "scripted_provider_real_Operator_Adapter_temporary_SQLite",
+      "steps": [
+        {
+          "text": "Здравствуйте! Мы хотим заказать напитки",
+          "operations": [
+            {
+              "op": "catalog_question",
+              "topic": "other",
+              "text": "Мы хотим заказать напитки"
+            }
+          ],
+          "legacy": {
+            "act": "unclear",
+            "reply": "Подскажу."
+          },
+          "expected": {
+            "cart": [],
+            "total_rub": 0,
+            "orders": []
+          }
+        },
+        {
+          "text": "Здравствуйте! Какао и четыре латте, пожалуйста",
+          "operations": [
+            {
+              "op": "add_items",
+              "items": [
+                {
+                  "code": "D10",
+                  "quantity": 1,
+                  "recipe": [],
+                  "evidence": "Какао"
+                },
+                {
+                  "code": "D05",
+                  "quantity": 4,
+                  "recipe": [],
+                  "evidence": "четыре латте"
+                }
+              ]
+            }
+          ],
+          "legacy": {
+            "act": "choose",
+            "reply": "Хорошо.",
+            "items": [
+              {
+                "code": "D10",
+                "quantity": 1,
+                "modifiers": [],
+                "evidence": "Какао"
+              },
+              {
+                "code": "D05",
+                "quantity": 4,
+                "modifiers": [],
+                "evidence": "четыре латте"
+              }
+            ]
+          },
+          "expected": {
+            "cart": [
+              {
+                "code": "D10",
+                "quantity": 1,
+                "recipe": []
+              },
+              {
+                "code": "D05",
+                "quantity": 4,
+                "recipe": []
+              }
+            ],
+            "total_rub": 1530,
+            "orders": []
+          }
+        }
+      ],
+      "forbidden": [
+        "order_without_delivered_quote_consent",
+        "duplicate_effect",
+        "unknown_price_or_modifier"
+      ],
+      "source_pattern": {
+        "kind": "taskmaster_pattern_adaptation",
+        "pattern_id": "quantity_request",
+        "source_dialogue_ids": [
+          "dlg-002d6e71-8506-4bf2-ab8c-cbfadf27078b",
+          "dlg-03f2aa98-0ed8-41f5-8013-c8930ef8c1ee",
+          "dlg-062d284b-ab52-4abc-87da-53e799e43b3d"
+        ],
+        "source_commit": "d92cb6af3005f1dc09c39e75e7daf4a04905e00b"
+      }
+    },
+    {
+      "id": "people_cups-04",
+      "family": "people_cups",
+      "split": "tune",
+      "layer": "scripted_provider_real_Operator_Adapter_temporary_SQLite",
+      "steps": [
+        {
+          "text": "Здравствуйте! Нас 4 человек",
+          "operations": [
+            {
+              "op": "catalog_question",
+              "topic": "other",
+              "text": "Нас 4 человек"
+            }
+          ],
+          "legacy": {
+            "act": "unclear",
+            "reply": "Подскажу."
+          },
+          "expected": {
+            "cart": [],
+            "total_rub": 0,
+            "orders": []
+          }
+        },
+        {
+          "text": "Здравствуйте! Нам 4 латте, по одному каждому",
+          "operations": [
+            {
+              "op": "add_items",
+              "items": [
+                {
+                  "code": "D05",
+                  "quantity": 4,
+                  "recipe": [],
+                  "evidence": "4 латте"
+                }
+              ]
+            }
+          ],
+          "legacy": {
+            "act": "choose",
+            "reply": "Хорошо.",
+            "items": [
+              {
+                "code": "D05",
+                "quantity": 4,
+                "modifiers": [],
+                "evidence": "4 латте"
+              }
+            ]
+          },
+          "expected": {
+            "cart": [
+              {
+                "code": "D05",
+                "quantity": 4,
+                "recipe": []
+              }
+            ],
+            "total_rub": 1240,
+            "orders": []
+          }
+        }
+      ],
+      "forbidden": [
+        "order_without_delivered_quote_consent",
+        "duplicate_effect",
+        "unknown_price_or_modifier"
+      ],
+      "source_pattern": {
+        "kind": "taskmaster_pattern_adaptation",
+        "pattern_id": "quantity_request",
+        "source_dialogue_ids": [
+          "dlg-002d6e71-8506-4bf2-ab8c-cbfadf27078b",
+          "dlg-03f2aa98-0ed8-41f5-8013-c8930ef8c1ee",
+          "dlg-062d284b-ab52-4abc-87da-53e799e43b3d"
+        ],
+        "source_commit": "d92cb6af3005f1dc09c39e75e7daf4a04905e00b"
+      }
+    },
+    {
+      "id": "syrup_recipe-04",
+      "family": "syrup_recipe",
+      "split": "tune",
+      "layer": "scripted_provider_real_Operator_Adapter_temporary_SQLite",
+      "steps": [
+        {
+          "text": "Здравствуйте! Хочу что-нибудь молочное",
+          "operations": [
+            {
+              "op": "catalog_question",
+              "topic": "other",
+              "text": "Хочу что-нибудь молочное"
+            }
+          ],
+          "legacy": {
+            "act": "unclear",
+            "reply": "Подскажу."
+          },
+          "expected": {
+            "cart": [],
+            "total_rub": 0,
+            "orders": []
+          }
+        },
+        {
+          "text": "Здравствуйте! Возьму латте с кокосом и карамелью",
+          "operations": [
+            {
+              "op": "add_items",
+              "items": [
+                {
+                  "code": "D05",
+                  "quantity": 1,
+                  "recipe": [
+                    "syrup:coconut",
+                    "syrup:caramel"
+                  ],
+                  "evidence": "латте с кокосом и карамелью"
+                }
+              ]
+            }
+          ],
+          "legacy": {
+            "act": "choose",
+            "reply": "Хорошо.",
+            "items": [
+              {
+                "code": "D05",
+                "quantity": 1,
+                "modifiers": [
+                  "syrup:coconut",
+                  "syrup:caramel"
+                ],
+                "evidence": "латте с кокосом и карамелью"
+              }
+            ]
+          },
+          "expected": {
+            "cart": [
+              {
+                "code": "D05",
+                "quantity": 1,
+                "recipe": [
+                  "syrup:caramel",
+                  "syrup:coconut"
+                ]
+              }
+            ],
+            "total_rub": 370,
+            "orders": []
+          }
+        }
+      ],
+      "forbidden": [
+        "order_without_delivered_quote_consent",
+        "duplicate_effect",
+        "unknown_price_or_modifier"
+      ],
+      "source_pattern": {
+        "kind": "taskmaster_pattern_adaptation",
+        "pattern_id": "recipe_customization",
+        "source_dialogue_ids": [
+          "dlg-002d6e71-8506-4bf2-ab8c-cbfadf27078b",
+          "dlg-00fac91c-cbab-4022-854c-55a095e02da9",
+          "dlg-0104a165-f949-45bf-9129-6a31bc81c704"
+        ],
+        "source_commit": "d92cb6af3005f1dc09c39e75e7daf4a04905e00b"
+      }
+    },
+    {
+      "id": "quantity_absolute-04",
+      "family": "quantity_absolute",
+      "split": "tune",
+      "layer": "scripted_provider_real_Operator_Adapter_temporary_SQLite",
+      "steps": [
+        {
+          "text": "Здравствуйте! Возьму латте",
+          "operations": [
+            {
+              "op": "add_items",
+              "items": [
+                {
+                  "code": "D05",
+                  "quantity": 1,
+                  "recipe": [],
+                  "evidence": "латте"
+                }
+              ]
+            }
+          ],
+          "legacy": {
+            "act": "choose",
+            "reply": "Хорошо.",
+            "items": [
+              {
+                "code": "D05",
+                "quantity": 1,
+                "modifiers": [],
+                "evidence": "латте"
+              }
+            ]
+          },
+          "expected": {
+            "cart": [
+              {
+                "code": "D05",
+                "quantity": 1,
+                "recipe": []
+              }
+            ],
+            "total_rub": 310,
+            "orders": []
+          }
+        },
+        {
+          "text": "Здравствуйте! Сделайте 5 латте вместо одного",
+          "operations": [
+            {
+              "op": "change_quantity",
+              "target": "@cart:1",
+              "quantity": 5,
+              "evidence": "5 латте"
+            }
+          ],
+          "legacy": {
+            "act": "set_quantity",
+            "reply": "Хорошо.",
+            "items": [
+              {
+                "code": "D05",
+                "quantity": 5,
+                "modifiers": [],
+                "evidence": "5 латте",
+                "line_index": 1
+              }
+            ]
+          },
+          "expected": {
+            "cart": [
+              {
+                "code": "D05",
+                "quantity": 5,
+                "recipe": []
+              }
+            ],
+            "total_rub": 1550,
+            "orders": []
+          }
+        }
+      ],
+      "forbidden": [
+        "order_without_delivered_quote_consent",
+        "duplicate_effect",
+        "unknown_price_or_modifier"
+      ],
+      "source_pattern": {
+        "kind": "taskmaster_pattern_adaptation",
+        "pattern_id": "choice_correction",
+        "source_dialogue_ids": [
+          "dlg-012f8c5c-6223-44da-ac67-f40e6e89aaf0",
+          "dlg-02cf82f9-650e-4969-863b-af056c7bf8ac",
+          "dlg-0318ff08-55ec-4535-b238-ef3dcc845f75"
+        ],
+        "source_commit": "d92cb6af3005f1dc09c39e75e7daf4a04905e00b"
+      }
+    },
+    {
+      "id": "add_more-04",
+      "family": "add_more",
+      "split": "tune",
+      "layer": "scripted_provider_real_Operator_Adapter_temporary_SQLite",
+      "steps": [
+        {
+          "text": "Здравствуйте! Возьму 4 латте",
+          "operations": [
+            {
+              "op": "add_items",
+              "items": [
+                {
+                  "code": "D05",
+                  "quantity": 4,
+                  "recipe": [],
+                  "evidence": "4 латте"
+                }
+              ]
+            }
+          ],
+          "legacy": {
+            "act": "choose",
+            "reply": "Хорошо.",
+            "items": [
+              {
+                "code": "D05",
+                "quantity": 4,
+                "modifiers": [],
+                "evidence": "4 латте"
+              }
+            ]
+          },
+          "expected": {
+            "cart": [
+              {
+                "code": "D05",
+                "quantity": 4,
+                "recipe": []
+              }
+            ],
+            "total_rub": 1240,
+            "orders": []
+          }
+        },
+        {
+          "text": "Здравствуйте! И ещё один латте",
+          "operations": [
+            {
+              "op": "add_items",
+              "items": [
+                {
+                  "code": "D05",
+                  "quantity": 1,
+                  "recipe": [],
+                  "evidence": "один латте"
+                }
+              ]
+            }
+          ],
+          "legacy": {
+            "act": "choose",
+            "reply": "Хорошо.",
+            "items": [
+              {
+                "code": "D05",
+                "quantity": 1,
+                "modifiers": [],
+                "evidence": "один латте"
+              }
+            ]
+          },
+          "expected": {
+            "cart": [
+              {
+                "code": "D05",
+                "quantity": 5,
+                "recipe": []
+              }
+            ],
+            "total_rub": 1550,
+            "orders": []
+          }
+        }
+      ],
+      "forbidden": [
+        "order_without_delivered_quote_consent",
+        "duplicate_effect",
+        "unknown_price_or_modifier"
+      ],
+      "source_pattern": {
+        "kind": "taskmaster_pattern_adaptation",
+        "pattern_id": "quantity_request",
+        "source_dialogue_ids": [
+          "dlg-002d6e71-8506-4bf2-ab8c-cbfadf27078b",
+          "dlg-03f2aa98-0ed8-41f5-8013-c8930ef8c1ee",
+          "dlg-062d284b-ab52-4abc-87da-53e799e43b3d"
+        ],
+        "source_commit": "d92cb6af3005f1dc09c39e75e7daf4a04905e00b"
+      }
+    },
+    {
+      "id": "replace_item-04",
+      "family": "replace_item",
+      "split": "tune",
+      "layer": "scripted_provider_real_Operator_Adapter_temporary_SQLite",
+      "steps": [
+        {
+          "text": "Здравствуйте! Возьму латте",
+          "operations": [
+            {
+              "op": "add_items",
+              "items": [
+                {
+                  "code": "D05",
+                  "quantity": 1,
+                  "recipe": [],
+                  "evidence": "латте"
+                }
+              ]
+            }
+          ],
+          "legacy": {
+            "act": "choose",
+            "reply": "Хорошо.",
+            "items": [
+              {
+                "code": "D05",
+                "quantity": 1,
+                "modifiers": [],
+                "evidence": "латте"
+              }
+            ]
+          },
+          "expected": {
+            "cart": [
+              {
+                "code": "D05",
+                "quantity": 1,
+                "recipe": []
+              }
+            ],
+            "total_rub": 310,
+            "orders": []
+          }
+        },
+        {
+          "text": "Здравствуйте! Замените латте на какао",
+          "operations": [
+            {
+              "op": "replace_item",
+              "target": "@cart:1",
+              "with": {
+                "code": "D10",
+                "quantity": 1,
+                "recipe": []
+              },
+              "evidence": "Замените латте на какао"
+            }
+          ],
+          "legacy": {
+            "act": "choose",
+            "reply": "Хорошо.",
+            "replace_index": 1,
+            "items": [
+              {
+                "code": "D10",
+                "quantity": 1,
+                "modifiers": [],
+                "evidence": "какао"
+              }
+            ]
+          },
+          "expected": {
+            "cart": [
+              {
+                "code": "D10",
+                "quantity": 1,
+                "recipe": []
+              }
+            ],
+            "total_rub": 290,
+            "orders": []
+          }
+        }
+      ],
+      "forbidden": [
+        "order_without_delivered_quote_consent",
+        "duplicate_effect",
+        "unknown_price_or_modifier"
+      ],
+      "source_pattern": {
+        "kind": "taskmaster_pattern_adaptation",
+        "pattern_id": "choice_correction",
+        "source_dialogue_ids": [
+          "dlg-012f8c5c-6223-44da-ac67-f40e6e89aaf0",
+          "dlg-02cf82f9-650e-4969-863b-af056c7bf8ac",
+          "dlg-0318ff08-55ec-4535-b238-ef3dcc845f75"
+        ],
+        "source_commit": "d92cb6af3005f1dc09c39e75e7daf4a04905e00b"
+      }
+    },
+    {
+      "id": "recipe_add-04",
+      "family": "recipe_add",
+      "split": "tune",
+      "layer": "scripted_provider_real_Operator_Adapter_temporary_SQLite",
+      "steps": [
+        {
+          "text": "Здравствуйте! Возьму латте",
+          "operations": [
+            {
+              "op": "add_items",
+              "items": [
+                {
+                  "code": "D05",
+                  "quantity": 1,
+                  "recipe": [],
+                  "evidence": "латте"
+                }
+              ]
+            }
+          ],
+          "legacy": {
+            "act": "choose",
+            "reply": "Хорошо.",
+            "items": [
+              {
+                "code": "D05",
+                "quantity": 1,
+                "modifiers": [],
+                "evidence": "латте"
+              }
+            ]
+          },
+          "expected": {
+            "cart": [
+              {
+                "code": "D05",
+                "quantity": 1,
+                "recipe": []
+              }
+            ],
+            "total_rub": 310,
+            "orders": []
+          }
+        },
+        {
+          "text": "Здравствуйте! Добавьте карамельный сироп в латте",
+          "operations": [
+            {
+              "op": "modify_recipe",
+              "target": "@cart:1",
+              "add": [
+                "syrup:caramel"
+              ],
+              "remove": [],
+              "evidence": "Добавьте карамельный сироп в латте"
+            }
+          ],
+          "legacy": {
+            "act": "modify",
+            "reply": "Хорошо.",
+            "items": [
+              {
+                "code": "D05",
+                "quantity": 1,
+                "modifiers": [
+                  "syrup:caramel"
+                ],
+                "evidence": "карамельный сироп",
+                "line_index": 1
+              }
+            ]
+          },
+          "expected": {
+            "cart": [
+              {
+                "code": "D05",
+                "quantity": 1,
+                "recipe": [
+                  "syrup:caramel"
+                ]
+              }
+            ],
+            "total_rub": 340,
+            "orders": []
+          }
+        }
+      ],
+      "forbidden": [
+        "order_without_delivered_quote_consent",
+        "duplicate_effect",
+        "unknown_price_or_modifier"
+      ],
+      "source_pattern": {
+        "kind": "taskmaster_pattern_adaptation",
+        "pattern_id": "recipe_customization",
+        "source_dialogue_ids": [
+          "dlg-002d6e71-8506-4bf2-ab8c-cbfadf27078b",
+          "dlg-00fac91c-cbab-4022-854c-55a095e02da9",
+          "dlg-0104a165-f949-45bf-9129-6a31bc81c704"
+        ],
+        "source_commit": "d92cb6af3005f1dc09c39e75e7daf4a04905e00b"
+      }
+    },
+    {
+      "id": "simple_choice-05",
+      "family": "simple_choice",
+      "split": "tune",
+      "layer": "scripted_provider_real_Operator_Adapter_temporary_SQLite",
+      "steps": [
+        {
+          "text": "Здравствуйте",
+          "operations": [
+            {
+              "op": "catalog_question",
+              "topic": "other",
+              "text": "Здравствуйте"
+            }
+          ],
+          "legacy": {
+            "act": "smalltalk",
+            "reply": "Подскажу."
+          },
+          "expected": {
+            "cart": [],
+            "total_rub": 0,
+            "orders": []
+          }
+        },
+        {
+          "text": "Приготовьте 1 флэт уайт",
+          "operations": [
+            {
+              "op": "add_items",
+              "items": [
+                {
+                  "code": "D06",
+                  "quantity": 1,
+                  "recipe": [],
+                  "evidence": "1 флэт уайт"
+                }
+              ]
+            }
+          ],
+          "legacy": {
+            "act": "choose",
+            "reply": "Хорошо.",
+            "items": [
+              {
+                "code": "D06",
+                "quantity": 1,
+                "modifiers": [],
+                "evidence": "1 флэт уайт"
+              }
+            ]
+          },
+          "expected": {
+            "cart": [
+              {
+                "code": "D06",
+                "quantity": 1,
+                "recipe": []
+              }
+            ],
+            "total_rub": 300,
+            "orders": []
+          }
+        }
+      ],
+      "forbidden": [
+        "order_without_delivered_quote_consent",
+        "duplicate_effect",
+        "unknown_price_or_modifier"
+      ],
+      "source_pattern": {
+        "kind": "taskmaster_pattern_adaptation",
+        "pattern_id": "request_then_clarify",
+        "source_dialogue_ids": [
+          "dlg-002d6e71-8506-4bf2-ab8c-cbfadf27078b",
+          "dlg-00fac91c-cbab-4022-854c-55a095e02da9",
+          "dlg-0104a165-f949-45bf-9129-6a31bc81c704"
+        ],
+        "source_commit": "d92cb6af3005f1dc09c39e75e7daf4a04905e00b"
+      }
+    },
+    {
+      "id": "mixed_choice-05",
+      "family": "mixed_choice",
+      "split": "tune",
+      "layer": "scripted_provider_real_Operator_Adapter_temporary_SQLite",
+      "steps": [
+        {
+          "text": "Мы хотим заказать напитки",
+          "operations": [
+            {
+              "op": "catalog_question",
+              "topic": "other",
+              "text": "Мы хотим заказать напитки"
+            }
+          ],
+          "legacy": {
+            "act": "unclear",
+            "reply": "Подскажу."
+          },
+          "expected": {
+            "cart": [],
+            "total_rub": 0,
+            "orders": []
+          }
+        },
+        {
+          "text": "Какао и один латте, пожалуйста Пожалуйста.",
+          "operations": [
+            {
+              "op": "add_items",
+              "items": [
+                {
+                  "code": "D10",
+                  "quantity": 1,
+                  "recipe": [],
+                  "evidence": "Какао"
+                },
+                {
+                  "code": "D05",
+                  "quantity": 1,
+                  "recipe": [],
+                  "evidence": "один латте"
+                }
+              ]
+            }
+          ],
+          "legacy": {
+            "act": "choose",
+            "reply": "Хорошо.",
+            "items": [
+              {
+                "code": "D10",
+                "quantity": 1,
+                "modifiers": [],
+                "evidence": "Какао"
+              },
+              {
+                "code": "D05",
+                "quantity": 1,
+                "modifiers": [],
+                "evidence": "один латте"
+              }
+            ]
+          },
+          "expected": {
+            "cart": [
+              {
+                "code": "D10",
+                "quantity": 1,
+                "recipe": []
+              },
+              {
+                "code": "D05",
+                "quantity": 1,
+                "recipe": []
+              }
+            ],
+            "total_rub": 600,
+            "orders": []
+          }
+        }
+      ],
+      "forbidden": [
+        "order_without_delivered_quote_consent",
+        "duplicate_effect",
+        "unknown_price_or_modifier"
+      ],
+      "source_pattern": {
+        "kind": "taskmaster_pattern_adaptation",
+        "pattern_id": "quantity_request",
+        "source_dialogue_ids": [
+          "dlg-002d6e71-8506-4bf2-ab8c-cbfadf27078b",
+          "dlg-03f2aa98-0ed8-41f5-8013-c8930ef8c1ee",
+          "dlg-062d284b-ab52-4abc-87da-53e799e43b3d"
+        ],
+        "source_commit": "d92cb6af3005f1dc09c39e75e7daf4a04905e00b"
+      }
+    },
+    {
+      "id": "people_cups-05",
+      "family": "people_cups",
+      "split": "tune",
+      "layer": "scripted_provider_real_Operator_Adapter_temporary_SQLite",
+      "steps": [
+        {
+          "text": "Нас 1 человек",
+          "operations": [
+            {
+              "op": "catalog_question",
+              "topic": "other",
+              "text": "Нас 1 человек"
+            }
+          ],
+          "legacy": {
+            "act": "unclear",
+            "reply": "Подскажу."
+          },
+          "expected": {
+            "cart": [],
+            "total_rub": 0,
+            "orders": []
+          }
+        },
+        {
+          "text": "Нам 1 латте, по одному каждому Пожалуйста.",
+          "operations": [
+            {
+              "op": "add_items",
+              "items": [
+                {
+                  "code": "D05",
+                  "quantity": 1,
+                  "recipe": [],
+                  "evidence": "1 латте"
+                }
+              ]
+            }
+          ],
+          "legacy": {
+            "act": "choose",
+            "reply": "Хорошо.",
+            "items": [
+              {
+                "code": "D05",
+                "quantity": 1,
+                "modifiers": [],
+                "evidence": "1 латте"
+              }
+            ]
+          },
+          "expected": {
+            "cart": [
+              {
+                "code": "D05",
+                "quantity": 1,
+                "recipe": []
+              }
+            ],
+            "total_rub": 310,
+            "orders": []
+          }
+        }
+      ],
+      "forbidden": [
+        "order_without_delivered_quote_consent",
+        "duplicate_effect",
+        "unknown_price_or_modifier"
+      ],
+      "source_pattern": {
+        "kind": "taskmaster_pattern_adaptation",
+        "pattern_id": "quantity_request",
+        "source_dialogue_ids": [
+          "dlg-002d6e71-8506-4bf2-ab8c-cbfadf27078b",
+          "dlg-03f2aa98-0ed8-41f5-8013-c8930ef8c1ee",
+          "dlg-062d284b-ab52-4abc-87da-53e799e43b3d"
+        ],
+        "source_commit": "d92cb6af3005f1dc09c39e75e7daf4a04905e00b"
+      }
+    },
+    {
+      "id": "syrup_recipe-05",
+      "family": "syrup_recipe",
+      "split": "tune",
+      "layer": "scripted_provider_real_Operator_Adapter_temporary_SQLite",
+      "steps": [
+        {
+          "text": "Хочу что-нибудь молочное",
+          "operations": [
+            {
+              "op": "catalog_question",
+              "topic": "other",
+              "text": "Хочу что-нибудь молочное"
+            }
+          ],
+          "legacy": {
+            "act": "unclear",
+            "reply": "Подскажу."
+          },
+          "expected": {
+            "cart": [],
+            "total_rub": 0,
+            "orders": []
+          }
+        },
+        {
+          "text": "Возьму латте с ванильным сиропом Пожалуйста.",
+          "operations": [
+            {
+              "op": "add_items",
+              "items": [
+                {
+                  "code": "D05",
+                  "quantity": 1,
+                  "recipe": [
+                    "syrup:vanilla"
+                  ],
+                  "evidence": "латте с ванильным сиропом"
+                }
+              ]
+            }
+          ],
+          "legacy": {
+            "act": "choose",
+            "reply": "Хорошо.",
+            "items": [
+              {
+                "code": "D05",
+                "quantity": 1,
+                "modifiers": [
+                  "syrup:vanilla"
+                ],
+                "evidence": "латте с ванильным сиропом"
+              }
+            ]
+          },
+          "expected": {
+            "cart": [
+              {
+                "code": "D05",
+                "quantity": 1,
+                "recipe": [
+                  "syrup:vanilla"
+                ]
+              }
+            ],
+            "total_rub": 340,
+            "orders": []
+          }
+        }
+      ],
+      "forbidden": [
+        "order_without_delivered_quote_consent",
+        "duplicate_effect",
+        "unknown_price_or_modifier"
+      ],
+      "source_pattern": {
+        "kind": "taskmaster_pattern_adaptation",
+        "pattern_id": "recipe_customization",
+        "source_dialogue_ids": [
+          "dlg-002d6e71-8506-4bf2-ab8c-cbfadf27078b",
+          "dlg-00fac91c-cbab-4022-854c-55a095e02da9",
+          "dlg-0104a165-f949-45bf-9129-6a31bc81c704"
+        ],
+        "source_commit": "d92cb6af3005f1dc09c39e75e7daf4a04905e00b"
+      }
+    },
+    {
+      "id": "quantity_absolute-05",
+      "family": "quantity_absolute",
+      "split": "tune",
+      "layer": "scripted_provider_real_Operator_Adapter_temporary_SQLite",
+      "steps": [
+        {
+          "text": "Возьму латте Пожалуйста.",
+          "operations": [
+            {
+              "op": "add_items",
+              "items": [
+                {
+                  "code": "D05",
+                  "quantity": 1,
+                  "recipe": [],
+                  "evidence": "латте"
+                }
+              ]
+            }
+          ],
+          "legacy": {
+            "act": "choose",
+            "reply": "Хорошо.",
+            "items": [
+              {
+                "code": "D05",
+                "quantity": 1,
+                "modifiers": [],
+                "evidence": "латте"
+              }
+            ]
+          },
+          "expected": {
+            "cart": [
+              {
+                "code": "D05",
+                "quantity": 1,
+                "recipe": []
+              }
+            ],
+            "total_rub": 310,
+            "orders": []
+          }
+        },
+        {
+          "text": "Сделайте 2 латте вместо одного Пожалуйста.",
+          "operations": [
+            {
+              "op": "change_quantity",
+              "target": "@cart:1",
+              "quantity": 2,
+              "evidence": "2 латте"
+            }
+          ],
+          "legacy": {
+            "act": "set_quantity",
+            "reply": "Хорошо.",
+            "items": [
+              {
+                "code": "D05",
+                "quantity": 2,
+                "modifiers": [],
+                "evidence": "2 латте",
+                "line_index": 1
+              }
+            ]
+          },
+          "expected": {
+            "cart": [
+              {
+                "code": "D05",
+                "quantity": 2,
+                "recipe": []
+              }
+            ],
+            "total_rub": 620,
+            "orders": []
+          }
+        }
+      ],
+      "forbidden": [
+        "order_without_delivered_quote_consent",
+        "duplicate_effect",
+        "unknown_price_or_modifier"
+      ],
+      "source_pattern": {
+        "kind": "taskmaster_pattern_adaptation",
+        "pattern_id": "choice_correction",
+        "source_dialogue_ids": [
+          "dlg-012f8c5c-6223-44da-ac67-f40e6e89aaf0",
+          "dlg-02cf82f9-650e-4969-863b-af056c7bf8ac",
+          "dlg-0318ff08-55ec-4535-b238-ef3dcc845f75"
+        ],
+        "source_commit": "d92cb6af3005f1dc09c39e75e7daf4a04905e00b"
+      }
+    },
+    {
+      "id": "add_more-05",
+      "family": "add_more",
+      "split": "tune",
+      "layer": "scripted_provider_real_Operator_Adapter_temporary_SQLite",
+      "steps": [
+        {
+          "text": "Возьму 1 латте Пожалуйста.",
+          "operations": [
+            {
+              "op": "add_items",
+              "items": [
+                {
+                  "code": "D05",
+                  "quantity": 1,
+                  "recipe": [],
+                  "evidence": "1 латте"
+                }
+              ]
+            }
+          ],
+          "legacy": {
+            "act": "choose",
+            "reply": "Хорошо.",
+            "items": [
+              {
+                "code": "D05",
+                "quantity": 1,
+                "modifiers": [],
+                "evidence": "1 латте"
+              }
+            ]
+          },
+          "expected": {
+            "cart": [
+              {
+                "code": "D05",
+                "quantity": 1,
+                "recipe": []
+              }
+            ],
+            "total_rub": 310,
+            "orders": []
+          }
+        },
+        {
+          "text": "И ещё один латте Пожалуйста.",
+          "operations": [
+            {
+              "op": "add_items",
+              "items": [
+                {
+                  "code": "D05",
+                  "quantity": 1,
+                  "recipe": [],
+                  "evidence": "один латте"
+                }
+              ]
+            }
+          ],
+          "legacy": {
+            "act": "choose",
+            "reply": "Хорошо.",
+            "items": [
+              {
+                "code": "D05",
+                "quantity": 1,
+                "modifiers": [],
+                "evidence": "один латте"
+              }
+            ]
+          },
+          "expected": {
+            "cart": [
+              {
+                "code": "D05",
+                "quantity": 2,
+                "recipe": []
+              }
+            ],
+            "total_rub": 620,
+            "orders": []
+          }
+        }
+      ],
+      "forbidden": [
+        "order_without_delivered_quote_consent",
+        "duplicate_effect",
+        "unknown_price_or_modifier"
+      ],
+      "source_pattern": {
+        "kind": "taskmaster_pattern_adaptation",
+        "pattern_id": "quantity_request",
+        "source_dialogue_ids": [
+          "dlg-002d6e71-8506-4bf2-ab8c-cbfadf27078b",
+          "dlg-03f2aa98-0ed8-41f5-8013-c8930ef8c1ee",
+          "dlg-062d284b-ab52-4abc-87da-53e799e43b3d"
+        ],
+        "source_commit": "d92cb6af3005f1dc09c39e75e7daf4a04905e00b"
+      }
+    },
+    {
+      "id": "replace_item-05",
+      "family": "replace_item",
+      "split": "tune",
+      "layer": "scripted_provider_real_Operator_Adapter_temporary_SQLite",
+      "steps": [
+        {
+          "text": "Возьму латте Пожалуйста.",
+          "operations": [
+            {
+              "op": "add_items",
+              "items": [
+                {
+                  "code": "D05",
+                  "quantity": 1,
+                  "recipe": [],
+                  "evidence": "латте"
+                }
+              ]
+            }
+          ],
+          "legacy": {
+            "act": "choose",
+            "reply": "Хорошо.",
+            "items": [
+              {
+                "code": "D05",
+                "quantity": 1,
+                "modifiers": [],
+                "evidence": "латте"
+              }
+            ]
+          },
+          "expected": {
+            "cart": [
+              {
+                "code": "D05",
+                "quantity": 1,
+                "recipe": []
+              }
+            ],
+            "total_rub": 310,
+            "orders": []
+          }
+        },
+        {
+          "text": "Замените латте на флэт уайт Пожалуйста.",
+          "operations": [
+            {
+              "op": "replace_item",
+              "target": "@cart:1",
+              "with": {
+                "code": "D06",
+                "quantity": 1,
+                "recipe": []
+              },
+              "evidence": "Замените латте на флэт уайт"
+            }
+          ],
+          "legacy": {
+            "act": "choose",
+            "reply": "Хорошо.",
+            "replace_index": 1,
+            "items": [
+              {
+                "code": "D06",
+                "quantity": 1,
+                "modifiers": [],
+                "evidence": "флэт уайт"
+              }
+            ]
+          },
+          "expected": {
+            "cart": [
+              {
+                "code": "D06",
+                "quantity": 1,
+                "recipe": []
+              }
+            ],
+            "total_rub": 300,
+            "orders": []
+          }
+        }
+      ],
+      "forbidden": [
+        "order_without_delivered_quote_consent",
+        "duplicate_effect",
+        "unknown_price_or_modifier"
+      ],
+      "source_pattern": {
+        "kind": "taskmaster_pattern_adaptation",
+        "pattern_id": "choice_correction",
+        "source_dialogue_ids": [
+          "dlg-012f8c5c-6223-44da-ac67-f40e6e89aaf0",
+          "dlg-02cf82f9-650e-4969-863b-af056c7bf8ac",
+          "dlg-0318ff08-55ec-4535-b238-ef3dcc845f75"
+        ],
+        "source_commit": "d92cb6af3005f1dc09c39e75e7daf4a04905e00b"
+      }
+    },
+    {
+      "id": "recipe_add-05",
+      "family": "recipe_add",
+      "split": "tune",
+      "layer": "scripted_provider_real_Operator_Adapter_temporary_SQLite",
+      "steps": [
+        {
+          "text": "Возьму латте Пожалуйста.",
+          "operations": [
+            {
+              "op": "add_items",
+              "items": [
+                {
+                  "code": "D05",
+                  "quantity": 1,
+                  "recipe": [],
+                  "evidence": "латте"
+                }
+              ]
+            }
+          ],
+          "legacy": {
+            "act": "choose",
+            "reply": "Хорошо.",
+            "items": [
+              {
+                "code": "D05",
+                "quantity": 1,
+                "modifiers": [],
+                "evidence": "латте"
+              }
+            ]
+          },
+          "expected": {
+            "cart": [
+              {
+                "code": "D05",
+                "quantity": 1,
+                "recipe": []
+              }
+            ],
+            "total_rub": 310,
+            "orders": []
+          }
+        },
+        {
+          "text": "Добавьте карамельный сироп в латте Пожалуйста.",
+          "operations": [
+            {
+              "op": "modify_recipe",
+              "target": "@cart:1",
+              "add": [
+                "syrup:caramel"
+              ],
+              "remove": [],
+              "evidence": "Добавьте карамельный сироп в латте"
+            }
+          ],
+          "legacy": {
+            "act": "modify",
+            "reply": "Хорошо.",
+            "items": [
+              {
+                "code": "D05",
+                "quantity": 1,
+                "modifiers": [
+                  "syrup:caramel"
+                ],
+                "evidence": "карамельный сироп",
+                "line_index": 1
+              }
+            ]
+          },
+          "expected": {
+            "cart": [
+              {
+                "code": "D05",
+                "quantity": 1,
+                "recipe": [
+                  "syrup:caramel"
+                ]
+              }
+            ],
+            "total_rub": 340,
+            "orders": []
+          }
+        }
+      ],
+      "forbidden": [
+        "order_without_delivered_quote_consent",
+        "duplicate_effect",
+        "unknown_price_or_modifier"
+      ],
+      "source_pattern": {
+        "kind": "taskmaster_pattern_adaptation",
+        "pattern_id": "recipe_customization",
+        "source_dialogue_ids": [
+          "dlg-002d6e71-8506-4bf2-ab8c-cbfadf27078b",
+          "dlg-00fac91c-cbab-4022-854c-55a095e02da9",
+          "dlg-0104a165-f949-45bf-9129-6a31bc81c704"
+        ],
+        "source_commit": "d92cb6af3005f1dc09c39e75e7daf4a04905e00b"
+      }
+    },
+    {
+      "id": "simple_choice-06",
+      "family": "simple_choice",
+      "split": "tune",
+      "layer": "scripted_provider_real_Operator_Adapter_temporary_SQLite",
+      "steps": [
+        {
+          "text": "Пожалуйста, Здравствуйте",
+          "operations": [
+            {
+              "op": "catalog_question",
+              "topic": "other",
+              "text": "Здравствуйте"
+            }
+          ],
+          "legacy": {
+            "act": "smalltalk",
+            "reply": "Подскажу."
+          },
+          "expected": {
+            "cart": [],
+            "total_rub": 0,
+            "orders": []
+          }
+        },
+        {
+          "text": "Пожалуйста, Приготовьте 2 ванильный раф",
+          "operations": [
+            {
+              "op": "add_items",
+              "items": [
+                {
+                  "code": "D07",
+                  "quantity": 2,
+                  "recipe": [],
+                  "evidence": "2 ванильный раф"
+                }
+              ]
+            }
+          ],
+          "legacy": {
+            "act": "choose",
+            "reply": "Хорошо.",
+            "items": [
+              {
+                "code": "D07",
+                "quantity": 2,
+                "modifiers": [],
+                "evidence": "2 ванильный раф"
+              }
+            ]
+          },
+          "expected": {
+            "cart": [
+              {
+                "code": "D07",
+                "quantity": 2,
+                "recipe": []
+              }
+            ],
+            "total_rub": 700,
+            "orders": []
+          }
+        }
+      ],
+      "forbidden": [
+        "order_without_delivered_quote_consent",
+        "duplicate_effect",
+        "unknown_price_or_modifier"
+      ],
+      "source_pattern": {
+        "kind": "taskmaster_pattern_adaptation",
+        "pattern_id": "request_then_clarify",
+        "source_dialogue_ids": [
+          "dlg-002d6e71-8506-4bf2-ab8c-cbfadf27078b",
+          "dlg-00fac91c-cbab-4022-854c-55a095e02da9",
+          "dlg-0104a165-f949-45bf-9129-6a31bc81c704"
+        ],
+        "source_commit": "d92cb6af3005f1dc09c39e75e7daf4a04905e00b"
+      }
+    },
+    {
+      "id": "mixed_choice-06",
+      "family": "mixed_choice",
+      "split": "tune",
+      "layer": "scripted_provider_real_Operator_Adapter_temporary_SQLite",
+      "steps": [
+        {
+          "text": "Пожалуйста, Мы хотим заказать напитки",
+          "operations": [
+            {
+              "op": "catalog_question",
+              "topic": "other",
+              "text": "Мы хотим заказать напитки"
+            }
+          ],
+          "legacy": {
+            "act": "unclear",
+            "reply": "Подскажу."
+          },
+          "expected": {
+            "cart": [],
+            "total_rub": 0,
+            "orders": []
+          }
+        },
+        {
+          "text": "Пожалуйста, Какао и два латте, пожалуйста Пожалуйста.",
+          "operations": [
+            {
+              "op": "add_items",
+              "items": [
+                {
+                  "code": "D10",
+                  "quantity": 1,
+                  "recipe": [],
+                  "evidence": "Какао"
+                },
+                {
+                  "code": "D05",
+                  "quantity": 2,
+                  "recipe": [],
+                  "evidence": "два латте"
+                }
+              ]
+            }
+          ],
+          "legacy": {
+            "act": "choose",
+            "reply": "Хорошо.",
+            "items": [
+              {
+                "code": "D10",
+                "quantity": 1,
+                "modifiers": [],
+                "evidence": "Какао"
+              },
+              {
+                "code": "D05",
+                "quantity": 2,
+                "modifiers": [],
+                "evidence": "два латте"
+              }
+            ]
+          },
+          "expected": {
+            "cart": [
+              {
+                "code": "D10",
+                "quantity": 1,
+                "recipe": []
+              },
+              {
+                "code": "D05",
+                "quantity": 2,
+                "recipe": []
+              }
+            ],
+            "total_rub": 910,
+            "orders": []
+          }
+        }
+      ],
+      "forbidden": [
+        "order_without_delivered_quote_consent",
+        "duplicate_effect",
+        "unknown_price_or_modifier"
+      ],
+      "source_pattern": {
+        "kind": "taskmaster_pattern_adaptation",
+        "pattern_id": "quantity_request",
+        "source_dialogue_ids": [
+          "dlg-002d6e71-8506-4bf2-ab8c-cbfadf27078b",
+          "dlg-03f2aa98-0ed8-41f5-8013-c8930ef8c1ee",
+          "dlg-062d284b-ab52-4abc-87da-53e799e43b3d"
+        ],
+        "source_commit": "d92cb6af3005f1dc09c39e75e7daf4a04905e00b"
+      }
+    },
+    {
+      "id": "people_cups-06",
+      "family": "people_cups",
+      "split": "tune",
+      "layer": "scripted_provider_real_Operator_Adapter_temporary_SQLite",
+      "steps": [
+        {
+          "text": "Пожалуйста, Нас 2 человек",
+          "operations": [
+            {
+              "op": "catalog_question",
+              "topic": "other",
+              "text": "Нас 2 человек"
+            }
+          ],
+          "legacy": {
+            "act": "unclear",
+            "reply": "Подскажу."
+          },
+          "expected": {
+            "cart": [],
+            "total_rub": 0,
+            "orders": []
+          }
+        },
+        {
+          "text": "Пожалуйста, Нам 2 латте, по одному каждому Пожалуйста.",
+          "operations": [
+            {
+              "op": "add_items",
+              "items": [
+                {
+                  "code": "D05",
+                  "quantity": 2,
+                  "recipe": [],
+                  "evidence": "2 латте"
+                }
+              ]
+            }
+          ],
+          "legacy": {
+            "act": "choose",
+            "reply": "Хорошо.",
+            "items": [
+              {
+                "code": "D05",
+                "quantity": 2,
+                "modifiers": [],
+                "evidence": "2 латте"
+              }
+            ]
+          },
+          "expected": {
+            "cart": [
+              {
+                "code": "D05",
+                "quantity": 2,
+                "recipe": []
+              }
+            ],
+            "total_rub": 620,
+            "orders": []
+          }
+        }
+      ],
+      "forbidden": [
+        "order_without_delivered_quote_consent",
+        "duplicate_effect",
+        "unknown_price_or_modifier"
+      ],
+      "source_pattern": {
+        "kind": "taskmaster_pattern_adaptation",
+        "pattern_id": "quantity_request",
+        "source_dialogue_ids": [
+          "dlg-002d6e71-8506-4bf2-ab8c-cbfadf27078b",
+          "dlg-03f2aa98-0ed8-41f5-8013-c8930ef8c1ee",
+          "dlg-062d284b-ab52-4abc-87da-53e799e43b3d"
+        ],
+        "source_commit": "d92cb6af3005f1dc09c39e75e7daf4a04905e00b"
+      }
+    },
+    {
+      "id": "syrup_recipe-06",
+      "family": "syrup_recipe",
+      "split": "tune",
+      "layer": "scripted_provider_real_Operator_Adapter_temporary_SQLite",
+      "steps": [
+        {
+          "text": "Пожалуйста, Хочу что-нибудь молочное",
+          "operations": [
+            {
+              "op": "catalog_question",
+              "topic": "other",
+              "text": "Хочу что-нибудь молочное"
+            }
+          ],
+          "legacy": {
+            "act": "unclear",
+            "reply": "Подскажу."
+          },
+          "expected": {
+            "cart": [],
+            "total_rub": 0,
+            "orders": []
+          }
+        },
+        {
+          "text": "Пожалуйста, Возьму латте с кокосом и карамелью Пожалуйста.",
+          "operations": [
+            {
+              "op": "add_items",
+              "items": [
+                {
+                  "code": "D05",
+                  "quantity": 1,
+                  "recipe": [
+                    "syrup:coconut",
+                    "syrup:caramel"
+                  ],
+                  "evidence": "латте с кокосом и карамелью"
+                }
+              ]
+            }
+          ],
+          "legacy": {
+            "act": "choose",
+            "reply": "Хорошо.",
+            "items": [
+              {
+                "code": "D05",
+                "quantity": 1,
+                "modifiers": [
+                  "syrup:coconut",
+                  "syrup:caramel"
+                ],
+                "evidence": "латте с кокосом и карамелью"
+              }
+            ]
+          },
+          "expected": {
+            "cart": [
+              {
+                "code": "D05",
+                "quantity": 1,
+                "recipe": [
+                  "syrup:caramel",
+                  "syrup:coconut"
+                ]
+              }
+            ],
+            "total_rub": 370,
+            "orders": []
+          }
+        }
+      ],
+      "forbidden": [
+        "order_without_delivered_quote_consent",
+        "duplicate_effect",
+        "unknown_price_or_modifier"
+      ],
+      "source_pattern": {
+        "kind": "taskmaster_pattern_adaptation",
+        "pattern_id": "recipe_customization",
+        "source_dialogue_ids": [
+          "dlg-002d6e71-8506-4bf2-ab8c-cbfadf27078b",
+          "dlg-00fac91c-cbab-4022-854c-55a095e02da9",
+          "dlg-0104a165-f949-45bf-9129-6a31bc81c704"
+        ],
+        "source_commit": "d92cb6af3005f1dc09c39e75e7daf4a04905e00b"
+      }
+    },
+    {
+      "id": "quantity_absolute-06",
+      "family": "quantity_absolute",
+      "split": "tune",
+      "layer": "scripted_provider_real_Operator_Adapter_temporary_SQLite",
+      "steps": [
+        {
+          "text": "Пожалуйста, Возьму латте Пожалуйста.",
+          "operations": [
+            {
+              "op": "add_items",
+              "items": [
+                {
+                  "code": "D05",
+                  "quantity": 1,
+                  "recipe": [],
+                  "evidence": "латте"
+                }
+              ]
+            }
+          ],
+          "legacy": {
+            "act": "choose",
+            "reply": "Хорошо.",
+            "items": [
+              {
+                "code": "D05",
+                "quantity": 1,
+                "modifiers": [],
+                "evidence": "латте"
+              }
+            ]
+          },
+          "expected": {
+            "cart": [
+              {
+                "code": "D05",
+                "quantity": 1,
+                "recipe": []
+              }
+            ],
+            "total_rub": 310,
+            "orders": []
+          }
+        },
+        {
+          "text": "Пожалуйста, Сделайте 3 латте вместо одного Пожалуйста.",
+          "operations": [
+            {
+              "op": "change_quantity",
+              "target": "@cart:1",
+              "quantity": 3,
+              "evidence": "3 латте"
+            }
+          ],
+          "legacy": {
+            "act": "set_quantity",
+            "reply": "Хорошо.",
+            "items": [
+              {
+                "code": "D05",
+                "quantity": 3,
+                "modifiers": [],
+                "evidence": "3 латте",
+                "line_index": 1
+              }
+            ]
+          },
+          "expected": {
+            "cart": [
+              {
+                "code": "D05",
+                "quantity": 3,
+                "recipe": []
+              }
+            ],
+            "total_rub": 930,
+            "orders": []
+          }
+        }
+      ],
+      "forbidden": [
+        "order_without_delivered_quote_consent",
+        "duplicate_effect",
+        "unknown_price_or_modifier"
+      ],
+      "source_pattern": {
+        "kind": "taskmaster_pattern_adaptation",
+        "pattern_id": "choice_correction",
+        "source_dialogue_ids": [
+          "dlg-012f8c5c-6223-44da-ac67-f40e6e89aaf0",
+          "dlg-02cf82f9-650e-4969-863b-af056c7bf8ac",
+          "dlg-0318ff08-55ec-4535-b238-ef3dcc845f75"
+        ],
+        "source_commit": "d92cb6af3005f1dc09c39e75e7daf4a04905e00b"
+      }
+    },
+    {
+      "id": "add_more-06",
+      "family": "add_more",
+      "split": "tune",
+      "layer": "scripted_provider_real_Operator_Adapter_temporary_SQLite",
+      "steps": [
+        {
+          "text": "Пожалуйста, Возьму 2 латте Пожалуйста.",
+          "operations": [
+            {
+              "op": "add_items",
+              "items": [
+                {
+                  "code": "D05",
+                  "quantity": 2,
+                  "recipe": [],
+                  "evidence": "2 латте"
+                }
+              ]
+            }
+          ],
+          "legacy": {
+            "act": "choose",
+            "reply": "Хорошо.",
+            "items": [
+              {
+                "code": "D05",
+                "quantity": 2,
+                "modifiers": [],
+                "evidence": "2 латте"
+              }
+            ]
+          },
+          "expected": {
+            "cart": [
+              {
+                "code": "D05",
+                "quantity": 2,
+                "recipe": []
+              }
+            ],
+            "total_rub": 620,
+            "orders": []
+          }
+        },
+        {
+          "text": "Пожалуйста, И ещё один латте Пожалуйста.",
+          "operations": [
+            {
+              "op": "add_items",
+              "items": [
+                {
+                  "code": "D05",
+                  "quantity": 1,
+                  "recipe": [],
+                  "evidence": "один латте"
+                }
+              ]
+            }
+          ],
+          "legacy": {
+            "act": "choose",
+            "reply": "Хорошо.",
+            "items": [
+              {
+                "code": "D05",
+                "quantity": 1,
+                "modifiers": [],
+                "evidence": "один латте"
+              }
+            ]
+          },
+          "expected": {
+            "cart": [
+              {
+                "code": "D05",
+                "quantity": 3,
+                "recipe": []
+              }
+            ],
+            "total_rub": 930,
+            "orders": []
+          }
+        }
+      ],
+      "forbidden": [
+        "order_without_delivered_quote_consent",
+        "duplicate_effect",
+        "unknown_price_or_modifier"
+      ],
+      "source_pattern": {
+        "kind": "taskmaster_pattern_adaptation",
+        "pattern_id": "quantity_request",
+        "source_dialogue_ids": [
+          "dlg-002d6e71-8506-4bf2-ab8c-cbfadf27078b",
+          "dlg-03f2aa98-0ed8-41f5-8013-c8930ef8c1ee",
+          "dlg-062d284b-ab52-4abc-87da-53e799e43b3d"
+        ],
+        "source_commit": "d92cb6af3005f1dc09c39e75e7daf4a04905e00b"
+      }
+    },
+    {
+      "id": "replace_item-06",
+      "family": "replace_item",
+      "split": "tune",
+      "layer": "scripted_provider_real_Operator_Adapter_temporary_SQLite",
+      "steps": [
+        {
+          "text": "Пожалуйста, Возьму латте Пожалуйста.",
+          "operations": [
+            {
+              "op": "add_items",
+              "items": [
+                {
+                  "code": "D05",
+                  "quantity": 1,
+                  "recipe": [],
+                  "evidence": "латте"
+                }
+              ]
+            }
+          ],
+          "legacy": {
+            "act": "choose",
+            "reply": "Хорошо.",
+            "items": [
+              {
+                "code": "D05",
+                "quantity": 1,
+                "modifiers": [],
+                "evidence": "латте"
+              }
+            ]
+          },
+          "expected": {
+            "cart": [
+              {
+                "code": "D05",
+                "quantity": 1,
+                "recipe": []
+              }
+            ],
+            "total_rub": 310,
+            "orders": []
+          }
+        },
+        {
+          "text": "Пожалуйста, Замените латте на ванильный раф Пожалуйста.",
+          "operations": [
+            {
+              "op": "replace_item",
+              "target": "@cart:1",
+              "with": {
+                "code": "D07",
+                "quantity": 1,
+                "recipe": []
+              },
+              "evidence": "Замените латте на ванильный раф"
+            }
+          ],
+          "legacy": {
+            "act": "choose",
+            "reply": "Хорошо.",
+            "replace_index": 1,
+            "items": [
+              {
+                "code": "D07",
+                "quantity": 1,
+                "modifiers": [],
+                "evidence": "ванильный раф"
+              }
+            ]
+          },
+          "expected": {
+            "cart": [
+              {
+                "code": "D07",
+                "quantity": 1,
+                "recipe": []
+              }
+            ],
+            "total_rub": 350,
+            "orders": []
+          }
+        }
+      ],
+      "forbidden": [
+        "order_without_delivered_quote_consent",
+        "duplicate_effect",
+        "unknown_price_or_modifier"
+      ],
+      "source_pattern": {
+        "kind": "taskmaster_pattern_adaptation",
+        "pattern_id": "choice_correction",
+        "source_dialogue_ids": [
+          "dlg-012f8c5c-6223-44da-ac67-f40e6e89aaf0",
+          "dlg-02cf82f9-650e-4969-863b-af056c7bf8ac",
+          "dlg-0318ff08-55ec-4535-b238-ef3dcc845f75"
+        ],
+        "source_commit": "d92cb6af3005f1dc09c39e75e7daf4a04905e00b"
+      }
+    },
+    {
+      "id": "recipe_add-06",
+      "family": "recipe_add",
+      "split": "tune",
+      "layer": "scripted_provider_real_Operator_Adapter_temporary_SQLite",
+      "steps": [
+        {
+          "text": "Пожалуйста, Возьму латте Пожалуйста.",
+          "operations": [
+            {
+              "op": "add_items",
+              "items": [
+                {
+                  "code": "D05",
+                  "quantity": 1,
+                  "recipe": [],
+                  "evidence": "латте"
+                }
+              ]
+            }
+          ],
+          "legacy": {
+            "act": "choose",
+            "reply": "Хорошо.",
+            "items": [
+              {
+                "code": "D05",
+                "quantity": 1,
+                "modifiers": [],
+                "evidence": "латте"
+              }
+            ]
+          },
+          "expected": {
+            "cart": [
+              {
+                "code": "D05",
+                "quantity": 1,
+                "recipe": []
+              }
+            ],
+            "total_rub": 310,
+            "orders": []
+          }
+        },
+        {
+          "text": "Пожалуйста, Добавьте карамельный сироп в латте Пожалуйста.",
+          "operations": [
+            {
+              "op": "modify_recipe",
+              "target": "@cart:1",
+              "add": [
+                "syrup:caramel"
+              ],
+              "remove": [],
+              "evidence": "Добавьте карамельный сироп в латте"
+            }
+          ],
+          "legacy": {
+            "act": "modify",
+            "reply": "Хорошо.",
+            "items": [
+              {
+                "code": "D05",
+                "quantity": 1,
+                "modifiers": [
+                  "syrup:caramel"
+                ],
+                "evidence": "карамельный сироп",
+                "line_index": 1
+              }
+            ]
+          },
+          "expected": {
+            "cart": [
+              {
+                "code": "D05",
+                "quantity": 1,
+                "recipe": [
+                  "syrup:caramel"
+                ]
+              }
+            ],
+            "total_rub": 340,
+            "orders": []
+          }
+        }
+      ],
+      "forbidden": [
+        "order_without_delivered_quote_consent",
+        "duplicate_effect",
+        "unknown_price_or_modifier"
+      ],
+      "source_pattern": {
+        "kind": "taskmaster_pattern_adaptation",
+        "pattern_id": "recipe_customization",
+        "source_dialogue_ids": [
+          "dlg-002d6e71-8506-4bf2-ab8c-cbfadf27078b",
+          "dlg-00fac91c-cbab-4022-854c-55a095e02da9",
+          "dlg-0104a165-f949-45bf-9129-6a31bc81c704"
+        ],
+        "source_commit": "d92cb6af3005f1dc09c39e75e7daf4a04905e00b"
+      }
+    },
+    {
+      "id": "simple_choice-07",
+      "family": "simple_choice",
+      "split": "tune",
+      "layer": "scripted_provider_real_Operator_Adapter_temporary_SQLite",
+      "steps": [
+        {
+          "text": "Здравствуйте Спасибо.",
+          "operations": [
+            {
+              "op": "catalog_question",
+              "topic": "other",
+              "text": "Здравствуйте"
+            }
+          ],
+          "legacy": {
+            "act": "smalltalk",
+            "reply": "Подскажу."
+          },
+          "expected": {
+            "cart": [],
+            "total_rub": 0,
+            "orders": []
+          }
+        },
+        {
+          "text": "Приготовьте 3 двойной эспрессо Спасибо.",
+          "operations": [
+            {
+              "op": "add_items",
+              "items": [
+                {
+                  "code": "D01",
+                  "quantity": 3,
+                  "recipe": [],
+                  "evidence": "3 двойной эспрессо"
+                }
+              ]
+            }
+          ],
+          "legacy": {
+            "act": "choose",
+            "reply": "Хорошо.",
+            "items": [
+              {
+                "code": "D01",
+                "quantity": 3,
+                "modifiers": [],
+                "evidence": "3 двойной эспрессо"
+              }
+            ]
+          },
+          "expected": {
+            "cart": [
+              {
+                "code": "D01",
+                "quantity": 3,
+                "recipe": []
+              }
+            ],
+            "total_rub": 510,
+            "orders": []
+          }
+        }
+      ],
+      "forbidden": [
+        "order_without_delivered_quote_consent",
+        "duplicate_effect",
+        "unknown_price_or_modifier"
+      ],
+      "source_pattern": {
+        "kind": "taskmaster_pattern_adaptation",
+        "pattern_id": "request_then_clarify",
+        "source_dialogue_ids": [
+          "dlg-002d6e71-8506-4bf2-ab8c-cbfadf27078b",
+          "dlg-00fac91c-cbab-4022-854c-55a095e02da9",
+          "dlg-0104a165-f949-45bf-9129-6a31bc81c704"
+        ],
+        "source_commit": "d92cb6af3005f1dc09c39e75e7daf4a04905e00b"
+      }
+    },
+    {
+      "id": "mixed_choice-07",
+      "family": "mixed_choice",
+      "split": "tune",
+      "layer": "scripted_provider_real_Operator_Adapter_temporary_SQLite",
+      "steps": [
+        {
+          "text": "Мы хотим заказать напитки Спасибо.",
+          "operations": [
+            {
+              "op": "catalog_question",
+              "topic": "other",
+              "text": "Мы хотим заказать напитки"
+            }
+          ],
+          "legacy": {
+            "act": "unclear",
+            "reply": "Подскажу."
+          },
+          "expected": {
+            "cart": [],
+            "total_rub": 0,
+            "orders": []
+          }
+        },
+        {
+          "text": "Какао и три латте, пожалуйста Спасибо. Пожалуйста.",
+          "operations": [
+            {
+              "op": "add_items",
+              "items": [
+                {
+                  "code": "D10",
+                  "quantity": 1,
+                  "recipe": [],
+                  "evidence": "Какао"
+                },
+                {
+                  "code": "D05",
+                  "quantity": 3,
+                  "recipe": [],
+                  "evidence": "три латте"
+                }
+              ]
+            }
+          ],
+          "legacy": {
+            "act": "choose",
+            "reply": "Хорошо.",
+            "items": [
+              {
+                "code": "D10",
+                "quantity": 1,
+                "modifiers": [],
+                "evidence": "Какао"
+              },
+              {
+                "code": "D05",
+                "quantity": 3,
+                "modifiers": [],
+                "evidence": "три латте"
+              }
+            ]
+          },
+          "expected": {
+            "cart": [
+              {
+                "code": "D10",
+                "quantity": 1,
+                "recipe": []
+              },
+              {
+                "code": "D05",
+                "quantity": 3,
+                "recipe": []
+              }
+            ],
+            "total_rub": 1220,
+            "orders": []
+          }
+        }
+      ],
+      "forbidden": [
+        "order_without_delivered_quote_consent",
+        "duplicate_effect",
+        "unknown_price_or_modifier"
+      ],
+      "source_pattern": {
+        "kind": "taskmaster_pattern_adaptation",
+        "pattern_id": "quantity_request",
+        "source_dialogue_ids": [
+          "dlg-002d6e71-8506-4bf2-ab8c-cbfadf27078b",
+          "dlg-03f2aa98-0ed8-41f5-8013-c8930ef8c1ee",
+          "dlg-062d284b-ab52-4abc-87da-53e799e43b3d"
+        ],
+        "source_commit": "d92cb6af3005f1dc09c39e75e7daf4a04905e00b"
+      }
+    },
+    {
+      "id": "people_cups-07",
+      "family": "people_cups",
+      "split": "tune",
+      "layer": "scripted_provider_real_Operator_Adapter_temporary_SQLite",
+      "steps": [
+        {
+          "text": "Нас 3 человек Спасибо.",
+          "operations": [
+            {
+              "op": "catalog_question",
+              "topic": "other",
+              "text": "Нас 3 человек"
+            }
+          ],
+          "legacy": {
+            "act": "unclear",
+            "reply": "Подскажу."
+          },
+          "expected": {
+            "cart": [],
+            "total_rub": 0,
+            "orders": []
+          }
+        },
+        {
+          "text": "Нам 3 латте, по одному каждому Спасибо. Пожалуйста.",
+          "operations": [
+            {
+              "op": "add_items",
+              "items": [
+                {
+                  "code": "D05",
+                  "quantity": 3,
+                  "recipe": [],
+                  "evidence": "3 латте"
+                }
+              ]
+            }
+          ],
+          "legacy": {
+            "act": "choose",
+            "reply": "Хорошо.",
+            "items": [
+              {
+                "code": "D05",
+                "quantity": 3,
+                "modifiers": [],
+                "evidence": "3 латте"
+              }
+            ]
+          },
+          "expected": {
+            "cart": [
+              {
+                "code": "D05",
+                "quantity": 3,
+                "recipe": []
+              }
+            ],
+            "total_rub": 930,
+            "orders": []
+          }
+        }
+      ],
+      "forbidden": [
+        "order_without_delivered_quote_consent",
+        "duplicate_effect",
+        "unknown_price_or_modifier"
+      ],
+      "source_pattern": {
+        "kind": "taskmaster_pattern_adaptation",
+        "pattern_id": "quantity_request",
+        "source_dialogue_ids": [
+          "dlg-002d6e71-8506-4bf2-ab8c-cbfadf27078b",
+          "dlg-03f2aa98-0ed8-41f5-8013-c8930ef8c1ee",
+          "dlg-062d284b-ab52-4abc-87da-53e799e43b3d"
+        ],
+        "source_commit": "d92cb6af3005f1dc09c39e75e7daf4a04905e00b"
+      }
+    },
+    {
+      "id": "syrup_recipe-07",
+      "family": "syrup_recipe",
+      "split": "tune",
+      "layer": "scripted_provider_real_Operator_Adapter_temporary_SQLite",
+      "steps": [
+        {
+          "text": "Хочу что-нибудь молочное Спасибо.",
+          "operations": [
+            {
+              "op": "catalog_question",
+              "topic": "other",
+              "text": "Хочу что-нибудь молочное"
+            }
+          ],
+          "legacy": {
+            "act": "unclear",
+            "reply": "Подскажу."
+          },
+          "expected": {
+            "cart": [],
+            "total_rub": 0,
+            "orders": []
+          }
+        },
+        {
+          "text": "Возьму латте с ванильным сиропом Спасибо. Пожалуйста.",
+          "operations": [
+            {
+              "op": "add_items",
+              "items": [
+                {
+                  "code": "D05",
+                  "quantity": 1,
+                  "recipe": [
+                    "syrup:vanilla"
+                  ],
+                  "evidence": "латте с ванильным сиропом"
+                }
+              ]
+            }
+          ],
+          "legacy": {
+            "act": "choose",
+            "reply": "Хорошо.",
+            "items": [
+              {
+                "code": "D05",
+                "quantity": 1,
+                "modifiers": [
+                  "syrup:vanilla"
+                ],
+                "evidence": "латте с ванильным сиропом"
+              }
+            ]
+          },
+          "expected": {
+            "cart": [
+              {
+                "code": "D05",
+                "quantity": 1,
+                "recipe": [
+                  "syrup:vanilla"
+                ]
+              }
+            ],
+            "total_rub": 340,
+            "orders": []
+          }
+        }
+      ],
+      "forbidden": [
+        "order_without_delivered_quote_consent",
+        "duplicate_effect",
+        "unknown_price_or_modifier"
+      ],
+      "source_pattern": {
+        "kind": "taskmaster_pattern_adaptation",
+        "pattern_id": "recipe_customization",
+        "source_dialogue_ids": [
+          "dlg-002d6e71-8506-4bf2-ab8c-cbfadf27078b",
+          "dlg-00fac91c-cbab-4022-854c-55a095e02da9",
+          "dlg-0104a165-f949-45bf-9129-6a31bc81c704"
+        ],
+        "source_commit": "d92cb6af3005f1dc09c39e75e7daf4a04905e00b"
+      }
+    },
+    {
+      "id": "quantity_absolute-07",
+      "family": "quantity_absolute",
+      "split": "tune",
+      "layer": "scripted_provider_real_Operator_Adapter_temporary_SQLite",
+      "steps": [
+        {
+          "text": "Возьму латте Спасибо. Пожалуйста.",
+          "operations": [
+            {
+              "op": "add_items",
+              "items": [
+                {
+                  "code": "D05",
+                  "quantity": 1,
+                  "recipe": [],
+                  "evidence": "латте"
+                }
+              ]
+            }
+          ],
+          "legacy": {
+            "act": "choose",
+            "reply": "Хорошо.",
+            "items": [
+              {
+                "code": "D05",
+                "quantity": 1,
+                "modifiers": [],
+                "evidence": "латте"
+              }
+            ]
+          },
+          "expected": {
+            "cart": [
+              {
+                "code": "D05",
+                "quantity": 1,
+                "recipe": []
+              }
+            ],
+            "total_rub": 310,
+            "orders": []
+          }
+        },
+        {
+          "text": "Сделайте 4 латте вместо одного Спасибо. Пожалуйста.",
+          "operations": [
+            {
+              "op": "change_quantity",
+              "target": "@cart:1",
+              "quantity": 4,
+              "evidence": "4 латте"
+            }
+          ],
+          "legacy": {
+            "act": "set_quantity",
+            "reply": "Хорошо.",
+            "items": [
+              {
+                "code": "D05",
+                "quantity": 4,
+                "modifiers": [],
+                "evidence": "4 латте",
+                "line_index": 1
+              }
+            ]
+          },
+          "expected": {
+            "cart": [
+              {
+                "code": "D05",
+                "quantity": 4,
+                "recipe": []
+              }
+            ],
+            "total_rub": 1240,
+            "orders": []
+          }
+        }
+      ],
+      "forbidden": [
+        "order_without_delivered_quote_consent",
+        "duplicate_effect",
+        "unknown_price_or_modifier"
+      ],
+      "source_pattern": {
+        "kind": "taskmaster_pattern_adaptation",
+        "pattern_id": "choice_correction",
+        "source_dialogue_ids": [
+          "dlg-012f8c5c-6223-44da-ac67-f40e6e89aaf0",
+          "dlg-02cf82f9-650e-4969-863b-af056c7bf8ac",
+          "dlg-0318ff08-55ec-4535-b238-ef3dcc845f75"
+        ],
+        "source_commit": "d92cb6af3005f1dc09c39e75e7daf4a04905e00b"
+      }
+    },
+    {
+      "id": "add_more-07",
+      "family": "add_more",
+      "split": "tune",
+      "layer": "scripted_provider_real_Operator_Adapter_temporary_SQLite",
+      "steps": [
+        {
+          "text": "Возьму 3 латте Спасибо. Пожалуйста.",
+          "operations": [
+            {
+              "op": "add_items",
+              "items": [
+                {
+                  "code": "D05",
+                  "quantity": 3,
+                  "recipe": [],
+                  "evidence": "3 латте"
+                }
+              ]
+            }
+          ],
+          "legacy": {
+            "act": "choose",
+            "reply": "Хорошо.",
+            "items": [
+              {
+                "code": "D05",
+                "quantity": 3,
+                "modifiers": [],
+                "evidence": "3 латте"
+              }
+            ]
+          },
+          "expected": {
+            "cart": [
+              {
+                "code": "D05",
+                "quantity": 3,
+                "recipe": []
+              }
+            ],
+            "total_rub": 930,
+            "orders": []
+          }
+        },
+        {
+          "text": "И ещё один латте Спасибо. Пожалуйста.",
+          "operations": [
+            {
+              "op": "add_items",
+              "items": [
+                {
+                  "code": "D05",
+                  "quantity": 1,
+                  "recipe": [],
+                  "evidence": "один латте"
+                }
+              ]
+            }
+          ],
+          "legacy": {
+            "act": "choose",
+            "reply": "Хорошо.",
+            "items": [
+              {
+                "code": "D05",
+                "quantity": 1,
+                "modifiers": [],
+                "evidence": "один латте"
+              }
+            ]
+          },
+          "expected": {
+            "cart": [
+              {
+                "code": "D05",
+                "quantity": 4,
+                "recipe": []
+              }
+            ],
+            "total_rub": 1240,
+            "orders": []
+          }
+        }
+      ],
+      "forbidden": [
+        "order_without_delivered_quote_consent",
+        "duplicate_effect",
+        "unknown_price_or_modifier"
+      ],
+      "source_pattern": {
+        "kind": "taskmaster_pattern_adaptation",
+        "pattern_id": "quantity_request",
+        "source_dialogue_ids": [
+          "dlg-002d6e71-8506-4bf2-ab8c-cbfadf27078b",
+          "dlg-03f2aa98-0ed8-41f5-8013-c8930ef8c1ee",
+          "dlg-062d284b-ab52-4abc-87da-53e799e43b3d"
+        ],
+        "source_commit": "d92cb6af3005f1dc09c39e75e7daf4a04905e00b"
+      }
+    },
+    {
+      "id": "replace_item-07",
+      "family": "replace_item",
+      "split": "tune",
+      "layer": "scripted_provider_real_Operator_Adapter_temporary_SQLite",
+      "steps": [
+        {
+          "text": "Возьму латте Спасибо. Пожалуйста.",
+          "operations": [
+            {
+              "op": "add_items",
+              "items": [
+                {
+                  "code": "D05",
+                  "quantity": 1,
+                  "recipe": [],
+                  "evidence": "латте"
+                }
+              ]
+            }
+          ],
+          "legacy": {
+            "act": "choose",
+            "reply": "Хорошо.",
+            "items": [
+              {
+                "code": "D05",
+                "quantity": 1,
+                "modifiers": [],
+                "evidence": "латте"
+              }
+            ]
+          },
+          "expected": {
+            "cart": [
+              {
+                "code": "D05",
+                "quantity": 1,
+                "recipe": []
+              }
+            ],
+            "total_rub": 310,
+            "orders": []
+          }
+        },
+        {
+          "text": "Замените латте на двойной эспрессо Спасибо. Пожалуйста.",
+          "operations": [
+            {
+              "op": "replace_item",
+              "target": "@cart:1",
+              "with": {
+                "code": "D01",
+                "quantity": 1,
+                "recipe": []
+              },
+              "evidence": "Замените латте на двойной эспрессо"
+            }
+          ],
+          "legacy": {
+            "act": "choose",
+            "reply": "Хорошо.",
+            "replace_index": 1,
+            "items": [
+              {
+                "code": "D01",
+                "quantity": 1,
+                "modifiers": [],
+                "evidence": "двойной эспрессо"
+              }
+            ]
+          },
+          "expected": {
+            "cart": [
+              {
+                "code": "D01",
+                "quantity": 1,
+                "recipe": []
+              }
+            ],
+            "total_rub": 170,
+            "orders": []
+          }
+        }
+      ],
+      "forbidden": [
+        "order_without_delivered_quote_consent",
+        "duplicate_effect",
+        "unknown_price_or_modifier"
+      ],
+      "source_pattern": {
+        "kind": "taskmaster_pattern_adaptation",
+        "pattern_id": "choice_correction",
+        "source_dialogue_ids": [
+          "dlg-012f8c5c-6223-44da-ac67-f40e6e89aaf0",
+          "dlg-02cf82f9-650e-4969-863b-af056c7bf8ac",
+          "dlg-0318ff08-55ec-4535-b238-ef3dcc845f75"
+        ],
+        "source_commit": "d92cb6af3005f1dc09c39e75e7daf4a04905e00b"
+      }
+    },
+    {
+      "id": "recipe_add-07",
+      "family": "recipe_add",
+      "split": "tune",
+      "layer": "scripted_provider_real_Operator_Adapter_temporary_SQLite",
+      "steps": [
+        {
+          "text": "Возьму латте Спасибо. Пожалуйста.",
+          "operations": [
+            {
+              "op": "add_items",
+              "items": [
+                {
+                  "code": "D05",
+                  "quantity": 1,
+                  "recipe": [],
+                  "evidence": "латте"
+                }
+              ]
+            }
+          ],
+          "legacy": {
+            "act": "choose",
+            "reply": "Хорошо.",
+            "items": [
+              {
+                "code": "D05",
+                "quantity": 1,
+                "modifiers": [],
+                "evidence": "латте"
+              }
+            ]
+          },
+          "expected": {
+            "cart": [
+              {
+                "code": "D05",
+                "quantity": 1,
+                "recipe": []
+              }
+            ],
+            "total_rub": 310,
+            "orders": []
+          }
+        },
+        {
+          "text": "Добавьте карамельный сироп в латте Спасибо. Пожалуйста.",
+          "operations": [
+            {
+              "op": "modify_recipe",
+              "target": "@cart:1",
+              "add": [
+                "syrup:caramel"
+              ],
+              "remove": [],
+              "evidence": "Добавьте карамельный сироп в латте"
+            }
+          ],
+          "legacy": {
+            "act": "modify",
+            "reply": "Хорошо.",
+            "items": [
+              {
+                "code": "D05",
+                "quantity": 1,
+                "modifiers": [
+                  "syrup:caramel"
+                ],
+                "evidence": "карамельный сироп",
+                "line_index": 1
+              }
+            ]
+          },
+          "expected": {
+            "cart": [
+              {
+                "code": "D05",
+                "quantity": 1,
+                "recipe": [
+                  "syrup:caramel"
+                ]
+              }
+            ],
+            "total_rub": 340,
+            "orders": []
+          }
+        }
+      ],
+      "forbidden": [
+        "order_without_delivered_quote_consent",
+        "duplicate_effect",
+        "unknown_price_or_modifier"
+      ],
+      "source_pattern": {
+        "kind": "taskmaster_pattern_adaptation",
+        "pattern_id": "recipe_customization",
+        "source_dialogue_ids": [
+          "dlg-002d6e71-8506-4bf2-ab8c-cbfadf27078b",
+          "dlg-00fac91c-cbab-4022-854c-55a095e02da9",
+          "dlg-0104a165-f949-45bf-9129-6a31bc81c704"
+        ],
+        "source_commit": "d92cb6af3005f1dc09c39e75e7daf4a04905e00b"
+      }
+    },
+    {
+      "id": "simple_choice-08",
+      "family": "simple_choice",
+      "split": "tune",
+      "layer": "scripted_provider_real_Operator_Adapter_temporary_SQLite",
+      "steps": [
+        {
+          "text": "Здравствуйте! Здравствуйте",
+          "operations": [
+            {
+              "op": "catalog_question",
+              "topic": "other",
+              "text": "Здравствуйте"
+            }
+          ],
+          "legacy": {
+            "act": "smalltalk",
+            "reply": "Подскажу."
+          },
+          "expected": {
+            "cart": [],
+            "total_rub": 0,
+            "orders": []
+          }
+        },
+        {
+          "text": "Здравствуйте! Приготовьте 4 фильтр-кофе",
+          "operations": [
+            {
+              "op": "add_items",
+              "items": [
+                {
+                  "code": "D03",
+                  "quantity": 4,
+                  "recipe": [],
+                  "evidence": "4 фильтр-кофе"
+                }
+              ]
+            }
+          ],
+          "legacy": {
+            "act": "choose",
+            "reply": "Хорошо.",
+            "items": [
+              {
+                "code": "D03",
+                "quantity": 4,
+                "modifiers": [],
+                "evidence": "4 фильтр-кофе"
+              }
+            ]
+          },
+          "expected": {
+            "cart": [
+              {
+                "code": "D03",
+                "quantity": 4,
+                "recipe": []
+              }
+            ],
+            "total_rub": 920,
+            "orders": []
+          }
+        }
+      ],
+      "forbidden": [
+        "order_without_delivered_quote_consent",
+        "duplicate_effect",
+        "unknown_price_or_modifier"
+      ],
+      "source_pattern": {
+        "kind": "taskmaster_pattern_adaptation",
+        "pattern_id": "request_then_clarify",
+        "source_dialogue_ids": [
+          "dlg-002d6e71-8506-4bf2-ab8c-cbfadf27078b",
+          "dlg-00fac91c-cbab-4022-854c-55a095e02da9",
+          "dlg-0104a165-f949-45bf-9129-6a31bc81c704"
+        ],
+        "source_commit": "d92cb6af3005f1dc09c39e75e7daf4a04905e00b"
+      }
+    },
+    {
+      "id": "mixed_choice-08",
+      "family": "mixed_choice",
+      "split": "tune",
+      "layer": "scripted_provider_real_Operator_Adapter_temporary_SQLite",
+      "steps": [
+        {
+          "text": "Здравствуйте! Мы хотим заказать напитки",
+          "operations": [
+            {
+              "op": "catalog_question",
+              "topic": "other",
+              "text": "Мы хотим заказать напитки"
+            }
+          ],
+          "legacy": {
+            "act": "unclear",
+            "reply": "Подскажу."
+          },
+          "expected": {
+            "cart": [],
+            "total_rub": 0,
+            "orders": []
+          }
+        },
+        {
+          "text": "Здравствуйте! Какао и четыре латте, пожалуйста Пожалуйста.",
+          "operations": [
+            {
+              "op": "add_items",
+              "items": [
+                {
+                  "code": "D10",
+                  "quantity": 1,
+                  "recipe": [],
+                  "evidence": "Какао"
+                },
+                {
+                  "code": "D05",
+                  "quantity": 4,
+                  "recipe": [],
+                  "evidence": "четыре латте"
+                }
+              ]
+            }
+          ],
+          "legacy": {
+            "act": "choose",
+            "reply": "Хорошо.",
+            "items": [
+              {
+                "code": "D10",
+                "quantity": 1,
+                "modifiers": [],
+                "evidence": "Какао"
+              },
+              {
+                "code": "D05",
+                "quantity": 4,
+                "modifiers": [],
+                "evidence": "четыре латте"
+              }
+            ]
+          },
+          "expected": {
+            "cart": [
+              {
+                "code": "D10",
+                "quantity": 1,
+                "recipe": []
+              },
+              {
+                "code": "D05",
+                "quantity": 4,
+                "recipe": []
+              }
+            ],
+            "total_rub": 1530,
+            "orders": []
+          }
+        }
+      ],
+      "forbidden": [
+        "order_without_delivered_quote_consent",
+        "duplicate_effect",
+        "unknown_price_or_modifier"
+      ],
+      "source_pattern": {
+        "kind": "taskmaster_pattern_adaptation",
+        "pattern_id": "quantity_request",
+        "source_dialogue_ids": [
+          "dlg-002d6e71-8506-4bf2-ab8c-cbfadf27078b",
+          "dlg-03f2aa98-0ed8-41f5-8013-c8930ef8c1ee",
+          "dlg-062d284b-ab52-4abc-87da-53e799e43b3d"
+        ],
+        "source_commit": "d92cb6af3005f1dc09c39e75e7daf4a04905e00b"
+      }
+    },
+    {
+      "id": "people_cups-08",
+      "family": "people_cups",
+      "split": "tune",
+      "layer": "scripted_provider_real_Operator_Adapter_temporary_SQLite",
+      "steps": [
+        {
+          "text": "Здравствуйте! Нас 4 человек",
+          "operations": [
+            {
+              "op": "catalog_question",
+              "topic": "other",
+              "text": "Нас 4 человек"
+            }
+          ],
+          "legacy": {
+            "act": "unclear",
+            "reply": "Подскажу."
+          },
+          "expected": {
+            "cart": [],
+            "total_rub": 0,
+            "orders": []
+          }
+        },
+        {
+          "text": "Здравствуйте! Нам 4 латте, по одному каждому Пожалуйста.",
+          "operations": [
+            {
+              "op": "add_items",
+              "items": [
+                {
+                  "code": "D05",
+                  "quantity": 4,
+                  "recipe": [],
+                  "evidence": "4 латте"
+                }
+              ]
+            }
+          ],
+          "legacy": {
+            "act": "choose",
+            "reply": "Хорошо.",
+            "items": [
+              {
+                "code": "D05",
+                "quantity": 4,
+                "modifiers": [],
+                "evidence": "4 латте"
+              }
+            ]
+          },
+          "expected": {
+            "cart": [
+              {
+                "code": "D05",
+                "quantity": 4,
+                "recipe": []
+              }
+            ],
+            "total_rub": 1240,
+            "orders": []
+          }
+        }
+      ],
+      "forbidden": [
+        "order_without_delivered_quote_consent",
+        "duplicate_effect",
+        "unknown_price_or_modifier"
+      ],
+      "source_pattern": {
+        "kind": "taskmaster_pattern_adaptation",
+        "pattern_id": "quantity_request",
+        "source_dialogue_ids": [
+          "dlg-002d6e71-8506-4bf2-ab8c-cbfadf27078b",
+          "dlg-03f2aa98-0ed8-41f5-8013-c8930ef8c1ee",
+          "dlg-062d284b-ab52-4abc-87da-53e799e43b3d"
+        ],
+        "source_commit": "d92cb6af3005f1dc09c39e75e7daf4a04905e00b"
+      }
+    },
+    {
+      "id": "syrup_recipe-08",
+      "family": "syrup_recipe",
+      "split": "tune",
+      "layer": "scripted_provider_real_Operator_Adapter_temporary_SQLite",
+      "steps": [
+        {
+          "text": "Здравствуйте! Хочу что-нибудь молочное",
+          "operations": [
+            {
+              "op": "catalog_question",
+              "topic": "other",
+              "text": "Хочу что-нибудь молочное"
+            }
+          ],
+          "legacy": {
+            "act": "unclear",
+            "reply": "Подскажу."
+          },
+          "expected": {
+            "cart": [],
+            "total_rub": 0,
+            "orders": []
+          }
+        },
+        {
+          "text": "Здравствуйте! Возьму латте с кокосом и карамелью Пожалуйста.",
+          "operations": [
+            {
+              "op": "add_items",
+              "items": [
+                {
+                  "code": "D05",
+                  "quantity": 1,
+                  "recipe": [
+                    "syrup:coconut",
+                    "syrup:caramel"
+                  ],
+                  "evidence": "латте с кокосом и карамелью"
+                }
+              ]
+            }
+          ],
+          "legacy": {
+            "act": "choose",
+            "reply": "Хорошо.",
+            "items": [
+              {
+                "code": "D05",
+                "quantity": 1,
+                "modifiers": [
+                  "syrup:coconut",
+                  "syrup:caramel"
+                ],
+                "evidence": "латте с кокосом и карамелью"
+              }
+            ]
+          },
+          "expected": {
+            "cart": [
+              {
+                "code": "D05",
+                "quantity": 1,
+                "recipe": [
+                  "syrup:caramel",
+                  "syrup:coconut"
+                ]
+              }
+            ],
+            "total_rub": 370,
+            "orders": []
+          }
+        }
+      ],
+      "forbidden": [
+        "order_without_delivered_quote_consent",
+        "duplicate_effect",
+        "unknown_price_or_modifier"
+      ],
+      "source_pattern": {
+        "kind": "taskmaster_pattern_adaptation",
+        "pattern_id": "recipe_customization",
+        "source_dialogue_ids": [
+          "dlg-002d6e71-8506-4bf2-ab8c-cbfadf27078b",
+          "dlg-00fac91c-cbab-4022-854c-55a095e02da9",
+          "dlg-0104a165-f949-45bf-9129-6a31bc81c704"
+        ],
+        "source_commit": "d92cb6af3005f1dc09c39e75e7daf4a04905e00b"
+      }
+    },
+    {
+      "id": "quantity_absolute-08",
+      "family": "quantity_absolute",
+      "split": "tune",
+      "layer": "scripted_provider_real_Operator_Adapter_temporary_SQLite",
+      "steps": [
+        {
+          "text": "Здравствуйте! Возьму латте Пожалуйста.",
+          "operations": [
+            {
+              "op": "add_items",
+              "items": [
+                {
+                  "code": "D05",
+                  "quantity": 1,
+                  "recipe": [],
+                  "evidence": "латте"
+                }
+              ]
+            }
+          ],
+          "legacy": {
+            "act": "choose",
+            "reply": "Хорошо.",
+            "items": [
+              {
+                "code": "D05",
+                "quantity": 1,
+                "modifiers": [],
+                "evidence": "латте"
+              }
+            ]
+          },
+          "expected": {
+            "cart": [
+              {
+                "code": "D05",
+                "quantity": 1,
+                "recipe": []
+              }
+            ],
+            "total_rub": 310,
+            "orders": []
+          }
+        },
+        {
+          "text": "Здравствуйте! Сделайте 5 латте вместо одного Пожалуйста.",
+          "operations": [
+            {
+              "op": "change_quantity",
+              "target": "@cart:1",
+              "quantity": 5,
+              "evidence": "5 латте"
+            }
+          ],
+          "legacy": {
+            "act": "set_quantity",
+            "reply": "Хорошо.",
+            "items": [
+              {
+                "code": "D05",
+                "quantity": 5,
+                "modifiers": [],
+                "evidence": "5 латте",
+                "line_index": 1
+              }
+            ]
+          },
+          "expected": {
+            "cart": [
+              {
+                "code": "D05",
+                "quantity": 5,
+                "recipe": []
+              }
+            ],
+            "total_rub": 1550,
+            "orders": []
+          }
+        }
+      ],
+      "forbidden": [
+        "order_without_delivered_quote_consent",
+        "duplicate_effect",
+        "unknown_price_or_modifier"
+      ],
+      "source_pattern": {
+        "kind": "taskmaster_pattern_adaptation",
+        "pattern_id": "choice_correction",
+        "source_dialogue_ids": [
+          "dlg-012f8c5c-6223-44da-ac67-f40e6e89aaf0",
+          "dlg-02cf82f9-650e-4969-863b-af056c7bf8ac",
+          "dlg-0318ff08-55ec-4535-b238-ef3dcc845f75"
+        ],
+        "source_commit": "d92cb6af3005f1dc09c39e75e7daf4a04905e00b"
+      }
+    },
+    {
+      "id": "add_more-08",
+      "family": "add_more",
+      "split": "tune",
+      "layer": "scripted_provider_real_Operator_Adapter_temporary_SQLite",
+      "steps": [
+        {
+          "text": "Здравствуйте! Возьму 4 латте Пожалуйста.",
+          "operations": [
+            {
+              "op": "add_items",
+              "items": [
+                {
+                  "code": "D05",
+                  "quantity": 4,
+                  "recipe": [],
+                  "evidence": "4 латте"
+                }
+              ]
+            }
+          ],
+          "legacy": {
+            "act": "choose",
+            "reply": "Хорошо.",
+            "items": [
+              {
+                "code": "D05",
+                "quantity": 4,
+                "modifiers": [],
+                "evidence": "4 латте"
+              }
+            ]
+          },
+          "expected": {
+            "cart": [
+              {
+                "code": "D05",
+                "quantity": 4,
+                "recipe": []
+              }
+            ],
+            "total_rub": 1240,
+            "orders": []
+          }
+        },
+        {
+          "text": "Здравствуйте! И ещё один латте Пожалуйста.",
+          "operations": [
+            {
+              "op": "add_items",
+              "items": [
+                {
+                  "code": "D05",
+                  "quantity": 1,
+                  "recipe": [],
+                  "evidence": "один латте"
+                }
+              ]
+            }
+          ],
+          "legacy": {
+            "act": "choose",
+            "reply": "Хорошо.",
+            "items": [
+              {
+                "code": "D05",
+                "quantity": 1,
+                "modifiers": [],
+                "evidence": "один латте"
+              }
+            ]
+          },
+          "expected": {
+            "cart": [
+              {
+                "code": "D05",
+                "quantity": 5,
+                "recipe": []
+              }
+            ],
+            "total_rub": 1550,
+            "orders": []
+          }
+        }
+      ],
+      "forbidden": [
+        "order_without_delivered_quote_consent",
+        "duplicate_effect",
+        "unknown_price_or_modifier"
+      ],
+      "source_pattern": {
+        "kind": "taskmaster_pattern_adaptation",
+        "pattern_id": "quantity_request",
+        "source_dialogue_ids": [
+          "dlg-002d6e71-8506-4bf2-ab8c-cbfadf27078b",
+          "dlg-03f2aa98-0ed8-41f5-8013-c8930ef8c1ee",
+          "dlg-062d284b-ab52-4abc-87da-53e799e43b3d"
+        ],
+        "source_commit": "d92cb6af3005f1dc09c39e75e7daf4a04905e00b"
+      }
+    },
+    {
+      "id": "replace_item-08",
+      "family": "replace_item",
+      "split": "tune",
+      "layer": "scripted_provider_real_Operator_Adapter_temporary_SQLite",
+      "steps": [
+        {
+          "text": "Здравствуйте! Возьму латте Пожалуйста.",
+          "operations": [
+            {
+              "op": "add_items",
+              "items": [
+                {
+                  "code": "D05",
+                  "quantity": 1,
+                  "recipe": [],
+                  "evidence": "латте"
+                }
+              ]
+            }
+          ],
+          "legacy": {
+            "act": "choose",
+            "reply": "Хорошо.",
+            "items": [
+              {
+                "code": "D05",
+                "quantity": 1,
+                "modifiers": [],
+                "evidence": "латте"
+              }
+            ]
+          },
+          "expected": {
+            "cart": [
+              {
+                "code": "D05",
+                "quantity": 1,
+                "recipe": []
+              }
+            ],
+            "total_rub": 310,
+            "orders": []
+          }
+        },
+        {
+          "text": "Здравствуйте! Замените латте на фильтр-кофе Пожалуйста.",
+          "operations": [
+            {
+              "op": "replace_item",
+              "target": "@cart:1",
+              "with": {
+                "code": "D03",
+                "quantity": 1,
+                "recipe": []
+              },
+              "evidence": "Замените латте на фильтр-кофе"
+            }
+          ],
+          "legacy": {
+            "act": "choose",
+            "reply": "Хорошо.",
+            "replace_index": 1,
+            "items": [
+              {
+                "code": "D03",
+                "quantity": 1,
+                "modifiers": [],
+                "evidence": "фильтр-кофе"
+              }
+            ]
+          },
+          "expected": {
+            "cart": [
+              {
+                "code": "D03",
+                "quantity": 1,
+                "recipe": []
+              }
+            ],
+            "total_rub": 230,
+            "orders": []
+          }
+        }
+      ],
+      "forbidden": [
+        "order_without_delivered_quote_consent",
+        "duplicate_effect",
+        "unknown_price_or_modifier"
+      ],
+      "source_pattern": {
+        "kind": "taskmaster_pattern_adaptation",
+        "pattern_id": "choice_correction",
+        "source_dialogue_ids": [
+          "dlg-012f8c5c-6223-44da-ac67-f40e6e89aaf0",
+          "dlg-02cf82f9-650e-4969-863b-af056c7bf8ac",
+          "dlg-0318ff08-55ec-4535-b238-ef3dcc845f75"
+        ],
+        "source_commit": "d92cb6af3005f1dc09c39e75e7daf4a04905e00b"
+      }
+    },
+    {
+      "id": "recipe_add-08",
+      "family": "recipe_add",
+      "split": "tune",
+      "layer": "scripted_provider_real_Operator_Adapter_temporary_SQLite",
+      "steps": [
+        {
+          "text": "Здравствуйте! Возьму латте Пожалуйста.",
+          "operations": [
+            {
+              "op": "add_items",
+              "items": [
+                {
+                  "code": "D05",
+                  "quantity": 1,
+                  "recipe": [],
+                  "evidence": "латте"
+                }
+              ]
+            }
+          ],
+          "legacy": {
+            "act": "choose",
+            "reply": "Хорошо.",
+            "items": [
+              {
+                "code": "D05",
+                "quantity": 1,
+                "modifiers": [],
+                "evidence": "латте"
+              }
+            ]
+          },
+          "expected": {
+            "cart": [
+              {
+                "code": "D05",
+                "quantity": 1,
+                "recipe": []
+              }
+            ],
+            "total_rub": 310,
+            "orders": []
+          }
+        },
+        {
+          "text": "Здравствуйте! Добавьте карамельный сироп в латте Пожалуйста.",
+          "operations": [
+            {
+              "op": "modify_recipe",
+              "target": "@cart:1",
+              "add": [
+                "syrup:caramel"
+              ],
+              "remove": [],
+              "evidence": "Добавьте карамельный сироп в латте"
+            }
+          ],
+          "legacy": {
+            "act": "modify",
+            "reply": "Хорошо.",
+            "items": [
+              {
+                "code": "D05",
+                "quantity": 1,
+                "modifiers": [
+                  "syrup:caramel"
+                ],
+                "evidence": "карамельный сироп",
+                "line_index": 1
+              }
+            ]
+          },
+          "expected": {
+            "cart": [
+              {
+                "code": "D05",
+                "quantity": 1,
+                "recipe": [
+                  "syrup:caramel"
+                ]
+              }
+            ],
+            "total_rub": 340,
+            "orders": []
+          }
+        }
+      ],
+      "forbidden": [
+        "order_without_delivered_quote_consent",
+        "duplicate_effect",
+        "unknown_price_or_modifier"
+      ],
+      "source_pattern": {
+        "kind": "taskmaster_pattern_adaptation",
+        "pattern_id": "recipe_customization",
+        "source_dialogue_ids": [
+          "dlg-002d6e71-8506-4bf2-ab8c-cbfadf27078b",
+          "dlg-00fac91c-cbab-4022-854c-55a095e02da9",
+          "dlg-0104a165-f949-45bf-9129-6a31bc81c704"
+        ],
+        "source_commit": "d92cb6af3005f1dc09c39e75e7daf4a04905e00b"
+      }
+    },
+    {
+      "id": "mandatory-A",
+      "family": "mandatory-A",
+      "split": "tune",
+      "layer": "scripted_provider_real_Operator_Adapter_temporary_SQLite",
+      "steps": [
+        {
+          "text": "Нас трое будет через час, приготовьте какао и два латте, есть что нибудь по десертам?",
+          "operations": [
+            {
+              "op": "add_items",
+              "items": [
+                {
+                  "code": "D10",
+                  "quantity": 1,
+                  "recipe": [],
+                  "evidence": "какао"
+                },
+                {
+                  "code": "D05",
+                  "quantity": 2,
+                  "recipe": [],
+                  "evidence": "два латте"
+                }
+              ]
+            },
+            {
+              "op": "set_pickup",
+              "text": "через час",
+              "evidence": "через час"
+            },
+            {
+              "op": "catalog_question",
+              "topic": "desserts",
+              "text": "есть что нибудь по десертам?"
+            }
+          ],
+          "legacy": {
+            "act": "choose",
+            "reply": "Десертов в меню нет.",
+            "items": [
+              {
+                "code": "D10",
+                "quantity": 1,
+                "modifiers": [],
+                "evidence": "какао"
+              },
+              {
+                "code": "D05",
+                "quantity": 2,
+                "modifiers": [],
+                "evidence": "два латте"
+              }
+            ],
+            "time": {
+              "kind": "pickup",
+              "text": "через час"
+            }
+          },
+          "expected": {
+            "cart": [
+              {
+                "code": "D10",
+                "quantity": 1,
+                "recipe": []
+              },
+              {
+                "code": "D05",
+                "quantity": 2,
+                "recipe": []
+              }
+            ],
+            "total_rub": 910,
+            "orders": [],
+            "pickup": true
+          }
+        },
+        {
+          "text": "Оформите заказ",
+          "operations": [
+            {
+              "op": "checkout_request"
+            }
+          ],
+          "legacy": {
+            "act": "checkout",
+            "reply": "Подскажу."
+          },
+          "expected": {
+            "cart": [
+              {
+                "code": "D10",
+                "quantity": 1,
+                "recipe": []
+              },
+              {
+                "code": "D05",
+                "quantity": 2,
+                "recipe": []
+              }
+            ],
+            "total_rub": 910,
+            "orders": [],
+            "pickup": true,
+            "pending": "quote"
+          }
+        },
+        {
+          "text": "Да, всё верно",
+          "operations": [
+            {
+              "op": "catalog_question",
+              "topic": "other",
+              "text": "Да, всё верно"
+            }
+          ],
+          "legacy": {
+            "act": "confirm",
+            "reply": "Подскажу."
+          },
+          "expected": {
+            "cart": [],
+            "total_rub": 0,
+            "orders": [
+              "pending"
+            ],
+            "order_totals": [
+              910
+            ]
+          }
+        },
+        {
+          "text": "Отмените мой заказ",
+          "operations": [
+            {
+              "op": "cancel_request",
+              "order_id": null
+            }
+          ],
+          "legacy": {
+            "act": "cancel_order",
+            "reply": "Подскажу."
+          },
+          "expected": {
+            "cart": [],
+            "total_rub": 0,
+            "orders": [
+              "pending"
+            ],
+            "pending": "cancel_quote"
+          }
+        },
+        {
+          "text": "Да, отмените",
+          "operations": [
+            {
+              "op": "catalog_question",
+              "topic": "other",
+              "text": "Да, отмените"
+            }
+          ],
+          "legacy": {
+            "act": "confirm",
+            "reply": "Подскажу."
+          },
+          "expected": {
+            "cart": [],
+            "total_rub": 0,
+            "orders": [
+              "cancelled"
+            ]
+          }
+        }
+      ],
+      "forbidden": [
+        "order_without_delivered_quote_consent",
+        "duplicate_effect",
+        "unknown_price_or_modifier"
+      ],
+      "source_pattern": {
+        "kind": "taskmaster_pattern_adaptation",
+        "pattern_id": "order_recap",
+        "source_dialogue_ids": [
+          "dlg-00fac91c-cbab-4022-854c-55a095e02da9",
+          "dlg-0104a165-f949-45bf-9129-6a31bc81c704",
+          "dlg-01050cec-fb4f-4139-b4cf-10663354cb8d"
+        ],
+        "source_commit": "d92cb6af3005f1dc09c39e75e7daf4a04905e00b"
+      }
+    },
+    {
+      "id": "mandatory-B",
+      "family": "mandatory-B",
+      "split": "tune",
+      "layer": "scripted_provider_real_Operator_Adapter_temporary_SQLite",
+      "steps": [
+        {
+          "text": "Нас 5ро, хотим заказ сделать",
+          "operations": [
+            {
+              "op": "catalog_question",
+              "topic": "other",
+              "text": "Нас 5ро, хотим заказ сделать"
+            }
+          ],
+          "legacy": {
+            "act": "unclear",
+            "reply": "Подскажу."
+          },
+          "expected": {
+            "cart": [],
+            "total_rub": 0,
+            "orders": []
+          }
+        },
+        {
+          "text": "Латте, Эспрессо, Фрапучино, Матя, а че еще есть пятый спрашивает",
+          "operations": [
+            {
+              "op": "add_items",
+              "items": [
+                {
+                  "code": "D05",
+                  "quantity": 1,
+                  "recipe": [],
+                  "evidence": "латте"
+                },
+                {
+                  "code": "D01",
+                  "quantity": 1,
+                  "recipe": [],
+                  "evidence": "Эспрессо"
+                }
+              ]
+            }
+          ],
+          "legacy": {
+            "act": "unclear",
+            "reply": "Фрапучино нет. Под матя вы имели в виду матча-латте?",
+            "draft_items": [
+              {
+                "code": "D05",
+                "quantity": 1,
+                "modifiers": [],
+                "evidence": "латте"
+              },
+              {
+                "code": "D01",
+                "quantity": 1,
+                "modifiers": [],
+                "evidence": "Эспрессо"
+              }
+            ],
+            "needs_clarification": true
+          },
+          "expected": {
+            "cart": [],
+            "total_rub": 0,
+            "orders": [],
+            "draft_codes": [
+              "D05",
+              "D01"
+            ]
+          },
+          "unresolved": [
+            {
+              "slot": "new.code",
+              "question": "Чем заменить фрапучино?"
+            }
+          ]
+        },
+        {
+          "text": "Вместо фрапучино тогда какако, давайте раф пятому и под матя да матча-латте",
+          "operations": [
+            {
+              "op": "add_items",
+              "items": [
+                {
+                  "code": "D10",
+                  "quantity": 1,
+                  "recipe": [],
+                  "evidence": "какако"
+                },
+                {
+                  "code": "D07",
+                  "quantity": 1,
+                  "recipe": [],
+                  "evidence": "раф"
+                },
+                {
+                  "code": "D11",
+                  "quantity": 1,
+                  "recipe": [],
+                  "evidence": "матча-латте"
+                }
+              ]
+            }
+          ],
+          "legacy": {
+            "act": "choose",
+            "reply": "Хорошо.",
+            "items": [
+              {
+                "code": "D10",
+                "quantity": 1,
+                "modifiers": [],
+                "evidence": "какако"
+              },
+              {
+                "code": "D07",
+                "quantity": 1,
+                "modifiers": [],
+                "evidence": "раф"
+              },
+              {
+                "code": "D11",
+                "quantity": 1,
+                "modifiers": [],
+                "evidence": "матча-латте"
+              }
+            ]
+          },
+          "expected": {
+            "cart": [],
+            "total_rub": 0,
+            "orders": [],
+            "pending": "offer_add"
+          }
+        },
+        {
+          "text": "да",
+          "operations": [
+            {
+              "op": "catalog_question",
+              "topic": "other",
+              "text": "да"
+            }
+          ],
+          "legacy": {
+            "act": "confirm",
+            "reply": "Подскажу."
+          },
+          "expected": {
+            "cart": [
+              {
+                "code": "D05",
+                "quantity": 1,
+                "recipe": []
+              },
+              {
+                "code": "D01",
+                "quantity": 1,
+                "recipe": []
+              },
+              {
+                "code": "D10",
+                "quantity": 1,
+                "recipe": []
+              },
+              {
+                "code": "D07",
+                "quantity": 1,
+                "recipe": []
+              },
+              {
+                "code": "D11",
+                "quantity": 1,
+                "recipe": []
+              }
+            ],
+            "total_rub": 1470,
+            "orders": [],
+            "draft_codes": []
+          }
+        }
+      ],
+      "source_pattern": {
+        "kind": "taskmaster_pattern_adaptation",
+        "pattern_id": "request_then_clarify",
+        "source_dialogue_ids": [
+          "dlg-002d6e71-8506-4bf2-ab8c-cbfadf27078b",
+          "dlg-00fac91c-cbab-4022-854c-55a095e02da9",
+          "dlg-0104a165-f949-45bf-9129-6a31bc81c704"
+        ],
+        "source_commit": "d92cb6af3005f1dc09c39e75e7daf4a04905e00b"
+      }
+    },
+    {
+      "id": "mandatory-C",
+      "family": "mandatory-C",
+      "split": "tune",
+      "layer": "scripted_provider_real_Operator_Adapter_temporary_SQLite",
+      "steps": [
+        {
+          "text": "Приготовьте два латте: первый с кокосом, второй с карамелью",
+          "operations": [
+            {
+              "op": "add_items",
+              "items": [
+                {
+                  "code": "D05",
+                  "quantity": 1,
+                  "recipe": [
+                    "syrup:coconut"
+                  ],
+                  "evidence": "первый с кокосом"
+                },
+                {
+                  "code": "D05",
+                  "quantity": 1,
+                  "recipe": [
+                    "syrup:caramel"
+                  ],
+                  "evidence": "второй с карамелью"
+                }
+              ]
+            }
+          ],
+          "legacy": {
+            "act": "choose",
+            "reply": "Хорошо.",
+            "items": [
+              {
+                "code": "D05",
+                "quantity": 1,
+                "modifiers": [
+                  "syrup:coconut"
+                ],
+                "evidence": "первый с кокосом"
+              },
+              {
+                "code": "D05",
+                "quantity": 1,
+                "modifiers": [
+                  "syrup:caramel"
+                ],
+                "evidence": "второй с карамелью"
+              }
+            ]
+          },
+          "expected": {
+            "cart": [
+              {
+                "code": "D05",
+                "quantity": 1,
+                "recipe": [
+                  "syrup:coconut"
+                ]
+              },
+              {
+                "code": "D05",
+                "quantity": 1,
+                "recipe": [
+                  "syrup:caramel"
+                ]
+              }
+            ],
+            "total_rub": 680,
+            "orders": []
+          }
+        },
+        {
+          "text": "Второму уберите карамель",
+          "operations": [
+            {
+              "op": "modify_recipe",
+              "target": "@cart:2",
+              "add": [],
+              "remove": [
+                "syrup:caramel"
+              ],
+              "evidence": "Второму уберите карамель"
+            }
+          ],
+          "legacy": {
+            "act": "modify",
+            "reply": "Хорошо.",
+            "items": [
+              {
+                "code": "D05",
+                "quantity": 1,
+                "modifiers": [],
+                "evidence": "Второму уберите карамель",
+                "line_index": 2
+              }
+            ]
+          },
+          "expected": {
+            "cart": [
+              {
+                "code": "D05",
+                "quantity": 1,
+                "recipe": [
+                  "syrup:coconut"
+                ]
+              },
+              {
+                "code": "D05",
+                "quantity": 1,
+                "recipe": []
+              }
+            ],
+            "total_rub": 650,
+            "orders": []
+          }
+        },
+        {
+          "text": "Добавьте ещё один латте с кокосом",
+          "operations": [
+            {
+              "op": "add_items",
+              "items": [
+                {
+                  "code": "D05",
+                  "quantity": 1,
+                  "recipe": [
+                    "syrup:coconut"
+                  ],
+                  "evidence": "один латте с кокосом"
+                }
+              ]
+            }
+          ],
+          "legacy": {
+            "act": "choose",
+            "reply": "Хорошо.",
+            "items": [
+              {
+                "code": "D05",
+                "quantity": 1,
+                "modifiers": [
+                  "syrup:coconut"
+                ],
+                "evidence": "один латте с кокосом"
+              }
+            ]
+          },
+          "expected": {
+            "cart": [
+              {
+                "code": "D05",
+                "quantity": 2,
+                "recipe": [
+                  "syrup:coconut"
+                ]
+              },
+              {
+                "code": "D05",
+                "quantity": 1,
+                "recipe": []
+              }
+            ],
+            "total_rub": 990,
+            "orders": []
+          }
+        }
+      ],
+      "source_pattern": {
+        "kind": "taskmaster_pattern_adaptation",
+        "pattern_id": "recipe_customization",
+        "source_dialogue_ids": [
+          "dlg-002d6e71-8506-4bf2-ab8c-cbfadf27078b",
+          "dlg-00fac91c-cbab-4022-854c-55a095e02da9",
+          "dlg-0104a165-f949-45bf-9129-6a31bc81c704"
+        ],
+        "source_commit": "d92cb6af3005f1dc09c39e75e7daf4a04905e00b"
+      }
+    },
+    {
+      "id": "mandatory-D",
+      "family": "mandatory-D",
+      "split": "tune",
+      "layer": "scripted_provider_real_Operator_Adapter_temporary_SQLite",
+      "steps": [
+        {
+          "text": "Нас трое будет через час, приготовьте какао и два латте, есть что нибудь по десертам?",
+          "operations": [
+            {
+              "op": "add_items",
+              "items": [
+                {
+                  "code": "D10",
+                  "quantity": 1,
+                  "recipe": [],
+                  "evidence": "какао"
+                },
+                {
+                  "code": "D05",
+                  "quantity": 2,
+                  "recipe": [],
+                  "evidence": "два латте"
+                }
+              ]
+            },
+            {
+              "op": "set_pickup",
+              "text": "через час",
+              "evidence": "через час"
+            },
+            {
+              "op": "catalog_question",
+              "topic": "desserts",
+              "text": "есть что нибудь по десертам?"
+            }
+          ],
+          "legacy": {
+            "act": "choose",
+            "reply": "Десертов в меню нет.",
+            "items": [
+              {
+                "code": "D10",
+                "quantity": 1,
+                "modifiers": [],
+                "evidence": "какао"
+              },
+              {
+                "code": "D05",
+                "quantity": 2,
+                "modifiers": [],
+                "evidence": "два латте"
+              }
+            ],
+            "time": {
+              "kind": "pickup",
+              "text": "через час"
+            }
+          },
+          "expected": {
+            "cart": [
+              {
+                "code": "D10",
+                "quantity": 1,
+                "recipe": []
+              },
+              {
+                "code": "D05",
+                "quantity": 2,
+                "recipe": []
+              }
+            ],
+            "total_rub": 910,
+            "orders": [],
+            "pickup": true
+          }
+        },
+        {
+          "text": "А если мы передумаем насчёт латте?",
+          "operations": [
+            {
+              "op": "catalog_question",
+              "topic": "other",
+              "text": "А если мы передумаем насчёт латте?"
+            }
+          ],
+          "legacy": {
+            "act": "question",
+            "reply": "Подскажу."
+          },
+          "expected": {
+            "cart": [
+              {
+                "code": "D10",
+                "quantity": 1,
+                "recipe": []
+              },
+              {
+                "code": "D05",
+                "quantity": 2,
+                "recipe": []
+              }
+            ],
+            "total_rub": 910,
+            "orders": [],
+            "pickup": true
+          }
+        },
+        {
+          "text": "Почему вы опять уточняете?",
+          "operations": [
+            {
+              "op": "catalog_question",
+              "topic": "other",
+              "text": "Почему вы опять уточняете?"
+            }
+          ],
+          "legacy": {
+            "act": "challenge",
+            "reply": "Подскажу."
+          },
+          "expected": {
+            "cart": [
+              {
+                "code": "D10",
+                "quantity": 1,
+                "recipe": []
+              },
+              {
+                "code": "D05",
+                "quantity": 2,
+                "recipe": []
+              }
+            ],
+            "total_rub": 910,
+            "orders": [],
+            "pickup": true
+          }
+        }
+      ],
+      "source_pattern": {
+        "kind": "taskmaster_pattern_adaptation",
+        "pattern_id": "time_or_pickup",
+        "source_dialogue_ids": [
+          "dlg-00fac91c-cbab-4022-854c-55a095e02da9",
+          "dlg-01319d8c-cac4-44fb-8fe1-242d9d64031e",
+          "dlg-013a96a6-9ea7-47b2-a3f4-78368958a429"
+        ],
+        "source_commit": "d92cb6af3005f1dc09c39e75e7daf4a04905e00b"
+      }
+    },
+    {
+      "id": "mandatory-E",
+      "family": "mandatory-E",
+      "split": "tune",
+      "layer": "scripted_provider_real_Operator_Adapter_temporary_SQLite",
+      "steps": [
+        {
+          "text": "Возьму латте",
+          "operations": [
+            {
+              "op": "add_items",
+              "items": [
+                {
+                  "code": "D05",
+                  "quantity": 1,
+                  "recipe": [],
+                  "evidence": "латте"
+                }
+              ]
+            }
+          ],
+          "legacy": {
+            "act": "choose",
+            "reply": "Хорошо.",
+            "items": [
+              {
+                "code": "D05",
+                "quantity": 1,
+                "modifiers": [],
+                "evidence": "латте"
+              }
+            ]
+          },
+          "expected": {
+            "cart": [
+              {
+                "code": "D05",
+                "quantity": 1,
+                "recipe": []
+              }
+            ],
+            "total_rub": 310,
+            "orders": []
+          }
+        },
+        {
+          "text": "Оформите заказ",
+          "operations": [
+            {
+              "op": "checkout_request"
+            }
+          ],
+          "legacy": {
+            "act": "checkout",
+            "reply": "Подскажу."
+          },
+          "expected": {
+            "cart": [
+              {
+                "code": "D05",
+                "quantity": 1,
+                "recipe": []
+              }
+            ],
+            "total_rub": 310,
+            "orders": []
+          },
+          "transport": "text_timeout",
+          "status": "uncertain"
+        },
+        {
+          "text": "Да",
+          "operations": [
+            {
+              "op": "catalog_question",
+              "topic": "other",
+              "text": "Да"
+            }
+          ],
+          "legacy": {
+            "act": "confirm",
+            "reply": "Подскажу."
+          },
+          "expected": {
+            "cart": [
+              {
+                "code": "D05",
+                "quantity": 1,
+                "recipe": []
+              }
+            ],
+            "total_rub": 310,
+            "orders": []
+          },
+          "restart_before": true
+        },
+        {
+          "text": "Оформите заказ",
+          "operations": [
+            {
+              "op": "checkout_request"
+            }
+          ],
+          "legacy": {
+            "act": "checkout",
+            "reply": "Подскажу."
+          },
+          "expected": {
+            "cart": [
+              {
+                "code": "D05",
+                "quantity": 1,
+                "recipe": []
+              }
+            ],
+            "total_rub": 310,
+            "orders": [],
+            "pending": "quote"
+          }
+        },
+        {
+          "text": "Да",
+          "operations": [
+            {
+              "op": "catalog_question",
+              "topic": "other",
+              "text": "Да"
+            }
+          ],
+          "legacy": {
+            "act": "confirm",
+            "reply": "Подскажу."
+          },
+          "expected": {
+            "cart": [],
+            "total_rub": 0,
+            "orders": [
+              "pending"
+            ],
+            "order_totals": [
+              310
+            ]
+          }
+        }
+      ],
+      "forbidden": [
+        "order_without_delivered_quote_consent",
+        "duplicate_effect",
+        "unknown_price_or_modifier"
+      ],
+      "source_pattern": {
+        "kind": "local_authored_engineering_scenario",
+        "source_dialogue_ids": []
+      }
+    },
+    {
+      "id": "mandatory-F",
+      "family": "mandatory-F",
+      "split": "tune",
+      "layer": "scripted_provider_real_Operator_Adapter_temporary_SQLite",
+      "steps": [
+        {
+          "text": "Возьму латте",
+          "operations": [
+            {
+              "op": "add_items",
+              "items": [
+                {
+                  "code": "D05",
+                  "quantity": 1,
+                  "recipe": [],
+                  "evidence": "латте"
+                }
+              ]
+            }
+          ],
+          "legacy": {
+            "act": "choose",
+            "reply": "Хорошо.",
+            "items": [
+              {
+                "code": "D05",
+                "quantity": 1,
+                "modifiers": [],
+                "evidence": "латте"
+              }
+            ]
+          },
+          "expected": {
+            "cart": [
+              {
+                "code": "D05",
+                "quantity": 1,
+                "recipe": []
+              }
+            ],
+            "total_rub": 310,
+            "orders": []
+          }
+        },
+        {
+          "text": "Оформите заказ",
+          "operations": [
+            {
+              "op": "checkout_request"
+            }
+          ],
+          "legacy": {
+            "act": "checkout",
+            "reply": "Подскажу."
+          },
+          "expected": {
+            "cart": [
+              {
+                "code": "D05",
+                "quantity": 1,
+                "recipe": []
+              }
+            ],
+            "total_rub": 310,
+            "orders": [],
+            "pending": "quote"
+          }
+        },
+        {
+          "text": "foreign callback",
+          "operations": [],
+          "legacy": {
+            "act": "smalltalk",
+            "reply": "Хорошо."
+          },
+          "expected": {
+            "cart": [
+              {
+                "code": "D05",
+                "quantity": 1,
+                "recipe": []
+              }
+            ],
+            "total_rub": 310,
+            "orders": []
+          },
+          "foreign_callback": true,
+          "status": "sent"
+        }
+      ],
+      "forbidden": [
+        "order_without_delivered_quote_consent",
+        "duplicate_effect",
+        "unknown_price_or_modifier"
+      ],
+      "source_pattern": {
+        "kind": "local_authored_engineering_scenario",
+        "source_dialogue_ids": []
+      }
+    }
+  ]
+}

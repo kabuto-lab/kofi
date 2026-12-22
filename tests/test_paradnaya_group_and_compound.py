@@ -17,7 +17,7 @@ from core.provider import ProviderError
 from core.telegram import Adapter
 
 ROOT = Path(__file__).resolve().parents[1]
-BOT = 9061642584
+BOT = 1234567890
 
 
 class NeutralModel:
@@ -39,7 +39,7 @@ class HTTP:
     def request(self, method, params, files=None):
         self.calls.append((method, copy.deepcopy(params), files))
         if method == "getMe":
-            return {"id": BOT, "is_bot": True, "username": "synth_intel_bot"}
+            return {"id": BOT, "is_bot": True, "username": "example_coffee_bot"}
         if method == "getWebhookInfo":
             return {"url": ""}
         if method in {"sendMessage", "sendPhoto", "answerCallbackQuery"}:
@@ -61,7 +61,7 @@ class Base(unittest.TestCase):
         self.tmp = tempfile.TemporaryDirectory()
         self.dir = Path(self.tmp.name)
         env = patch.dict("os.environ", {"KOFE_EXPECTED_BOT_ID": str(BOT),
-                                        "KOFE_EXPECTED_BOT_USERNAME": "synth_intel_bot"})
+                                        "KOFE_EXPECTED_BOT_USERNAME": "example_coffee_bot"})
         env.start()
         self.addCleanup(env.stop)
         self.addCleanup(self.tmp.cleanup)
@@ -209,9 +209,11 @@ class GroupPrice(Base):
         self.assertEqual(self.orders(), [])
 
     def test_too_many_cups_gets_total_without_offer(self):
-        reply, _ = self.say("Сколько 30 латте?")
-        self.assertIn("= 9300", digits(reply))
+        # one line may hold 40 cups; the limit is now crossed at 41.
+        reply, _ = self.say("Сколько 41 латте?")
+        self.assertIn("= 12710", digits(reply))
         self.assertIsNone(self.state().get("offer"))
+        self.assertIn("до 40", reply)
 
 
 class GroupPriceWithoutModel(GroupPrice):

@@ -14,7 +14,7 @@ from core.telegram import Adapter, Journal, TelegramError
 
 
 ROOT = Path(__file__).resolve().parents[1]
-BOT = 9061642584
+BOT = 1234567890
 
 
 def incoming(number, text, chat=111):
@@ -31,7 +31,7 @@ class Transport:
     def request(self, method, params, files=None):
         self.calls.append((method, dict(params)))
         if method == "getMe":
-            return {"id": BOT, "is_bot": True, "username": "synth_intel_bot"}
+            return {"id": BOT, "is_bot": True, "username": "example_coffee_bot"}
         if method == "getWebhookInfo":
             return {"url": ""}
         if method == "sendPhoto" and self.interrupt_photo:
@@ -46,7 +46,7 @@ class AuditTests(unittest.TestCase):
         self.tmp = tempfile.TemporaryDirectory()
         self.addCleanup(self.tmp.cleanup)
         self.path = Path(self.tmp.name)
-        self.env = patch.dict(os.environ, {"KOFE_EXPECTED_BOT_ID": str(BOT), "KOFE_EXPECTED_BOT_USERNAME": "synth_intel_bot"})
+        self.env = patch.dict(os.environ, {"KOFE_EXPECTED_BOT_ID": str(BOT), "KOFE_EXPECTED_BOT_USERNAME": "example_coffee_bot"})
         self.env.start()
         self.addCleanup(self.env.stop)
         self.operator = Operator(ROOT / "data/paradnaya.json", self.path / "orders.sqlite", llm=False, staff_ids=[])

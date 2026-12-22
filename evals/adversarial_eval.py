@@ -14,16 +14,19 @@ Run from the repository root:  python evals/adversarial_eval.py [--json evals/ou
 """
 import copy
 import json
+import os
 import sys
 import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
+# The current architecture; set KOFE_UNDERSTANDING=legacy to measure the old pattern-based path.
+os.environ.setdefault('KOFE_UNDERSTANDING', 'llm')
 from core.paradnaya import Operator  # noqa: E402
 from core.paradnaya_language import mentioned_codes  # noqa: E402
 
-CUSTOMER = 'telegram:9061642584:111'
+CUSTOMER = 'telegram:1234567890:111'
 
 HOLD = {
     'challenge': [
@@ -195,7 +198,7 @@ def evaluate():
             if problems:
                 failures.append({'kind': 'ORDER', 'category': 'order', 'context': 'cold', 'model': mname,
                                  'text': phrase, 'problems': problems, 'reply': reply[:200]})
-    # The owner's screenshot, verbatim, as a two-turn dialogue.
+    # A real complaint, verbatim, as a two-turn dialogue.
     for mname, model in models.items():
         total += 1
         turns = run_turns(['Кофя', 'А с чего ты взяла что я хочу двойной эспрессо?'], model)
@@ -222,6 +225,7 @@ def main():
         print(f'  {k}: {v}')
     if '--json' in sys.argv:
         out = Path(sys.argv[sys.argv.index('--json')+1])
+        out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(json.dumps({'total': total, 'failed': len(failures), 'by_category': by, 'failures': failures},
                                   ensure_ascii=False, indent=1), encoding='utf-8')
     if '-v' in sys.argv:

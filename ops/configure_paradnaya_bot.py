@@ -15,7 +15,7 @@ def main():
     parser=argparse.ArgumentParser();parser.add_argument('--out',required=True);parser.add_argument('--restore-report');args=parser.parse_args()
     transport=ProfileHTTP(os.environ.get('KOFE_TELEGRAM_TOKEN'))
     me=transport.request('getMe',{})
-    assert me.get('id')==9061642584 and me.get('username')=='synth_intel_bot' and me.get('is_bot') is True
+    assert me.get('id')==1234567890 and me.get('username')=='example_coffee_bot' and me.get('is_bot') is True
     specs=[('Name','name','Парадная · кофе навынос'),
            ('Description','description','Меню, фото напитков и заказ навынос в кофейне «Парадная». Санкт-Петербург, наб. канала Грибоедова, 106. После оформления заказ ожидает подтверждения кофейней.'),
            ('ShortDescription','short_description','Парадная: меню, выбор напитков и заказы навынос. Грибоедова, 106, Санкт-Петербург.'),
@@ -28,9 +28,9 @@ def main():
                                     {'command':'id','description':'Ваш Telegram ID'}])]
     if args.restore_report:
         previous=json.loads(Path(args.restore_report).read_text(encoding='utf-8'))
-        assert previous.get('bot_id')==9061642584
+        assert previous.get('bot_id')==1234567890
         specs=[(suffix,field,previous['before'][field]) for suffix,field,_ in specs]
-    report={'bot_id':9061642584,'username':'synth_intel_bot','technical_telegram_sends':0,'before':{},'after':{},'changed':[],'status':'checking'}
+    report={'bot_id':1234567890,'username':'example_coffee_bot','technical_telegram_sends':0,'before':{},'after':{},'changed':[],'status':'checking'}
     try:
         for suffix,field,target in specs:
             raw=transport.request('getMy'+suffix,{})

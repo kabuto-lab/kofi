@@ -1,4 +1,4 @@
-"""Regressions from the independent audit of 02.12.2026 (E1, E2, E3, E10, E11, E13, E16, E18).
+"""Regressions from the independent audit.
 
 Real Adapter/Operator, temporary SQLite, local fake Telegram HTTP and a scripted fake model.
 """
@@ -18,7 +18,7 @@ from core.paradnaya_time import pickup_time
 from core.telegram import Adapter, TelegramError
 
 ROOT = Path(__file__).resolve().parents[1]
-BOT = 9061642584
+BOT = 1234567890
 CHAT = 411
 CUSTOMER = f"telegram:{BOT}:{CHAT}"
 
@@ -31,7 +31,7 @@ class FakeHTTP:
     def request(self, method, params, files=None):
         self.calls.append((method, copy.deepcopy(params)))
         if method == "getMe":
-            return {"id": BOT, "is_bot": True, "username": "synth_intel_bot"}
+            return {"id": BOT, "is_bot": True, "username": "example_coffee_bot"}
         if method == "getWebhookInfo":
             return {"url": ""}
         if method == "sendPhoto" and self.reject_photo:
@@ -61,7 +61,7 @@ class AuditFixes(unittest.TestCase):
         self.http = FakeHTTP()
         self.model = ScriptedModel()
         env = patch.dict("os.environ", {"KOFE_EXPECTED_BOT_ID": str(BOT),
-                                        "KOFE_EXPECTED_BOT_USERNAME": "synth_intel_bot"})
+                                        "KOFE_EXPECTED_BOT_USERNAME": "example_coffee_bot"})
         env.start()
         self.addCleanup(env.stop)
         self.operator = self.adapter = None
@@ -106,7 +106,7 @@ class AuditFixes(unittest.TestCase):
     def orders(self):
         return [(o["id"], o["status"]) for o in self.operator.store.list_orders(CUSTOMER)]
 
-    # E1: a model claim is never sent without the matching cart change.
+    # a model claim is never sent without the matching cart change.
     def test_reference_follow_ups_apply_the_shown_or_last_drink(self):
         self.say("Какой у вас флэт уайт?")
         _, text = self.say("Давайте его", llm=True, reply=model("Добавила флэт уайт.", ("D06", 1)))
@@ -115,8 +115,8 @@ class AuditFixes(unittest.TestCase):
         self.assertEqual(self.cart(), [("D06", 2)])
 
     def test_unapplied_model_purchase_becomes_explicit_offer(self):
-        # the positive clause "хочу капучино" is an explicit choice (acceptance C05);
-        # the negated clause no longer vetoes it. The model's own claim is still never shown.
+        # the positive clause "хочу капучино" is an explicit choice; the negated clause no longer vetoes it.
+        # The model's own claim is still never shown.
         _, text = self.say("Не хочу латте, хочу капучино", llm=True, reply=model("Добавила капучино.", ("D04", 1)))
         self.assertEqual(self.cart(), [("D04", 1)])
         self.assertNotIn("Добавила", text)
@@ -154,7 +154,7 @@ class AuditFixes(unittest.TestCase):
         self.say("Мне латте не нужен")
         self.assertEqual(self.cart(), [])
 
-    # E10: a model offer is kept even when the basket already has a drink.
+    # a model offer is kept even when the basket already has a drink.
     def test_offer_with_non_empty_cart(self):
         self.say("Латте, пожалуйста")
         self.say("Хочу что-нибудь с карамелью", llm=True,
@@ -168,7 +168,7 @@ class AuditFixes(unittest.TestCase):
         self.say("Ок")
         self.assertEqual(self.cart(), [("D08", 1)])
 
-    # E2/E13: natural consent and refusal of the reviewed order.
+    # natural consent and refusal of the reviewed order.
     def test_natural_consent_registers_exactly_one_order(self):
         for phrase in ["Да, оформляйте, пожалуйста", "Ок", "Да, всё верно", "Хорошо", "Отправляйте"]:
             with self.subTest(phrase=phrase):
@@ -192,7 +192,7 @@ class AuditFixes(unittest.TestCase):
                 self.assertEqual(self.orders(), [])
                 self.assertEqual(self.cart(), [("D05", 1)])
 
-    # E3/E2: cancellation phrasing.
+    # cancellation phrasing.
     def test_cancel_my_order_and_natural_confirmation(self):
         for request, confirm in [("Отмените мой заказ", "Да, отмените, пожалуйста"),
                                  ("Отмените, пожалуйста, заказ", "Да, отменяйте")]:
@@ -218,7 +218,7 @@ class AuditFixes(unittest.TestCase):
         self.say("Да")
         self.assertEqual(self.orders(), [(1, "pending")])
 
-    # E11: a past requested pickup time is never registered.
+    # a past requested pickup time is never registered.
     def test_order_word_at_cancel_prompt_never_cancels(self):
         self.say("Латте, пожалуйста")
         self.say("Оформите заказ")
@@ -305,7 +305,7 @@ class AuditFixes(unittest.TestCase):
         self.assertEqual(pickup_time("Заберу в 9 вечера", now=datetime(2026, 12, 2, 8, 0, tzinfo=zone)), "2026-12-02T21:00+03:00")
         self.assertEqual(pickup_time("Заберу в 9", now=datetime(2026, 12, 2, 8, 0, tzinfo=zone)), "2026-12-02T09:00+03:00")
 
-    # E16: an explicit photo rejection is reported to the customer and journaled as partial.
+    # an explicit photo rejection is reported to the customer and journaled as partial.
     def test_rejected_photo_sends_notice_and_is_partial(self):
         self.http.reject_photo = True
         status, text = self.say("Какой у вас флэт уайт?")
@@ -319,8 +319,8 @@ class AuditFixes(unittest.TestCase):
         self.say("Какой у вас флэт уайт?")
         self.say("Давайте его", llm=True, reply=model("Добавила.", ("D06", 1)))
         row = self.adapter.journal.audit.read(CHAT)[-1]
-        # a reference to the single shown drink is resolved without the model (C11),
-        # so the journal records the deterministic handler and its real effect.
+        # a reference to the single shown drink is resolved without the model, so the journal records the
+        # deterministic handler and its real effect.
         self.assertEqual(row["intended"]["trace"]["path"], "dialogue")
         self.assertIn("cart:add", row["intended"]["trace"]["effects"])
         self.say("Хочу что-нибудь молочное", llm=True, reply=model("Добавила.", ("D05", 1)))
@@ -328,7 +328,7 @@ class AuditFixes(unittest.TestCase):
         self.assertEqual(row["intended"]["trace"]["path"], "conversation")
         self.assertEqual(row["intended"]["trace"]["model_action"], {"kind": "add", "codes": ["D05"]})
 
-    # E18: the model context no longer contradicts table requests, payment and cancellation.
+    # the model context no longer contradicts table requests, payment and cancellation.
     def test_catalogue_facts_match_owner_decisions(self):
         catalog = ParadnayaCatalog(ROOT / "data/paradnaya.json")
         context = json.dumps(catalog.snapshot("Можно забронировать столик?"), ensure_ascii=False)

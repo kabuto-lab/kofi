@@ -111,7 +111,12 @@ class DialogueReview(unittest.TestCase):
         self.say("Возьму 20 латте")
         self.say("Возьму 20 капучино")
         before = copy.deepcopy(self.state()["cart"])
+        # one line may hold the whole order, 40 cups, so the merged replacement is legal now; the overflow is
+        # the 41st cup.
         self.say("Не латте, а капучино")
+        self.assertEqual(self.cart(), [("D04", 40, [])])
+        before = copy.deepcopy(self.state()["cart"])
+        self.say("Возьму ещё капучино")
         self.assertEqual(self.state()["cart"], before)
 
     def test_shown_modified_recipe_is_preserved_by_take_this(self):
@@ -148,7 +153,9 @@ class DialogueReview(unittest.TestCase):
         history = self.state()["history"]
         self.assertEqual([x["content"] for x in history if x["role"] == "user"],
                          ["Возьму латте", "Ещё один"])
-        self.assertEqual(history[-1]["content"], result["text"])
+        # the code cart block is stored as one label line.
+        self.assertEqual(history[-1]["content"], result["text"].split("\n")[0] + "\n[показана сводка: 2 напитка, 620 ₽]")
+        self.assertIn("Итого: 620 ₽.", result["text"])
 
     def test_recount_cannot_exceed_global_cart_limit(self):
         for msg in ("Возьму 20 латте", "Возьму 15 капучино", "Возьму эспрессо"):

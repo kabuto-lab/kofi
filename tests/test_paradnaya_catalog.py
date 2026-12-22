@@ -56,7 +56,7 @@ class ParadnayaCatalogTests(unittest.TestCase):
     def test_rejects_unknown_impossible_and_ambiguous_changes(self):
         invalid = [
             ("D99", 1, []), ("D04", True, []), ("D04", 0, []),
-            ("D04", 21, []), ("D04", 1.5, []),
+            ("D04", 41, []), ("D04", 1.5, []),
             ("D07", 1, ["oat_milk"]), ("D12", 1, ["extra_espresso"]),
             ("D04", 1, ["oat_milk", "oat_milk"]),
             ("D04", 1, ["syrup:vanilla", "syrup:vanilla"]),

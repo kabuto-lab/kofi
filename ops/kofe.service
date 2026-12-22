@@ -3,7 +3,7 @@ Description=Paradnaya coffee operator (Telegram long polling)
 Wants=network-online.target
 After=network-online.target
 ConditionPathExists=/etc/kofe/kofe.env
-ConditionPathExists=/opt/kofe/current/data/paradnaya.json
+ConditionPathExists=/srv/kofe/current/data/paradnaya.json
 StartLimitIntervalSec=60
 StartLimitBurst=3
 
@@ -12,15 +12,17 @@ Type=simple
 DynamicUser=yes
 User=kofe
 Group=kofe
-WorkingDirectory=/opt/kofe/current
+WorkingDirectory=/srv/kofe/current
 StateDirectory=kofe
 StateDirectoryMode=0700
 EnvironmentFile=/etc/kofe/kofe.env
-Environment=KOFE_EXPECTED_BOT_ID=9061642584
-Environment=KOFE_EXPECTED_BOT_USERNAME=synth_intel_bot
+Environment=KOFE_EXPECTED_BOT_ID=1234567890
+Environment=KOFE_EXPECTED_BOT_USERNAME=example_coffee_bot
 Environment=PYTHONUNBUFFERED=1
 Environment=PYTHONDONTWRITEBYTECODE=1
-ExecStart=/usr/bin/python3 -m core.telegram --catalog /opt/kofe/current/data/paradnaya.json --state-dir /var/lib/kofe
+Environment=KOFE_UNDERSTANDING=llm
+Environment=KOFE_SEMANTIC_GUARDS=observe
+ExecStart=/usr/bin/python3 -m core.telegram --catalog /srv/kofe/current/data/paradnaya.json --state-dir /var/lib/kofe
 Restart=on-failure
 RestartSec=5
 TimeoutStopSec=180

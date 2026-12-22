@@ -1,4 +1,4 @@
-"""Owner acceptance: ordinary text only, across real adapter and durable SQLite.
+"""ordinary text only, across real adapter and durable SQLite.
 
 Every turn reopens the operator/journal and is replayed with the same Telegram
 update ID. No slash command or callback is used by these customer journeys.
@@ -15,7 +15,7 @@ from core.telegram import Adapter
 
 
 ROOT = Path(__file__).resolve().parents[1]
-BOT = 9061642584
+BOT = 1234567890
 CHAT = 111
 CUSTOMER = f"telegram:{BOT}:{CHAT}"
 
@@ -27,7 +27,7 @@ class LocalTelegram:
     def request(self, method, params, files=None):
         self.calls.append((method, copy.deepcopy(params), files))
         if method == "getMe":
-            return {"id": BOT, "is_bot": True, "username": "synth_intel_bot"}
+            return {"id": BOT, "is_bot": True, "username": "example_coffee_bot"}
         if method == "getWebhookInfo":
             return {"url": ""}
         if method == "sendMessage":
@@ -45,7 +45,7 @@ class NaturalCheckout(unittest.TestCase):
         self.operator = None
         self.adapter = None
         self.environment = patch.dict("os.environ", {"KOFE_EXPECTED_BOT_ID": str(BOT),
-                                                     "KOFE_EXPECTED_BOT_USERNAME": "synth_intel_bot"})
+                                                     "KOFE_EXPECTED_BOT_USERNAME": "example_coffee_bot"})
         self.environment.start()
         self.addCleanup(self.environment.stop)
         self.addCleanup(self.close)

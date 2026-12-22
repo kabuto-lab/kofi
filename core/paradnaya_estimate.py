@@ -172,8 +172,24 @@ def parse(text):
             return {'question': 'Подскажите, какой напиток и сколько чашек посчитать? '
                                 'Например: «пять латте» или «три капучино и два раф».'}
         return None
-    # Split into groups at a conjunction followed by a number ("два латте и три капучино").
-    bounds = [0] + [m.start() for m in re.finditer(r'(?:\s|^)(?:и|а|плюс|еще)\s+(?=' + NUM + r'\b)', low)] + [len(low)]
+    # Separate coordinated drinks even when the next drink has no written
+    # numeral. Otherwise "два латте с кокосом и какао" broadcasts coconut to
+    # both drinks, and "какао и два латте" cannot represent its singular cup.
+    # Conjunctions within one recipe (coconut AND caramel) have no next drink
+    # span and therefore remain inside that recipe. Keep the existing numeric
+    # boundary too: "два латте с кокосом и три без" inherits the drink identity.
+    cuts = {m.start() for m in re.finditer(r'(?:\s|^)(?:и|а|плюс|еще)\s+(?=' + NUM + r'\b)', low)}
+    # normalized() has already made punctuation into whitespace, so adjacent
+    # named drinks separated by a comma appear as a plain whitespace gap.
+    additive = (r'(?:,\s*(?:(?:и|а|плюс|еще)\s+)?|\s+(?:и|а|плюс|еще)\s+)'
+                r'(?:(?:еще\s+)?' + NUM + r'\s+|еще\s+)?$')
+    for previous, following in zip(spans, spans[1:]):
+        gap = low[previous[1]:following[0]]
+        conjunction = (re.search(additive, gap)
+                       or re.fullmatch(r'\s+(?:' + NUM + r'\s+)?', gap))
+        if conjunction:
+            cuts.add(previous[1] + conjunction.start())
+    bounds = [0] + sorted(cuts - {0}) + [len(low)]
     raw = []
     for left, right in zip(bounds, bounds[1:]):
         segment = low[left:right]
@@ -245,7 +261,21 @@ def parse(text):
         else:
             assumption = 'Если по одному каждому'
     elif any(g['cups'] is None for g in groups):
-        return {'question': 'Сколько чашек каждого напитка посчитать?'}
+        # A mixed additive enumeration has a conventional singular default:
+        # "какао и два латте" is one cocoa, two lattes. Do not invent a
+        # distribution for "нас пятеро, латте и какао", alternatives, or an
+        # unresolved multi-drink segment. A stated group size must agree with
+        # the completed enumeration before using the implicit singulars.
+        implicit = [g for g in groups if g['cups'] is None]
+        target = consumers or people
+        completed = sum(g['cups'] if g['cups'] is not None else 1 for g in groups)
+        ambiguous = (any(len(_drink_spans(g['segment'])) != 1 for g in implicit)
+                     or bool(re.search(r'\b(?:или|либо)\b', low))
+                     or bool(target and completed != target * (per_person or 1)))
+        if ambiguous:
+            return {'question': 'Сколько чашек каждого напитка посчитать?'}
+        for group in implicit:
+            group['cups'] = 1
     return {'groups': [{'code': g['code'], 'cups': g['cups'], 'modifiers': sorted(set(g['modifiers']))} for g in groups],
             'people': people, 'assumption': assumption}
 

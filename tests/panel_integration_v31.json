@@ -1,0 +1,2200 @@
+{
+"tree": "i3-full1",
+"modes": {
+"verified": {
+"exit": [
+0,
+0
+],
+"stdout": [
+"KOFE Telegram ready bot_id=777",
+"KOFE Telegram ready bot_id=777"
+],
+"calls": [
+[
+"getMe",
+null,
+"",
+"56f8f26bd120fabf"
+],
+[
+"getWebhookInfo",
+null,
+"",
+"b3c5685a29a5c20d"
+],
+[
+"getUpdates",
+null,
+"",
+"ce6b68ae3ceb1123"
+],
+[
+"sendMessage",
+110001,
+"Добро пожаловать в кофейню «Парадная»! ☕",
+"8850bfc246fff5cc"
+],
+[
+"getUpdates",
+null,
+"",
+"b20ec331ca99ffa8"
+],
+[
+"answerCallbackQuery",
+null,
+"",
+"bd9b8f82e9d47e20"
+],
+[
+"sendMessage",
+110001,
+"Здравствуйте! Что вам приготовить? ☕",
+"30e2ced2d7b7ba2b"
+],
+[
+"getUpdates",
+null,
+"",
+"bdf15e283a410211"
+],
+[
+"sendMessage",
+110001,
+"Меню «Парадной»\nD01. Двойной эспрессо — ",
+"b828eac57036f615"
+],
+[
+"getUpdates",
+null,
+"",
+"e0ed74dd4dbbda4c"
+],
+[
+"sendChatAction",
+110001,
+"",
+"ae21fd2a24a24207"
+],
+[
+"sendMessage",
+110001,
+"Добавила оба напитка.\n\nТекущая корзина:\n",
+"cb405aff0842a979"
+],
+[
+"getUpdates",
+null,
+"",
+"6065d6fa07df3a6e"
+],
+[
+"sendMessage",
+110001,
+"Корзина\n1. Капучино, 300 мл × 1 — 280 ₽\n",
+"e4c005bbedcbf017"
+],
+[
+"getUpdates",
+null,
+"",
+"6b87dec13ca1ae32"
+],
+[
+"sendChatAction",
+110001,
+"",
+"ae21fd2a24a24207"
+],
+[
+"sendMessage",
+110001,
+"Убрала.\n\nТекущая корзина:\n1. Латте, 350 ",
+"55c4716d65eef348"
+],
+[
+"getUpdates",
+null,
+"",
+"be605970d0e04d8e"
+],
+[
+"sendChatAction",
+110001,
+"",
+"ae21fd2a24a24207"
+],
+[
+"sendMessage",
+110001,
+"Проверьте заказ.\n\nПроверьте заказ:\n1. Ла",
+"a0bff43f8a6e40b0"
+],
+[
+"getUpdates",
+null,
+"",
+"23fcde018b13c2ea"
+],
+[
+"sendMessage",
+110001,
+"Пересланное или вставленное сообщение не",
+"dbc79c4dc42066ba"
+],
+[
+"getUpdates",
+null,
+"",
+"d02fce61e769a59c"
+],
+[
+"answerCallbackQuery",
+null,
+"",
+"f51a6a2f2a59d5bd"
+],
+[
+"sendMessage",
+110001,
+"Заказ №1 зарегистрирован.\nЛатте, 350 мл ",
+"82b10455fc6bfd53"
+],
+[
+"getUpdates",
+null,
+"",
+"3b63aa4e5d88fd66"
+],
+[
+"answerCallbackQuery",
+null,
+"",
+"209901b2155bbaf9"
+],
+[
+"sendMessage",
+110001,
+"Заказ №1.\nЛатте, 350 мл × 1 — 310 ₽\nЛатт",
+"059a904d03da23e4"
+],
+[
+"getUpdates",
+null,
+"",
+"08d0f2ab57db9175"
+],
+[
+"answerCallbackQuery",
+null,
+"",
+"cf6ea7da8a75a06d"
+],
+[
+"sendMessage",
+110001,
+"Заказ №1.\nЛатте, 350 мл × 1 — 310 ₽\nЛатт",
+"65e0a4a7b9a553cd"
+],
+[
+"getUpdates",
+null,
+"",
+"aedf7be56bc36907"
+],
+[
+"sendMessage",
+110002,
+"Добро пожаловать в кофейню «Парадная»! ☕",
+"71be754e363e6cfb"
+],
+[
+"getUpdates",
+null,
+"",
+"2fbc2e3f39f17411"
+],
+[
+"answerCallbackQuery",
+null,
+"",
+"8c08724d52c85b34"
+],
+[
+"sendMessage",
+110002,
+"Здравствуйте! Что вам приготовить? ☕",
+"eefd1629dcfa027a"
+],
+[
+"getUpdates",
+null,
+"",
+"0e918efd11a95186"
+],
+[
+"sendChatAction",
+110002,
+"",
+"8d0b4eeef8fa3db8"
+],
+[
+"sendMessage",
+110002,
+"Заявка на столик: 2 гостя, 08.12 в 14:01",
+"7f402d0d3085c9cc"
+],
+[
+"getUpdates",
+null,
+"",
+"f9ee6cc4afc22a92"
+],
+[
+"sendMessage",
+110002,
+"Заявка на столик №1. Гостей: 2. Время: 0",
+"6be3f41d3c130077"
+],
+[
+"getUpdates",
+null,
+"",
+"ba840924c5aa478a"
+],
+[
+"answerCallbackQuery",
+null,
+"",
+"fa71551a67af3482"
+],
+[
+"sendMessage",
+110002,
+"Заявка на столик №1. Гостей: 2. Время: 0",
+"cf5e28b9480a2ae4"
+],
+[
+"getUpdates",
+null,
+"",
+"a674f5ce80e2d50d"
+],
+[
+"sendMessage",
+100009,
+"Заказы для сотрудника:\n№1 — Ожидает подт",
+"a6dca44cb5c9d4e3"
+],
+[
+"getUpdates",
+null,
+"",
+"d6486db288010b6a"
+],
+[
+"answerCallbackQuery",
+null,
+"",
+"1a5892db79daf3a7"
+],
+[
+"sendMessage",
+100009,
+"Заказ №1.\nЛатте, 350 мл × 1 — 310 ₽\nЛатт",
+"17e0d038a592e66a"
+],
+[
+"getUpdates",
+null,
+"",
+"c599f275e5f403ea"
+],
+[
+"answerCallbackQuery",
+null,
+"",
+"6bd2c37345df6872"
+],
+[
+"sendMessage",
+100009,
+"Заказ №1.\nЛатте, 350 мл × 1 — 310 ₽\nЛатт",
+"0b620730de31cb41"
+],
+[
+"getUpdates",
+null,
+"",
+"a7cf0252086c9468"
+],
+[
+"answerCallbackQuery",
+null,
+"",
+"fe47bf71e101b680"
+],
+[
+"sendMessage",
+100009,
+"Заказ №1.\nЛатте, 350 мл × 1 — 310 ₽\nЛатт",
+"0ad0fc4aa67ab672"
+],
+[
+"getUpdates",
+null,
+"",
+"a48c93722e9c3fef"
+],
+[
+"sendMessage",
+100009,
+"Ваш Telegram ID: 100009. Передайте его в",
+"e891f5a6f8eebb1b"
+],
+[
+"getUpdates",
+null,
+"",
+"2bfc9bcac434fd79"
+],
+[
+"sendMessage",
+110001,
+"Ваши заказы:\n№1 — Готов к выдаче, 620 ₽",
+"88e174bc9651e5df"
+],
+[
+"getUpdates",
+null,
+"",
+"1e473364bd358ed7"
+],
+[
+"sendChatAction",
+110001,
+"",
+"ae21fd2a24a24207"
+],
+[
+"sendMessage",
+110001,
+"Смотрю.",
+"f2e03bceb73dcc57"
+],
+[
+"getUpdates",
+null,
+"",
+"4eafed17b8d1b95d"
+],
+[
+"sendChatAction",
+110003,
+"",
+"c5940ee015562340"
+],
+[
+"sendMessage",
+110003,
+"Вот фото.\n\nВот фото:\nЛатте, 350 мл × 1 —",
+"e118caa19a90c031"
+],
+[
+"sendPhoto",
+110003,
+"Латте — 310 ₽",
+"b017c6d86a893e02"
+],
+[
+"getUpdates",
+null,
+"",
+"fc12f6833a2db45e"
+],
+[
+"sendChatAction",
+110003,
+"",
+"c5940ee015562340"
+],
+[
+"sendMessage",
+110003,
+"Вот фото.",
+"38d0eca5c88721f0"
+],
+[
+"sendMediaGroup",
+110003,
+"",
+"0c7233aa2488b44d"
+],
+[
+"getUpdates",
+null,
+"",
+"b4acad6c4c1f933b"
+],
+[
+"sendChatAction",
+110003,
+"",
+"c5940ee015562340"
+],
+[
+"sendMessage",
+110003,
+"Сейчас не удалось подготовить ответ. Кор",
+"eced160af8ac370c"
+],
+[
+"getUpdates",
+null,
+"",
+"fcd09d50aea200a7"
+],
+[
+"answerCallbackQuery",
+null,
+"",
+"931187a82bbb2469"
+],
+[
+"sendMessage",
+110003,
+"Да, конечно. Вот фото:\nЛатте · 350 мл · ",
+"8d4845317b4d0089"
+],
+[
+"sendPhoto",
+110003,
+"",
+"696a2799dbbd2f3d"
+],
+[
+"getUpdates",
+null,
+"",
+"dc3d66aab11bb396"
+],
+[
+"answerCallbackQuery",
+null,
+"",
+"71593431e2b05cc2"
+],
+[
+"sendMessage",
+110003,
+"Капучино · 300 мл · 280 ₽\nСостав: эспрес",
+"fd964191cf527bd0"
+],
+[
+"getUpdates",
+null,
+"",
+"f9c67d166afbbcc7"
+],
+[
+"sendChatAction",
+110003,
+"",
+"c5940ee015562340"
+],
+[
+"sendMessage",
+110003,
+"Проверьте заказ.\n\nПроверьте заказ:\n1. Ла",
+"ecd477e7397e1bc4"
+],
+[
+"getUpdates",
+null,
+"",
+"8045c1fe086d89c7"
+],
+[
+"sendMessage",
+110003,
+"Хорошо, заказ не отправляю. Корзина сохр",
+"e900039c679d0e7b"
+],
+[
+"getUpdates",
+null,
+"",
+"95e968b85c2d0d46"
+],
+[
+"sendChatAction",
+110003,
+"",
+"c5940ee015562340"
+],
+[
+"sendMessage",
+110003,
+"Сейчас не удалось подготовить ответ. Кор",
+"e0064d4f3ca1060c"
+],
+[
+"getUpdates",
+null,
+"",
+"d26b3717b85b9bdb"
+],
+[
+"sendMessage",
+110003,
+"Переключатель «Скрыть ИИ» меняет обычное",
+"e691294e63ab9afa"
+],
+[
+"getUpdates",
+null,
+"",
+"ff2f0e00b0c94a78"
+],
+[
+"sendChatAction",
+110003,
+"",
+"c5940ee015562340"
+],
+[
+"sendMessage",
+110003,
+"Да, я автоматический помощник.",
+"2aafe651303e7025"
+],
+[
+"getUpdates",
+null,
+"",
+"8c88b60eaeb11b65"
+],
+[
+"getMe",
+null,
+"",
+"56f8f26bd120fabf"
+],
+[
+"getWebhookInfo",
+null,
+"",
+"b3c5685a29a5c20d"
+],
+[
+"getUpdates",
+null,
+"",
+"8c88b60eaeb11b65"
+],
+[
+"sendChatAction",
+110003,
+"",
+"c5940ee015562340"
+],
+[
+"sendMessage",
+110003,
+"Проверьте заказ.\n\nПроверьте заказ:\n1. Ла",
+"fc2e1e844b026e1a"
+],
+[
+"getUpdates",
+null,
+"",
+"7c60d3bcd236213a"
+],
+[
+"sendMessage",
+110003,
+"Заказ №2 зарегистрирован.\nЛатте, 350 мл ",
+"fa1170f2b3e06dc3"
+],
+[
+"getUpdates",
+null,
+"",
+"c46deb4b48e2feb9"
+],
+[
+"sendChatAction",
+110003,
+"",
+"c5940ee015562340"
+],
+[
+"sendMessage",
+110003,
+"Проверьте отмену.\n\nОтменить весь заказ №",
+"4ef854cbaa33c169"
+],
+[
+"getUpdates",
+null,
+"",
+"641d3785c999ba2a"
+],
+[
+"sendMessage",
+110003,
+"Заказ №2.\nЛатте, 350 мл × 1 — 310 ₽\nЛатт",
+"33e8a6b109adfdba"
+],
+[
+"getUpdates",
+null,
+"",
+"69b185dd591a048c"
+],
+[
+"sendChatAction",
+110002,
+"",
+"8d0b4eeef8fa3db8"
+],
+[
+"sendMessage",
+110002,
+"Сейчас проверю.",
+"90ae8ab504c1be62"
+],
+[
+"getUpdates",
+null,
+"",
+"519830a11c59014f"
+],
+[
+"answerCallbackQuery",
+null,
+"",
+"12e2cabb453207c2"
+],
+[
+"sendMessage",
+110002,
+"Выберите сценарий:",
+"073ac74a8c0a3b43"
+],
+[
+"getUpdates",
+null,
+"",
+"be849c5abdcfb050"
+],
+[
+"answerCallbackQuery",
+null,
+"",
+"3d03558bd5687a5e"
+],
+[
+"sendMessage",
+110002,
+"Выберите сценарий:",
+"fe06863f10ca9b55"
+],
+[
+"getUpdates",
+null,
+"",
+"fed30eecbe669f4f"
+],
+[
+"sendChatAction",
+110002,
+"",
+"8d0b4eeef8fa3db8"
+],
+[
+"sendMessage",
+110002,
+"Сценарий · учебный заказ\nДобрый день!",
+"a0adee86c44f8c2a"
+],
+[
+"getUpdates",
+null,
+"",
+"929b9450f10722aa"
+],
+[
+"sendMessage",
+110002,
+"Добро пожаловать в кофейню «Парадная»! ☕",
+"25f7c537c3f2ae29"
+],
+[
+"getUpdates",
+null,
+"",
+"e6f956fe49f82086"
+],
+[
+"answerCallbackQuery",
+null,
+"",
+"8d125ca36c4669f1"
+],
+[
+"sendMessage",
+110002,
+"Здравствуйте! Что будете пить? ☕",
+"4f046eada18b946e"
+],
+[
+"getUpdates",
+null,
+"",
+"05b5e21684f4ff73"
+],
+[
+"getUpdates",
+null,
+"",
+"42e53728f078f527"
+],
+[
+"getUpdates",
+null,
+"",
+"792fb4f1845b2f37"
+],
+[
+"sendMessage",
+110001,
+"Меню «Парадной»\nD01. Двойной эспрессо — ",
+"037e5dc9ba53e754"
+],
+[
+"getUpdates",
+null,
+"",
+"d86ffbff8914a80d"
+],
+[
+"getUpdates",
+null,
+"",
+"9f2106b4b1426c76"
+],
+[
+"getUpdates",
+null,
+"",
+"0ab4c65e017cc8ae"
+],
+[
+"getUpdates",
+null,
+"",
+"0ab4c65e017cc8ae"
+],
+[
+"answerCallbackQuery",
+null,
+"",
+"fcd73f82a3292c16"
+],
+[
+"sendMessage",
+110001,
+"Эта кнопка устарела. Используйте подтвер",
+"b86a69f347d33bec"
+],
+[
+"getUpdates",
+null,
+"",
+"f9b527381f6b3173"
+],
+[
+"sendChatAction",
+110001,
+"",
+"ae21fd2a24a24207"
+],
+[
+"sendMessage",
+110001,
+"Длинно.",
+"48dcaa536945de65"
+],
+[
+"getUpdates",
+null,
+"",
+"31db56b787d447fc"
+],
+[
+"getUpdates",
+null,
+"",
+"31db56b787d447fc"
+],
+[
+"sendChatAction",
+110001,
+"",
+"ae21fd2a24a24207"
+],
+[
+"sendMessage",
+110001,
+"Приходите!",
+"6a5d3382477b5d9b"
+],
+[
+"getUpdates",
+null,
+"",
+"b50ddd9d4987fb22"
+]
+],
+"models": [
+"7b5d6a84c7026a99",
+"9e3989ece9e31785",
+"ee95beab32dea5c5",
+"3ab9fe2b32563c9b",
+"b5da5cb67bebb85e",
+"d1d1c585c358582e",
+"3f4ccdcde6ee2d6f",
+"4291521b8d189bb5",
+"36443f447396b2b9",
+"63f4ff5ba52c918a",
+"0c3bb6954e7dccab",
+"5dd2060a9545070a",
+"66e67c74efc1ee36",
+"440f976b8c29a35d",
+"bf6936eb2eb6c16b",
+"1f8e5080c6de8f2e",
+"755a3d7750a5a5f6",
+"990a655df3a44e55"
+],
+"stages": [
+{
+"files": [
+"paradnaya-test.sqlite",
+"paradnaya.sqlite",
+"telegram.lock",
+"telegram.sqlite3"
+],
+"db": {
+"paradnaya-test.sqlite": {
+"schema": "a2412ce5317ff50c",
+"tables": {
+"booking_cancellations": [
+0,
+"4f53cda18c2baa0c"
+],
+"booking_events": [
+0,
+"4f53cda18c2baa0c"
+],
+"booking_quotes": [
+0,
+"4f53cda18c2baa0c"
+],
+"cafe_orders": [
+0,
+"4f53cda18c2baa0c"
+],
+"customer_cancellations": [
+0,
+"4f53cda18c2baa0c"
+],
+"order_events": [
+0,
+"4f53cda18c2baa0c"
+],
+"order_sessions": [
+0,
+"4f53cda18c2baa0c"
+],
+"sqlite_sequence": [
+0,
+"4f53cda18c2baa0c"
+],
+"table_bookings": [
+0,
+"4f53cda18c2baa0c"
+]
+}
+},
+"paradnaya.sqlite": {
+"schema": "a2412ce5317ff50c",
+"tables": {
+"booking_cancellations": [
+0,
+"4f53cda18c2baa0c"
+],
+"booking_events": [
+1,
+"5167a2b27e1a1c07"
+],
+"booking_quotes": [
+1,
+"300207827ba7c609"
+],
+"cafe_orders": [
+1,
+"aa375f9cb3858059"
+],
+"customer_cancellations": [
+0,
+"4f53cda18c2baa0c"
+],
+"order_events": [
+3,
+"2b843a319cfeadf5"
+],
+"order_sessions": [
+4,
+"864fbe26b281f39b"
+],
+"sqlite_sequence": [
+4,
+"f6514a7304c6015a"
+],
+"table_bookings": [
+1,
+"25330951dd5258d0"
+]
+}
+},
+"telegram.sqlite3": {
+"schema": "5642d1842e0a7ff2",
+"tables": {
+"dialogue_audit": [
+33,
+"8ca0dbf5c391a308"
+],
+"metadata": [
+4,
+"f13d62529bc74e14"
+],
+"updates": [
+33,
+"45898dae4b6234af"
+]
+}
+}
+}
+},
+{
+"files": [
+"paradnaya-test.sqlite",
+"paradnaya.sqlite",
+"telegram.lock",
+"telegram.sqlite3"
+],
+"db": {
+"paradnaya-test.sqlite": {
+"schema": "a2412ce5317ff50c",
+"tables": {
+"booking_cancellations": [
+0,
+"4f53cda18c2baa0c"
+],
+"booking_events": [
+0,
+"4f53cda18c2baa0c"
+],
+"booking_quotes": [
+0,
+"4f53cda18c2baa0c"
+],
+"cafe_orders": [
+0,
+"4f53cda18c2baa0c"
+],
+"customer_cancellations": [
+0,
+"4f53cda18c2baa0c"
+],
+"order_events": [
+0,
+"4f53cda18c2baa0c"
+],
+"order_sessions": [
+1,
+"68f99ebeb0cf0061"
+],
+"sqlite_sequence": [
+0,
+"4f53cda18c2baa0c"
+],
+"table_bookings": [
+0,
+"4f53cda18c2baa0c"
+]
+}
+},
+"paradnaya.sqlite": {
+"schema": "a2412ce5317ff50c",
+"tables": {
+"booking_cancellations": [
+0,
+"4f53cda18c2baa0c"
+],
+"booking_events": [
+1,
+"5167a2b27e1a1c07"
+],
+"booking_quotes": [
+1,
+"300207827ba7c609"
+],
+"cafe_orders": [
+2,
+"8b06bef0ca984408"
+],
+"customer_cancellations": [
+1,
+"9451ed50c9115e29"
+],
+"order_events": [
+5,
+"1f1a199fe1051e02"
+],
+"order_sessions": [
+4,
+"323fb1c17ab62d88"
+],
+"sqlite_sequence": [
+4,
+"d438a5ba186607f1"
+],
+"table_bookings": [
+1,
+"25330951dd5258d0"
+]
+}
+},
+"telegram.sqlite3": {
+"schema": "5642d1842e0a7ff2",
+"tables": {
+"dialogue_audit": [
+49,
+"9023841cf9e5ca20"
+],
+"metadata": [
+4,
+"a573f42784d06d19"
+],
+"updates": [
+51,
+"40bc06cd0ee8d700"
+]
+}
+}
+}
+}
+]
+},
+"code": {
+"exit": [
+0,
+0
+],
+"stdout": [
+"KOFE Telegram ready bot_id=777",
+"KOFE Telegram ready bot_id=777"
+],
+"calls": [
+[
+"getMe",
+null,
+"",
+"56f8f26bd120fabf"
+],
+[
+"getWebhookInfo",
+null,
+"",
+"b3c5685a29a5c20d"
+],
+[
+"getUpdates",
+null,
+"",
+"ce6b68ae3ceb1123"
+],
+[
+"sendMessage",
+110001,
+"Добро пожаловать в кофейню «Парадная»! ☕",
+"8850bfc246fff5cc"
+],
+[
+"getUpdates",
+null,
+"",
+"b20ec331ca99ffa8"
+],
+[
+"answerCallbackQuery",
+null,
+"",
+"bd9b8f82e9d47e20"
+],
+[
+"sendMessage",
+110001,
+"Здравствуйте! Что вам приготовить? ☕",
+"30e2ced2d7b7ba2b"
+],
+[
+"getUpdates",
+null,
+"",
+"bdf15e283a410211"
+],
+[
+"sendMessage",
+110001,
+"Меню «Парадной»\nD01. Двойной эспрессо — ",
+"b828eac57036f615"
+],
+[
+"getUpdates",
+null,
+"",
+"e0ed74dd4dbbda4c"
+],
+[
+"sendChatAction",
+110001,
+"",
+"ae21fd2a24a24207"
+],
+[
+"sendMessage",
+110001,
+"Текущая корзина:\n1. Капучино, 300 мл × 1",
+"d84c5e256805d5b6"
+],
+[
+"getUpdates",
+null,
+"",
+"6065d6fa07df3a6e"
+],
+[
+"sendMessage",
+110001,
+"Корзина\n1. Капучино, 300 мл × 1 — 280 ₽\n",
+"e4c005bbedcbf017"
+],
+[
+"getUpdates",
+null,
+"",
+"6b87dec13ca1ae32"
+],
+[
+"sendChatAction",
+110001,
+"",
+"ae21fd2a24a24207"
+],
+[
+"sendMessage",
+110001,
+"Текущая корзина:\n1. Латте, 350 мл × 1 — ",
+"332d9306af810c87"
+],
+[
+"getUpdates",
+null,
+"",
+"be605970d0e04d8e"
+],
+[
+"sendChatAction",
+110001,
+"",
+"ae21fd2a24a24207"
+],
+[
+"sendMessage",
+110001,
+"Проверьте заказ:\n1. Латте, 350 мл × 1 — ",
+"8975959f382fd49a"
+],
+[
+"getUpdates",
+null,
+"",
+"23fcde018b13c2ea"
+],
+[
+"sendMessage",
+110001,
+"Пересланное или вставленное сообщение не",
+"dbc79c4dc42066ba"
+],
+[
+"getUpdates",
+null,
+"",
+"d02fce61e769a59c"
+],
+[
+"answerCallbackQuery",
+null,
+"",
+"f51a6a2f2a59d5bd"
+],
+[
+"sendMessage",
+110001,
+"Заказ №1 зарегистрирован.\nЛатте, 350 мл ",
+"82ab954e416106a8"
+],
+[
+"getUpdates",
+null,
+"",
+"3b63aa4e5d88fd66"
+],
+[
+"answerCallbackQuery",
+null,
+"",
+"209901b2155bbaf9"
+],
+[
+"sendMessage",
+110001,
+"Заказ №1.\nЛатте, 350 мл × 1 — 310 ₽\nЛатт",
+"5979b447d4ee0447"
+],
+[
+"getUpdates",
+null,
+"",
+"08d0f2ab57db9175"
+],
+[
+"answerCallbackQuery",
+null,
+"",
+"cf6ea7da8a75a06d"
+],
+[
+"sendMessage",
+110001,
+"Заказ №1.\nЛатте, 350 мл × 1 — 310 ₽\nЛатт",
+"16f631bf4ac8a048"
+],
+[
+"getUpdates",
+null,
+"",
+"aedf7be56bc36907"
+],
+[
+"sendMessage",
+110002,
+"Добро пожаловать в кофейню «Парадная»! ☕",
+"71be754e363e6cfb"
+],
+[
+"getUpdates",
+null,
+"",
+"2fbc2e3f39f17411"
+],
+[
+"answerCallbackQuery",
+null,
+"",
+"8c08724d52c85b34"
+],
+[
+"sendMessage",
+110002,
+"Здравствуйте! Что вам приготовить? ☕",
+"eefd1629dcfa027a"
+],
+[
+"getUpdates",
+null,
+"",
+"0e918efd11a95186"
+],
+[
+"sendChatAction",
+110002,
+"",
+"8d0b4eeef8fa3db8"
+],
+[
+"sendMessage",
+110002,
+"Заявка на столик: 2 гостя, 08.12 в 14:01",
+"13a6b86b06274f4c"
+],
+[
+"getUpdates",
+null,
+"",
+"f9ee6cc4afc22a92"
+],
+[
+"sendMessage",
+110002,
+"Заявка на столик №1. Гостей: 2. Время: 0",
+"6be3f41d3c130077"
+],
+[
+"getUpdates",
+null,
+"",
+"ba840924c5aa478a"
+],
+[
+"answerCallbackQuery",
+null,
+"",
+"fa71551a67af3482"
+],
+[
+"sendMessage",
+110002,
+"Заявка на столик №1. Гостей: 2. Время: 0",
+"cf5e28b9480a2ae4"
+],
+[
+"getUpdates",
+null,
+"",
+"a674f5ce80e2d50d"
+],
+[
+"sendMessage",
+100009,
+"Заказы для сотрудника:\n№1 — Ожидает подт",
+"a6dca44cb5c9d4e3"
+],
+[
+"getUpdates",
+null,
+"",
+"d6486db288010b6a"
+],
+[
+"answerCallbackQuery",
+null,
+"",
+"1a5892db79daf3a7"
+],
+[
+"sendMessage",
+100009,
+"Заказ №1.\nЛатте, 350 мл × 1 — 310 ₽\nЛатт",
+"6010d74648866890"
+],
+[
+"getUpdates",
+null,
+"",
+"c599f275e5f403ea"
+],
+[
+"answerCallbackQuery",
+null,
+"",
+"6bd2c37345df6872"
+],
+[
+"sendMessage",
+100009,
+"Заказ №1.\nЛатте, 350 мл × 1 — 310 ₽\nЛатт",
+"8d9dc0bec87e2027"
+],
+[
+"getUpdates",
+null,
+"",
+"a7cf0252086c9468"
+],
+[
+"answerCallbackQuery",
+null,
+"",
+"fe47bf71e101b680"
+],
+[
+"sendMessage",
+100009,
+"Заказ №1.\nЛатте, 350 мл × 1 — 310 ₽\nЛатт",
+"b516cb7e7c9a88d9"
+],
+[
+"getUpdates",
+null,
+"",
+"a48c93722e9c3fef"
+],
+[
+"sendMessage",
+100009,
+"Ваш Telegram ID: 100009. Передайте его в",
+"e891f5a6f8eebb1b"
+],
+[
+"getUpdates",
+null,
+"",
+"2bfc9bcac434fd79"
+],
+[
+"sendMessage",
+110001,
+"Ваши заказы:\n№1 — Готов к выдаче, 620 ₽",
+"88e174bc9651e5df"
+],
+[
+"getUpdates",
+null,
+"",
+"1e473364bd358ed7"
+],
+[
+"sendChatAction",
+110001,
+"",
+"ae21fd2a24a24207"
+],
+[
+"sendMessage",
+110001,
+"Подскажу с выбором. Что вам ближе по вку",
+"5510801c9cda9225"
+],
+[
+"getUpdates",
+null,
+"",
+"4eafed17b8d1b95d"
+],
+[
+"sendChatAction",
+110003,
+"",
+"c5940ee015562340"
+],
+[
+"sendMessage",
+110003,
+"Подскажу с выбором. Что вам ближе по вку",
+"c6a62077cc184b84"
+],
+[
+"sendPhoto",
+110003,
+"",
+"bb9e71d0a0596278"
+],
+[
+"getUpdates",
+null,
+"",
+"fc12f6833a2db45e"
+],
+[
+"sendChatAction",
+110003,
+"",
+"c5940ee015562340"
+],
+[
+"sendMessage",
+110003,
+"Подскажу с выбором. Что вам ближе по вку",
+"9e34ba801c85a4bf"
+],
+[
+"sendMediaGroup",
+110003,
+"",
+"d45ac42501f2cb6b"
+],
+[
+"getUpdates",
+null,
+"",
+"b4acad6c4c1f933b"
+],
+[
+"sendChatAction",
+110003,
+"",
+"c5940ee015562340"
+],
+[
+"sendMessage",
+110003,
+"Сейчас не удалось подготовить ответ. Кор",
+"5bc1849b5ea79dbd"
+],
+[
+"getUpdates",
+null,
+"",
+"fcd09d50aea200a7"
+],
+[
+"answerCallbackQuery",
+null,
+"",
+"931187a82bbb2469"
+],
+[
+"sendMessage",
+110003,
+"Да, конечно. Вот фото:\nЛатте · 350 мл · ",
+"a09964f4899d925f"
+],
+[
+"sendPhoto",
+110003,
+"",
+"61cfb7baa2a001c9"
+],
+[
+"getUpdates",
+null,
+"",
+"dc3d66aab11bb396"
+],
+[
+"answerCallbackQuery",
+null,
+"",
+"71593431e2b05cc2"
+],
+[
+"sendMessage",
+110003,
+"Капучино · 300 мл · 280 ₽\nСостав: эспрес",
+"6deb4a41a7d03e2d"
+],
+[
+"getUpdates",
+null,
+"",
+"f9c67d166afbbcc7"
+],
+[
+"sendChatAction",
+110003,
+"",
+"c5940ee015562340"
+],
+[
+"sendMessage",
+110003,
+"Проверьте заказ:\n1. Латте, 350 мл × 1 — ",
+"8e7583ff9fa61c60"
+],
+[
+"getUpdates",
+null,
+"",
+"8045c1fe086d89c7"
+],
+[
+"sendMessage",
+110003,
+"Хорошо, заказ не отправляю. Корзина сохр",
+"f0b3c3b2adc5272a"
+],
+[
+"getUpdates",
+null,
+"",
+"95e968b85c2d0d46"
+],
+[
+"sendChatAction",
+110003,
+"",
+"c5940ee015562340"
+],
+[
+"sendMessage",
+110003,
+"Сейчас не удалось подготовить ответ. Кор",
+"7ab398ef9b17fc2c"
+],
+[
+"getUpdates",
+null,
+"",
+"d26b3717b85b9bdb"
+],
+[
+"sendMessage",
+110003,
+"Переключатель «Скрыть ИИ» меняет обычное",
+"abbf4f5a1cea327f"
+],
+[
+"getUpdates",
+null,
+"",
+"ff2f0e00b0c94a78"
+],
+[
+"sendChatAction",
+110003,
+"",
+"c5940ee015562340"
+],
+[
+"sendMessage",
+110003,
+"Корзина сохранена. Можно уточнить состав",
+"beaac918eec0ca34"
+],
+[
+"getUpdates",
+null,
+"",
+"8c88b60eaeb11b65"
+],
+[
+"getMe",
+null,
+"",
+"56f8f26bd120fabf"
+],
+[
+"getWebhookInfo",
+null,
+"",
+"b3c5685a29a5c20d"
+],
+[
+"getUpdates",
+null,
+"",
+"8c88b60eaeb11b65"
+],
+[
+"sendChatAction",
+110003,
+"",
+"c5940ee015562340"
+],
+[
+"sendMessage",
+110003,
+"Проверьте заказ:\n1. Латте, 350 мл × 1 — ",
+"a2a7d960262dfab3"
+],
+[
+"getUpdates",
+null,
+"",
+"7c60d3bcd236213a"
+],
+[
+"sendMessage",
+110003,
+"Заказ №2 зарегистрирован.\nЛатте, 350 мл ",
+"4c6d5c91f18967ee"
+],
+[
+"getUpdates",
+null,
+"",
+"c46deb4b48e2feb9"
+],
+[
+"sendChatAction",
+110003,
+"",
+"c5940ee015562340"
+],
+[
+"sendMessage",
+110003,
+"Отменить весь заказ №2?",
+"4c4d439f68bb1607"
+],
+[
+"getUpdates",
+null,
+"",
+"641d3785c999ba2a"
+],
+[
+"sendMessage",
+110003,
+"Заказ №2.\nЛатте, 350 мл × 1 — 310 ₽\nЛатт",
+"9113b0e5cea37f91"
+],
+[
+"getUpdates",
+null,
+"",
+"69b185dd591a048c"
+],
+[
+"sendChatAction",
+110002,
+"",
+"8d0b4eeef8fa3db8"
+],
+[
+"sendMessage",
+110002,
+"Подскажу с выбором. Что вам ближе по вку",
+"431aa39d586d798a"
+],
+[
+"getUpdates",
+null,
+"",
+"519830a11c59014f"
+],
+[
+"answerCallbackQuery",
+null,
+"",
+"12e2cabb453207c2"
+],
+[
+"sendMessage",
+110002,
+"Выберите сценарий:",
+"0ab788e61d089520"
+],
+[
+"getUpdates",
+null,
+"",
+"be849c5abdcfb050"
+],
+[
+"answerCallbackQuery",
+null,
+"",
+"3d03558bd5687a5e"
+],
+[
+"sendMessage",
+110002,
+"Выберите сценарий:",
+"008d7fa8feb6933b"
+],
+[
+"getUpdates",
+null,
+"",
+"fed30eecbe669f4f"
+],
+[
+"sendChatAction",
+110002,
+"",
+"8d0b4eeef8fa3db8"
+],
+[
+"sendMessage",
+110002,
+"Сценарий · учебный заказ\nПодскажу с выбо",
+"964e6aa8e5e3a1cc"
+],
+[
+"getUpdates",
+null,
+"",
+"929b9450f10722aa"
+],
+[
+"sendMessage",
+110002,
+"Добро пожаловать в кофейню «Парадная»! ☕",
+"2fdcc6d42363157f"
+],
+[
+"getUpdates",
+null,
+"",
+"e6f956fe49f82086"
+],
+[
+"answerCallbackQuery",
+null,
+"",
+"8d125ca36c4669f1"
+],
+[
+"sendMessage",
+110002,
+"Здравствуйте! Что вам приготовить? ☕",
+"3d7420382a1bb9d1"
+],
+[
+"getUpdates",
+null,
+"",
+"05b5e21684f4ff73"
+],
+[
+"getUpdates",
+null,
+"",
+"42e53728f078f527"
+],
+[
+"getUpdates",
+null,
+"",
+"792fb4f1845b2f37"
+],
+[
+"sendMessage",
+110001,
+"Меню «Парадной»\nD01. Двойной эспрессо — ",
+"817afe90ca9d68e5"
+],
+[
+"getUpdates",
+null,
+"",
+"d86ffbff8914a80d"
+],
+[
+"getUpdates",
+null,
+"",
+"9f2106b4b1426c76"
+],
+[
+"getUpdates",
+null,
+"",
+"0ab4c65e017cc8ae"
+],
+[
+"getUpdates",
+null,
+"",
+"0ab4c65e017cc8ae"
+],
+[
+"answerCallbackQuery",
+null,
+"",
+"fcd73f82a3292c16"
+],
+[
+"sendMessage",
+110001,
+"Эта кнопка устарела. Используйте подтвер",
+"fa310059935a09f5"
+],
+[
+"getUpdates",
+null,
+"",
+"f9b527381f6b3173"
+],
+[
+"sendChatAction",
+110001,
+"",
+"ae21fd2a24a24207"
+],
+[
+"sendMessage",
+110001,
+"Подскажу с выбором. Что вам ближе по вку",
+"705b71859f52d8b1"
+],
+[
+"getUpdates",
+null,
+"",
+"31db56b787d447fc"
+],
+[
+"getUpdates",
+null,
+"",
+"31db56b787d447fc"
+],
+[
+"sendChatAction",
+110001,
+"",
+"ae21fd2a24a24207"
+],
+[
+"sendMessage",
+110001,
+"Подскажу с выбором. Что вам ближе по вку",
+"648820211abb363e"
+],
+[
+"getUpdates",
+null,
+"",
+"b50ddd9d4987fb22"
+]
+],
+"models": [
+"7b5d6a84c7026a99",
+"0f5e987390e5aa7f",
+"6899d5d476d66e00",
+"3ab9fe2b32563c9b",
+"f369345405aa767d",
+"3f4ccdcde6ee2d6f",
+"a81dc1ae3ac2a42a",
+"551d71e7f40e94aa",
+"1c5696a5af43c48b",
+"60e0428bf231d029",
+"8900825abdb422ef",
+"9e2e0a19620b064f",
+"0047a2c6ec495f86",
+"4cf1bace6b7ee08e",
+"1f8e5080c6de8f2e",
+"d3a33ca09ba8901b",
+"fae4ee2c60144a2a"
+],
+"stages": [
+{
+"files": [
+"paradnaya-test.sqlite",
+"paradnaya.sqlite",
+"telegram.lock",
+"telegram.sqlite3"
+],
+"db": {
+"paradnaya-test.sqlite": {
+"schema": "a2412ce5317ff50c",
+"tables": {
+"booking_cancellations": [
+0,
+"4f53cda18c2baa0c"
+],
+"booking_events": [
+0,
+"4f53cda18c2baa0c"
+],
+"booking_quotes": [
+0,
+"4f53cda18c2baa0c"
+],
+"cafe_orders": [
+0,
+"4f53cda18c2baa0c"
+],
+"customer_cancellations": [
+0,
+"4f53cda18c2baa0c"
+],
+"order_events": [
+0,
+"4f53cda18c2baa0c"
+],
+"order_sessions": [
+0,
+"4f53cda18c2baa0c"
+],
+"sqlite_sequence": [
+0,
+"4f53cda18c2baa0c"
+],
+"table_bookings": [
+0,
+"4f53cda18c2baa0c"
+]
+}
+},
+"paradnaya.sqlite": {
+"schema": "a2412ce5317ff50c",
+"tables": {
+"booking_cancellations": [
+0,
+"4f53cda18c2baa0c"
+],
+"booking_events": [
+1,
+"5167a2b27e1a1c07"
+],
+"booking_quotes": [
+1,
+"300207827ba7c609"
+],
+"cafe_orders": [
+1,
+"aa375f9cb3858059"
+],
+"customer_cancellations": [
+0,
+"4f53cda18c2baa0c"
+],
+"order_events": [
+3,
+"2b843a319cfeadf5"
+],
+"order_sessions": [
+4,
+"4071d87cda246e51"
+],
+"sqlite_sequence": [
+4,
+"f6514a7304c6015a"
+],
+"table_bookings": [
+1,
+"25330951dd5258d0"
+]
+}
+},
+"telegram.sqlite3": {
+"schema": "5642d1842e0a7ff2",
+"tables": {
+"dialogue_audit": [
+33,
+"489b2c1f5a4e94f7"
+],
+"metadata": [
+4,
+"f13d62529bc74e14"
+],
+"updates": [
+33,
+"ccd61b3b1886eff6"
+]
+}
+}
+}
+},
+{
+"files": [
+"paradnaya-test.sqlite",
+"paradnaya.sqlite",
+"telegram.lock",
+"telegram.sqlite3"
+],
+"db": {
+"paradnaya-test.sqlite": {
+"schema": "a2412ce5317ff50c",
+"tables": {
+"booking_cancellations": [
+0,
+"4f53cda18c2baa0c"
+],
+"booking_events": [
+0,
+"4f53cda18c2baa0c"
+],
+"booking_quotes": [
+0,
+"4f53cda18c2baa0c"
+],
+"cafe_orders": [
+0,
+"4f53cda18c2baa0c"
+],
+"customer_cancellations": [
+0,
+"4f53cda18c2baa0c"
+],
+"order_events": [
+0,
+"4f53cda18c2baa0c"
+],
+"order_sessions": [
+1,
+"33dc5fd4eaff0003"
+],
+"sqlite_sequence": [
+0,
+"4f53cda18c2baa0c"
+],
+"table_bookings": [
+0,
+"4f53cda18c2baa0c"
+]
+}
+},
+"paradnaya.sqlite": {
+"schema": "a2412ce5317ff50c",
+"tables": {
+"booking_cancellations": [
+0,
+"4f53cda18c2baa0c"
+],
+"booking_events": [
+1,
+"5167a2b27e1a1c07"
+],
+"booking_quotes": [
+1,
+"300207827ba7c609"
+],
+"cafe_orders": [
+2,
+"8b06bef0ca984408"
+],
+"customer_cancellations": [
+1,
+"9451ed50c9115e29"
+],
+"order_events": [
+5,
+"1f1a199fe1051e02"
+],
+"order_sessions": [
+4,
+"c5e0dcffcd52ebd1"
+],
+"sqlite_sequence": [
+4,
+"d438a5ba186607f1"
+],
+"table_bookings": [
+1,
+"25330951dd5258d0"
+]
+}
+},
+"telegram.sqlite3": {
+"schema": "5642d1842e0a7ff2",
+"tables": {
+"dialogue_audit": [
+49,
+"99272fe3f029d16d"
+],
+"metadata": [
+4,
+"a573f42784d06d19"
+],
+"updates": [
+51,
+"95f146482a0d57c7"
+]
+}
+}
+}
+}
+]
+}
+}
+}

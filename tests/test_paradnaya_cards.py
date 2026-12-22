@@ -16,7 +16,7 @@ from core.telegram import Adapter
 
 
 ROOT = Path(__file__).resolve().parents[1]
-BOT = 9061642584
+BOT = 1234567890
 
 
 class RecommendationModel:
@@ -37,7 +37,7 @@ class CardHTTP:
     def request(self, method, params, files=None):
         self.calls.append((method, copy.deepcopy(params), files))
         if method == "getMe":
-            return {"id": BOT, "is_bot": True, "username": "synth_intel_bot"}
+            return {"id": BOT, "is_bot": True, "username": "example_coffee_bot"}
         if method == "getWebhookInfo":
             return {"url": ""}
         if method in {"sendMessage", "sendPhoto", "answerCallbackQuery"}:
@@ -56,7 +56,7 @@ class DrinkCards(unittest.TestCase):
         self.chat = 110
         self.transcript = []
         self.env = patch.dict("os.environ", {"KOFE_EXPECTED_BOT_ID": str(BOT),
-                                             "KOFE_EXPECTED_BOT_USERNAME": "synth_intel_bot"})
+                                             "KOFE_EXPECTED_BOT_USERNAME": "example_coffee_bot"})
         self.env.start()
         self.addCleanup(self.env.stop)
         self.addCleanup(self.temp.cleanup)

@@ -11,13 +11,14 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-os.environ["KOFE_EXPECTED_BOT_ID"] = "9061642584"
-os.environ["KOFE_EXPECTED_BOT_USERNAME"] = "synth_intel_bot"
+os.environ.setdefault("KOFE_UNDERSTANDING", "legacy")  # the fake replies below use the old one-call format
+os.environ["KOFE_EXPECTED_BOT_ID"] = "1234567890"
+os.environ["KOFE_EXPECTED_BOT_USERNAME"] = "example_coffee_bot"
 from core.paradnaya import Operator  # noqa: E402
 from core.provider import ProviderError  # noqa: E402
 from core.telegram import Adapter  # noqa: E402
 
-BOT = 9061642584
+BOT = 1234567890
 
 
 class Model:
@@ -45,7 +46,7 @@ class HTTP:
     def request(self, method, params, files=None):
         self.calls.append((method, copy.deepcopy(params), files))
         if method == "getMe":
-            return {"id": BOT, "is_bot": True, "username": "synth_intel_bot"}
+            return {"id": BOT, "is_bot": True, "username": "example_coffee_bot"}
         if method == "getWebhookInfo":
             return {"url": ""}
         return {"message_id": len(self.calls)}

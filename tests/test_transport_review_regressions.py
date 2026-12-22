@@ -13,7 +13,7 @@ from core.telegram import Adapter, TelegramError, TelegramHTTP
 
 
 ROOT = Path(__file__).resolve().parents[1]
-BOT = 9061642584
+BOT = 1234567890
 
 
 class HTTP:
@@ -25,7 +25,7 @@ class HTTP:
     def request(self, method, params, files=None):
         self.calls.append((method, copy.deepcopy(params)))
         if method == 'getMe':
-            return {'id': BOT, 'is_bot': True, 'username': 'synth_intel_bot'}
+            return {'id': BOT, 'is_bot': True, 'username': 'example_coffee_bot'}
         if method == 'getWebhookInfo':
             return {'url': ''}
         if method.startswith('send'):
@@ -53,7 +53,7 @@ class DeliveryRegressionTests(unittest.TestCase):
         self.http = HTTP()
         self.environment = patch.dict('os.environ', {
             'KOFE_EXPECTED_BOT_ID': str(BOT),
-            'KOFE_EXPECTED_BOT_USERNAME': 'synth_intel_bot'})
+            'KOFE_EXPECTED_BOT_USERNAME': 'example_coffee_bot'})
         self.environment.start()
         self.addCleanup(self.environment.stop)
         self.adapter = Adapter(StubOperator(), self.http, self.path / 'journal.sqlite', ROOT)
@@ -133,7 +133,7 @@ class ModeResetRegressionTests(unittest.TestCase):
                                test_operator=self.sandbox)
         self.addCleanup(self.adapter.journal.close)
         self.environment = patch.dict('os.environ', {
-            'KOFE_EXPECTED_BOT_ID': str(BOT), 'KOFE_EXPECTED_BOT_USERNAME': 'synth_intel_bot'})
+            'KOFE_EXPECTED_BOT_ID': str(BOT), 'KOFE_EXPECTED_BOT_USERNAME': 'example_coffee_bot'})
         self.environment.start()
         self.addCleanup(self.environment.stop)
         self.adapter.startup()

@@ -1,8 +1,5 @@
 """Read one explicitly selected KOFE chat without modifying production SQLite.
 
-Example (server): python3 ops/export_dialogue.py --db /var/lib/kofe/telegram.sqlite3
-  --chat-id 123 --since '2026-12-02T18:00:00+03:00' --out /private/dialogue.json
-Never instantiate Journal here: its constructor performs recovery and retention.
 """
 import argparse
 from contextlib import closing

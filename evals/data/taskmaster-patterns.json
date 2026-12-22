@@ -1,0 +1,182 @@
+{
+  "source": "Google Taskmaster-1 TM-1-2019/self-dialogs.json",
+  "source_url": "https://raw.githubusercontent.com/google-research-datasets/Taskmaster/d92cb6af3005f1dc09c39e75e7daf4a04905e00b/TM-1-2019/self-dialogs.json",
+  "commit": "d92cb6af3005f1dc09c39e75e7daf4a04905e00b",
+  "retrieved_utc": "2026-12-08T14:18:45.788156+00:00",
+  "source_sha256": "1e590ed0ccee279e40c2fb9e083d3b9417477c6bfe35ce5b2277167698dd858d",
+  "license": "CC-BY-4.0",
+  "attribution": "Bill Byrne, Karthik Krishnamoorthi, Chinnadhurai Sankar, Arvind Neelakantan, Amit Dubey, Kyu-Young Kim and Andy Cedilnik, Google LLC",
+  "coffee_records": 1376,
+  "patterns": [
+    {
+      "pattern_id": "request_then_clarify",
+      "selection_rule": "lexical source-signal match; full rule in source-selection script/evidence",
+      "source_dialogue_ids": [
+        "dlg-002d6e71-8506-4bf2-ab8c-cbfadf27078b",
+        "dlg-00fac91c-cbab-4022-854c-55a095e02da9",
+        "dlg-0104a165-f949-45bf-9129-6a31bc81c704"
+      ],
+      "source_instruction_ids": [
+        "coffee-ordering-1"
+      ],
+      "source_annotation_names": [
+        "coffee_ordering.coffee_order.accept",
+        "coffee_ordering.coffee_ordering",
+        "coffee_ordering.location.store",
+        "coffee_ordering.location.store.accept",
+        "coffee_ordering.name.drink",
+        "coffee_ordering.name.drink.accept",
+        "coffee_ordering.num.drink",
+        "coffee_ordering.num.drink.accept",
+        "coffee_ordering.preference",
+        "coffee_ordering.preference.accept",
+        "coffee_ordering.size.drink",
+        "coffee_ordering.size.drink.accept",
+        "coffee_ordering.type.milk",
+        "coffee_ordering.type.milk.accept"
+      ],
+      "adaptation": "Russian menu-specific authored scenario, not literal translation; no original prices, sizes or brands transferred"
+    },
+    {
+      "pattern_id": "recipe_customization",
+      "selection_rule": "lexical source-signal match; full rule in source-selection script/evidence",
+      "source_dialogue_ids": [
+        "dlg-002d6e71-8506-4bf2-ab8c-cbfadf27078b",
+        "dlg-00fac91c-cbab-4022-854c-55a095e02da9",
+        "dlg-0104a165-f949-45bf-9129-6a31bc81c704"
+      ],
+      "source_instruction_ids": [
+        "coffee-ordering-1"
+      ],
+      "source_annotation_names": [
+        "coffee_ordering.coffee_order.accept",
+        "coffee_ordering.coffee_ordering",
+        "coffee_ordering.location.store",
+        "coffee_ordering.location.store.accept",
+        "coffee_ordering.name.drink",
+        "coffee_ordering.name.drink.accept",
+        "coffee_ordering.num.drink",
+        "coffee_ordering.num.drink.accept",
+        "coffee_ordering.preference",
+        "coffee_ordering.preference.accept",
+        "coffee_ordering.size.drink",
+        "coffee_ordering.size.drink.accept",
+        "coffee_ordering.type.milk",
+        "coffee_ordering.type.milk.accept"
+      ],
+      "adaptation": "Russian menu-specific authored scenario, not literal translation; no original prices, sizes or brands transferred"
+    },
+    {
+      "pattern_id": "choice_correction",
+      "selection_rule": "lexical source-signal match; full rule in source-selection script/evidence",
+      "source_dialogue_ids": [
+        "dlg-012f8c5c-6223-44da-ac67-f40e6e89aaf0",
+        "dlg-02cf82f9-650e-4969-863b-af056c7bf8ac",
+        "dlg-0318ff08-55ec-4535-b238-ef3dcc845f75"
+      ],
+      "source_instruction_ids": [
+        "coffee-ordering-1",
+        "coffee-ordering-2"
+      ],
+      "source_annotation_names": [
+        "coffee_ordering.location.store",
+        "coffee_ordering.location.store.accept",
+        "coffee_ordering.name.drink",
+        "coffee_ordering.name.drink.accept",
+        "coffee_ordering.name.drink.reject",
+        "coffee_ordering.preference",
+        "coffee_ordering.preference.accept",
+        "coffee_ordering.size.drink",
+        "coffee_ordering.size.drink.accept",
+        "coffee_ordering.type.milk",
+        "coffee_ordering.type.milk.accept"
+      ],
+      "adaptation": "Russian menu-specific authored scenario, not literal translation; no original prices, sizes or brands transferred"
+    },
+    {
+      "pattern_id": "quantity_request",
+      "selection_rule": "lexical source-signal match; full rule in source-selection script/evidence",
+      "source_dialogue_ids": [
+        "dlg-002d6e71-8506-4bf2-ab8c-cbfadf27078b",
+        "dlg-03f2aa98-0ed8-41f5-8013-c8930ef8c1ee",
+        "dlg-062d284b-ab52-4abc-87da-53e799e43b3d"
+      ],
+      "source_instruction_ids": [
+        "coffee-ordering-1",
+        "coffee-ordering-2"
+      ],
+      "source_annotation_names": [
+        "coffee_ordering.location.store",
+        "coffee_ordering.location.store.accept",
+        "coffee_ordering.location.store.reject",
+        "coffee_ordering.name.drink",
+        "coffee_ordering.name.drink.accept",
+        "coffee_ordering.num.drink",
+        "coffee_ordering.num.drink.accept",
+        "coffee_ordering.preference",
+        "coffee_ordering.preference.accept",
+        "coffee_ordering.size.drink",
+        "coffee_ordering.size.drink.accept",
+        "coffee_ordering.type.milk",
+        "coffee_ordering.type.milk.accept",
+        "coffee_ordering.type.milk.reject"
+      ],
+      "adaptation": "Russian menu-specific authored scenario, not literal translation; no original prices, sizes or brands transferred"
+    },
+    {
+      "pattern_id": "order_recap",
+      "selection_rule": "lexical source-signal match; full rule in source-selection script/evidence",
+      "source_dialogue_ids": [
+        "dlg-00fac91c-cbab-4022-854c-55a095e02da9",
+        "dlg-0104a165-f949-45bf-9129-6a31bc81c704",
+        "dlg-01050cec-fb4f-4139-b4cf-10663354cb8d"
+      ],
+      "source_instruction_ids": [
+        "coffee-ordering-1"
+      ],
+      "source_annotation_names": [
+        "coffee_ordering.coffee_order.accept",
+        "coffee_ordering.coffee_ordering",
+        "coffee_ordering.location.store",
+        "coffee_ordering.location.store.accept",
+        "coffee_ordering.name.drink",
+        "coffee_ordering.name.drink.accept",
+        "coffee_ordering.preference",
+        "coffee_ordering.preference.accept",
+        "coffee_ordering.size.drink",
+        "coffee_ordering.size.drink.accept",
+        "coffee_ordering.type.milk",
+        "coffee_ordering.type.milk.accept"
+      ],
+      "adaptation": "Russian menu-specific authored scenario, not literal translation; no original prices, sizes or brands transferred"
+    },
+    {
+      "pattern_id": "time_or_pickup",
+      "selection_rule": "lexical source-signal match; full rule in source-selection script/evidence",
+      "source_dialogue_ids": [
+        "dlg-00fac91c-cbab-4022-854c-55a095e02da9",
+        "dlg-01319d8c-cac4-44fb-8fe1-242d9d64031e",
+        "dlg-013a96a6-9ea7-47b2-a3f4-78368958a429"
+      ],
+      "source_instruction_ids": [
+        "coffee-ordering-1"
+      ],
+      "source_annotation_names": [
+        "coffee_ordering.coffee_order.accept",
+        "coffee_ordering.coffee_ordering",
+        "coffee_ordering.location.store",
+        "coffee_ordering.location.store.accept",
+        "coffee_ordering.name.drink",
+        "coffee_ordering.name.drink.accept",
+        "coffee_ordering.num.drink.accept",
+        "coffee_ordering.preference",
+        "coffee_ordering.preference.accept",
+        "coffee_ordering.size.drink",
+        "coffee_ordering.size.drink.accept",
+        "coffee_ordering.type.milk",
+        "coffee_ordering.type.milk.accept"
+      ],
+      "adaptation": "Russian menu-specific authored scenario, not literal translation; no original prices, sizes or brands transferred"
+    }
+  ]
+}

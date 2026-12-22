@@ -9,13 +9,13 @@ from core.paradnaya import Operator
 from core.telegram import Adapter
 
 ROOT = Path(__file__).resolve().parents[1]
-BOT = 9061642584
+BOT = 1234567890
 
 class HTTP:
     def __init__(self):self.calls=[]
     def request(self, method, params, files=None):
         self.calls.append((method,copy.deepcopy(params)))
-        if method=='getMe':return {'id':BOT,'is_bot':True,'username':'synth_intel_bot'}
+        if method=='getMe':return {'id':BOT,'is_bot':True,'username':'example_coffee_bot'}
         if method=='getWebhookInfo':return {'url':''}
         return {'message_id':len(self.calls)}
 
@@ -30,7 +30,7 @@ class ModeTests(unittest.TestCase):
     def setUp(self):
         self.tmp=tempfile.TemporaryDirectory();self.addCleanup(self.tmp.cleanup)
         self.path=Path(self.tmp.name);self.http=HTTP();self.uid=0
-        self.env=patch.dict('os.environ',{'KOFE_EXPECTED_BOT_ID':str(BOT),'KOFE_EXPECTED_BOT_USERNAME':'synth_intel_bot'})
+        self.env=patch.dict('os.environ',{'KOFE_EXPECTED_BOT_ID':str(BOT),'KOFE_EXPECTED_BOT_USERNAME':'example_coffee_bot'})
         self.env.start();self.addCleanup(self.env.stop)
         self.live=Operator(ROOT/'data/paradnaya.json',self.path/'live.sqlite',llm=False,staff_ids=[])
         self.test=Operator(ROOT/'data/paradnaya.json',self.path/'test.sqlite',llm=False,staff_ids=[])
@@ -49,13 +49,16 @@ class ModeTests(unittest.TestCase):
         return [p for m,p in self.http.calls if m=='sendMessage'][-1]
     def test_exact_start_and_two_client_buttons(self):
         reply=self.say('/start');buttons=reply['reply_markup']['inline_keyboard'][0]
-        self.assertEqual([x['text'] for x in buttons],['Сделать заказ','Тестовый диалог'])
+        self.assertEqual([x['text'] for x in buttons],['Заказать','Сценарий'])
         reply=self.say('mode:test',True)
-        self.assertEqual(reply['text'],'Тестовый диалог между хозяйкой кафе и кем?')
-        self.assertEqual([x['text'] for x in reply['reply_markup']['inline_keyboard'][0]],['Хороший клиент','Злой клиент'])
-    def test_good_client_is_placeholder_without_model_call(self):
+        self.assertEqual(reply['text'],'Выберите сценарий:')
+        # both old clients are catalogue scenarios (data/scenarios.ru.json).
+        shown=[x for row in reply['reply_markup']['inline_keyboard']+self.say('demo:page:1',True)['reply_markup']['inline_keyboard'] for x in row]
+        self.assertEqual([x['text'] for x in shown if x['callback_data'] in {'demo:s:good','demo:s:angry'}],['Хороший клиент','Злой клиент'])
+    def test_good_client_starts_its_scenario_without_placeholder(self):
         self.say('mode:test',True);reply=self.say('demo:good',True)
-        self.assertIn('Пока не придумали',reply['text']);self.assertEqual(self.client.calls,[])
+        self.assertNotIn('Пока не придумали',reply['text']);self.assertIn('Хороший клиент',reply['text'])
+        self.assertEqual(len(self.client.calls),1)
     def test_order_button_accepts_order_in_conversation_without_menu_or_start_loop(self):
         self.say('/start');reply=self.say('mode:order',True)
         self.assertIn('Что вам приготовить',reply['text']);self.assertNotIn('D01.',reply['text'])
@@ -65,7 +68,7 @@ class ModeTests(unittest.TestCase):
     def test_nemotron_questions_actual_hostess_and_journal_are_isolated(self):
         self.say('mode:test',True);reply=self.say('demo:angry',True)
         question=reply['reply_markup']['inline_keyboard'][0][0]
-        self.assertIn('Латте с кокосовым',question['text']);self.assertEqual(len(self.client.calls),1)
+        self.assertIn('Латте с кокосовым',reply['text']);self.assertEqual(question['text'],'Отправить');self.assertEqual(len(self.client.calls),1)
         self.assertEqual(self.test.store.db.execute('select count(*) from cafe_orders').fetchone()[0],0)
         reply=self.say(question['callback_data'],True)
         self.assertIn('Клиент:',reply['text']);self.assertIn('Хозяйка кафе:',reply['text']);self.assertIn('370',reply['text'])
