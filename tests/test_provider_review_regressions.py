@@ -1,9 +1,16 @@
 """Malformed upstream responses are bounded provider errors, never leaked exceptions."""
 import json
 import unittest
+import urllib.request
 from unittest.mock import Mock
 
-from core.provider import Provider, ProviderError
+from core.provider import NoRedirect, Provider, ProviderError
+
+
+class ProviderSafetyTests(unittest.TestCase):
+    def test_cross_host_redirect_is_refused(self):
+        request = urllib.request.Request("https://one.example", headers={"Authorization": "Bearer synthetic"})
+        self.assertIsNone(NoRedirect().redirect_request(request, None, 302, "Found", {}, "https://two.example"))
 
 
 class ProviderEnvelopeTests(unittest.TestCase):

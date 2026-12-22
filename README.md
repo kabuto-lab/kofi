@@ -68,8 +68,7 @@ KOFE_LLM_URL=...  KOFE_LLM_MODEL=...  KOFE_LLM_API_KEY=...
 
 - `data/paradnaya.json` — меню, добавки, часы, адрес и правила; цены берутся только отсюда.
 - `data/phrase_variants.ru.json`, `data/identity_pool.ru.json` — варианты фраз кода.
-- `prompts/understanding.ru.txt` — основной промпт; `data/scenarios.ru.json` и `prompts/scenario-client.ru.txt` — гости «Сценария» и их промпт. `prompts/nemotron-client.ru.txt` остался от прежней версии, код его не читает.
-- `data/catalog.json`, `core/engine.py`, `prompts/operator.ru.txt` — отдельный демонстрационный режим с вымышленной сетью кофеен.
+- `prompts/understanding.ru.txt` — основной промпт; `data/scenarios.ru.json` и `prompts/scenario-client.ru.txt` — гости «Сценария» и их промпт.
 
 ## Развёртывание
 

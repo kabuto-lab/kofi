@@ -167,18 +167,17 @@ class TestParadnayaTelegram(unittest.TestCase):
 
 
 class TestDomainFactory(unittest.TestCase):
-    def test_schema_selects_separate_state(self):
+    def test_only_the_paradnaya_schema_is_accepted(self):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "catalog.json"
             path.write_text(json.dumps({"schema_version": "paradnaya/v1"}), encoding="utf-8")
             self.assertEqual(catalog_kind(path), "paradnaya")
             self.assertEqual(operator_state_filename(path), "paradnaya.sqlite")
-            path.write_text(json.dumps({"schema_version": 1}), encoding="utf-8")
-            self.assertEqual(catalog_kind(path), "legacy")
-            self.assertEqual(operator_state_filename(path), "operator.sqlite")
-            path.write_text(json.dumps({"schema_version": "unknown"}), encoding="utf-8")
-            with self.assertRaises(ValueError):
-                catalog_kind(path)
+            for version in (1, "unknown"):
+                path.write_text(json.dumps({"schema_version": version}), encoding="utf-8")
+                for check in (catalog_kind, operator_state_filename):
+                    with self.subTest(version=version, check=check.__name__), self.assertRaises(ValueError):
+                        check(path)
 
     def test_keyboard_cannot_hide_unapproved_side_effects(self):
         with self.assertRaises(ValueError):
